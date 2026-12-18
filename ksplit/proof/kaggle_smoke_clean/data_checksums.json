@@ -1,0 +1,16 @@
+{
+ "task_data": {
+  "tasks_tr24-te10.json": "0a89d2d4a62646618ce3ffd388dc774a5d13b4fddada6587513bacaa4a086684"
+ },
+ "raw": {
+  "cows_test__test-00000-of-00001.parquet": "acf4e277b89597c53b14e15dc9e77cfb590897513aea069a030450f227d207a9",
+  "cows_train__train-00000-of-00001.parquet": "7bcc86f72ef49ef342d3b90a6676ebbf275cbd6449a0db39ee235ac6b205d9da",
+  "fm__data.tar.gz": "55210ac71a939d61bea61713bc256c84b4574be7ecce4e64ac3da105968a61bc",
+  "merlin_it__italian.jsonl": "e809be0208a91d1e11760f58604e9435068f721d56f7b29c69811eeb2a81bf77",
+  "samsum_test__test.csv": "0c1da58c77766d5eefaf89ee6c48133481df0730d706bcf826d01efd274d5e13",
+  "samsum_train__train.csv": "8e1c74de2bd749e62b0bf218b2f0c9f5d25b8ecec605327065c2abe3c458f040",
+  "squad_train__train-00000-of-00001.parquet": "ea7f52bac024f6b1bdc7aaa2a4ee302cba8c2fdc8d4a235cf18a9a5196b6175b",
+  "squad_val__validation-00000-of-00001.parquet": "8c6646d36bd5a95061e076788cf3161d11f6f3e7d625dac7a83bbed0a49f69f7",
+  "wi__wi+locness_v2.1.bea19.tar.gz": "d5cbf68cda3da0c3af69dd672614d07287bfe996b87da0c75051d5349d76c666"
+ }
+}
