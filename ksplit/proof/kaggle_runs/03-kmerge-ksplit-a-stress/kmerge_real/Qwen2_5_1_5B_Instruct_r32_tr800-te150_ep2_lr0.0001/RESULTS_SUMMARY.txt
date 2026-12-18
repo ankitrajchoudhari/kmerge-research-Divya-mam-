@@ -1,0 +1,189 @@
+====================================================================================================
+SEND THIS BACK
+====================================================================================================
+REAL BENCHMARK | mode=A_STRESS model=Qwen/Qwen2.5-1.5B-Instruct seeds=[0, 1] tasks=12 train/test=800/150 LoRA r=32 on q_proj+k_proj+v_proj+o_proj K=[2] orders=['random', 'clustered'] dtype=float16 runtime=268 min | regmean pinv fallbacks=0 | whitening ridge retries=0
+
+[1] SINGLE-TASK QUALITY (primary metric: GEC F0.5 / summarization ROUGE-L / QA F1; base = no adapter)
+         base   solo
+task                
+gec_en  0.327  0.450
+gec_de  0.341  0.471
+gec_es  0.362  0.495
+gec_it  0.273  0.492
+sum_en  0.345  0.422
+sum_de  0.294  0.359
+sum_es  0.313  0.379
+sum_it  0.303  0.347
+qa_en   0.798  0.866
+qa_de   0.453  0.537
+qa_es   0.551  0.669
+qa_it   0.518  0.631
+
+[2] LEADERBOARD, K = 2 slots (normalised score = task score / own adapter; mean over tasks, seeds, orders)
+                mean    gec    sum     qa  worst_task                 group                       storage
+method                                                                                                   
+kshare         0.989  0.977  0.993  0.997       0.947         sharing (new)       1 LoRA + r x r per task
+split          0.989  0.978  0.990  0.999       0.946  sharing (prior idea)                        1 LoRA
+wsplit         0.988  0.977  0.985  1.003       0.947         sharing (new)  1 LoRA (+32 inputs per task)
+wadaptive      0.988  0.977  0.986  1.001       0.944         sharing (new)  1 LoRA (+32 inputs per task)
+adaptive       0.988  0.980  0.986  0.998       0.949         sharing (new)                        1 LoRA
+adaptive_fair  0.986  0.976  0.985  0.998       0.936         sharing (new)                        1 LoRA
+regmean        0.956  0.891  0.974  1.004       0.786       merging (prior)  1 LoRA (+32 inputs per task)
+ties           0.956  0.904  0.972  0.992       0.829       merging (prior)                        1 LoRA
+dare_ties      0.954  0.902  0.981  0.979       0.835       merging (prior)                        1 LoRA
+linear         0.918  0.810  0.949  0.996       0.691       merging (prior)                        1 LoRA
+kmerge         0.908  0.791  0.943  0.991       0.657     merging (K-Merge)                        1 LoRA
+
+[3] SIGNIFICANCE vs K-Merge, K = 2 (paired bootstrap over test examples, 2000 draws, Holm-corrected)
+       method   mean           95CI  worst_task  d_vs_kmerge  p_vs_kmerge  p_holm
+       kshare 0.9891 [0.983, 0.995]      0.9468       0.0809          0.0     0.0
+        split 0.9889 [0.982, 0.996]      0.9459       0.0807          0.0     0.0
+       wsplit 0.9883 [0.981, 0.996]      0.9471       0.0801          0.0     0.0
+    wadaptive 0.9882 [0.981, 0.996]      0.9444       0.0800          0.0     0.0
+     adaptive 0.9881 [0.981, 0.995]      0.9485       0.0800          0.0     0.0
+adaptive_fair 0.9865 [0.979, 0.994]      0.9359       0.0783          0.0     0.0
+      regmean 0.9564 [0.942, 0.971]      0.7857       0.0482          0.0     0.0
+         ties 0.9558 [0.938, 0.975]      0.8292       0.0476          0.0     0.0
+    dare_ties 0.9540 [0.935, 0.973]      0.8347       0.0458          0.0     0.0
+       linear 0.9184 [0.901, 0.938]      0.6912       0.0102          0.0     0.0
+       kmerge 0.9082 [0.891, 0.928]      0.6566          NaN          NaN     NaN
+
+[4] KEY CONTRASTS, K = 2 (difference in normalised score, 95% CI, two-sided p)
+             contrast  d_mean        mean_95CI  p_mean  d_worst       worst_95CI  p_worst  p_mean_holm
+    wadaptive - split -0.0007 [-0.005, +0.003]   0.750  -0.0015 [-0.018, +0.012]    0.626        1.000
+       wsplit - split -0.0006 [-0.004, +0.003]   0.796   0.0012 [-0.018, +0.012]    0.790        1.000
+   wadaptive - wsplit -0.0001 [-0.003, +0.003]   0.954  -0.0027 [-0.015, +0.013]    0.812        1.000
+ wadaptive - adaptive  0.0001 [-0.004, +0.004]   0.946  -0.0041 [-0.019, +0.013]    0.663        1.000
+  wadaptive - regmean  0.0318 [+0.018, +0.045]   0.000   0.1587 [+0.090, +0.231]    0.000        0.000
+     wsplit - regmean  0.0319 [+0.019, +0.045]   0.000   0.1614 [+0.090, +0.234]    0.000        0.000
+     adaptive - split -0.0007 [-0.003, +0.001]   0.480   0.0026 [-0.012, +0.009]    0.974        1.000
+adaptive_fair - split -0.0024 [-0.005, +0.000]   0.076  -0.0100 [-0.024, +0.005]    0.196        0.608
+       kshare - split  0.0002 [-0.004, +0.005]   0.950   0.0009 [-0.013, +0.015]    0.905        1.000
+    adaptive - kshare -0.0010 [-0.005, +0.003]   0.674   0.0017 [-0.017, +0.014]    0.879        1.000
+      split - regmean  0.0325 [+0.018, +0.046]   0.000   0.1602 [+0.090, +0.236]    0.000        0.000
+   adaptive - regmean  0.0317 [+0.017, +0.045]   0.000   0.1628 [+0.091, +0.236]    0.000        0.000
+     kshare - regmean  0.0327 [+0.019, +0.047]   0.000   0.1611 [+0.092, +0.237]    0.000        0.000
+       split - kmerge  0.0807 [+0.063, +0.098]   0.000   0.2893 [+0.193, +0.377]    0.000        0.000
+   wadaptive - kmerge  0.0800 [+0.063, +0.097]   0.000   0.2878 [+0.192, +0.373]    0.000        0.000
+    adaptive - kmerge  0.0800 [+0.062, +0.097]   0.000   0.2919 [+0.194, +0.375]    0.000        0.000
+     regmean - kmerge  0.0482 [+0.036, +0.060]   0.000   0.1291 [+0.068, +0.181]    0.000        0.000
+      linear - kmerge  0.0102 [+0.006, +0.014]   0.000   0.0346 [+0.015, +0.055]    0.000        0.000
+
+[5] WHICH TASKS SHARED A SLOT (K-Merge's cosine rule, same for every method)
+  seed 0 K=2 clustered: gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  sum_de
+  seed 0 K=2 random   : sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it
+  seed 1 K=2 clustered: gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  sum_de
+  seed 1 K=2 random   : qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it
+
+[6] CAPACITY STRESS TEST: all 12 tasks in ONE slot that has r_s directions (normalised score; seeds [0, 1])
+                     mean               worst_task              
+r_slot                 4      8      16         4      8      16
+method                                                          
+kshare              0.945  0.967  0.978      0.785  0.875  0.918
+kshare0             0.945  0.966  0.977      0.784  0.884  0.921
+ksplit_plus         0.943  0.960  0.973      0.779  0.868  0.914
+adaptive            0.909  0.945  0.963      0.778  0.835  0.856
+ksplit_plus_online  0.898  0.936  0.972      0.628  0.684  0.884
+wadaptive           0.889  0.930  0.968      0.768  0.811  0.877
+kmerge              0.878  0.879  0.882      0.623  0.619  0.632
+split               0.870  0.911  0.976      0.812  0.818  0.922
+wsplit              0.866  0.904  0.979      0.813  0.816  0.918
+regmean             0.861  0.889  0.923      0.600  0.632  0.668
+
+[6b] STRESS CONTRASTS, r_s = 4 (paired bootstrap over test examples; Holm over this list)
+                        contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+               wadaptive - split  0.0192 [+0.000, +0.039]   0.049        0.294
+                adaptive - split  0.0387 [+0.022, +0.055]   0.000        0.000
+                  kshare - split  0.0753 [+0.055, +0.094]   0.000        0.000
+                  wsplit - split -0.0040 [-0.015, +0.006]   0.482        1.000
+              wadaptive - kmerge  0.0112 [-0.008, +0.030]   0.262        1.000
+                 kshare - kmerge  0.0673 [+0.050, +0.086]   0.000        0.000
+                  split - kmerge -0.0080 [-0.030, +0.015]   0.481        1.000
+            ksplit_plus - kshare -0.0022 [-0.006, +0.002]   0.295        1.000
+             ksplit_plus - split  0.0731 [+0.053, +0.092]   0.000        0.000
+          ksplit_plus - adaptive  0.0343 [+0.020, +0.049]   0.000        0.000
+                kshare0 - kshare -0.0007 [-0.003, +0.002]   0.546        1.000
+ksplit_plus_online - ksplit_plus -0.0456 [-0.060, -0.030]   0.000        0.000
+            ksplit_plus - kmerge  0.0651 [+0.047, +0.083]   0.000        0.000
+
+[6b] STRESS CONTRASTS, r_s = 8 (paired bootstrap over test examples; Holm over this list)
+                        contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+               wadaptive - split  0.0196 [+0.001, +0.039]   0.041        0.123
+                adaptive - split  0.0343 [+0.019, +0.049]   0.000        0.000
+                  kshare - split  0.0560 [+0.041, +0.071]   0.000        0.000
+                  wsplit - split -0.0069 [-0.019, +0.005]   0.239        0.478
+             wadaptive - regmean  0.0412 [+0.024, +0.059]   0.000        0.000
+                kshare - regmean  0.0776 [+0.060, +0.096]   0.000        0.000
+                 split - regmean  0.0216 [+0.002, +0.041]   0.026        0.104
+              wadaptive - kmerge  0.0510 [+0.031, +0.071]   0.000        0.000
+                  split - kmerge  0.0314 [+0.010, +0.053]   0.006        0.042
+            ksplit_plus - kshare -0.0063 [-0.011, -0.002]   0.009        0.054
+             ksplit_plus - split  0.0498 [+0.035, +0.066]   0.000        0.000
+          ksplit_plus - adaptive  0.0154 [+0.004, +0.027]   0.010        0.054
+                kshare0 - kshare -0.0009 [-0.004, +0.002]   0.666        0.666
+ksplit_plus_online - ksplit_plus -0.0239 [-0.035, -0.013]   0.000        0.000
+            ksplit_plus - kmerge  0.0812 [+0.063, +0.101]   0.000        0.000
+
+[6b] STRESS CONTRASTS, r_s = 16 (paired bootstrap over test examples; Holm over this list)
+                        contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+               wadaptive - split -0.0071 [-0.020, +0.005]   0.252        1.000
+                adaptive - split -0.0127 [-0.021, -0.004]   0.001        0.009
+                  kshare - split  0.0026 [-0.007, +0.011]   0.604        1.000
+                  wsplit - split  0.0034 [-0.007, +0.015]   0.520        1.000
+             wadaptive - regmean  0.0457 [+0.028, +0.063]   0.000        0.000
+                kshare - regmean  0.0554 [+0.039, +0.071]   0.000        0.000
+                 split - regmean  0.0528 [+0.037, +0.068]   0.000        0.000
+              wadaptive - kmerge  0.0864 [+0.065, +0.107]   0.000        0.000
+                  split - kmerge  0.0936 [+0.075, +0.112]   0.000        0.000
+            ksplit_plus - kshare -0.0053 [-0.010, -0.000]   0.037        0.296
+             ksplit_plus - split -0.0028 [-0.012, +0.005]   0.512        1.000
+          ksplit_plus - adaptive  0.0100 [+0.001, +0.019]   0.037        0.296
+                kshare0 - kshare -0.0011 [-0.005, +0.003]   0.580        1.000
+ksplit_plus_online - ksplit_plus -0.0012 [-0.008, +0.006]   0.717        1.000
+            ksplit_plus - kmerge  0.0908 [+0.071, +0.110]   0.000        0.000
+
+[7] STORAGE OF THE NEW SLOTS (stored numbers / one LoRA of the same rank; must be <= 1 for K-Split+ and kshare0; dirs = share of the slot's directions kept; secs = time to fit the slot)
+                storage_max  dirs_min  dirs_mean      secs   n
+kind online r                                                 
+diag False  4        1.0000    0.9933     0.9933   24.4475   2
+            8        1.0000    0.9933     0.9958   18.7076  16
+            16       1.0000    0.9933     0.9933   35.9516   2
+     True   4        1.0000    0.9933     0.9933  162.3215   2
+            8        1.0000    0.9933     0.9933  178.6677   2
+            16       1.0000    0.9933     0.9933  229.6606   2
+full False  4        0.9991    0.9732     0.9732   10.9066   2
+            8        1.0000    0.9498     0.9503   16.1975   2
+            16       0.9996    0.9090     0.9090   39.5695   2
+
+[9] ROUTING WHEN SLOTS ARE SMALL: K-Merge's cosine rule vs capacity-aware routing (same storage)
+                                mean  largest_slot  worst
+K r_slot route    method                                 
+2 8      capacity adaptive     0.966             6  0.869
+                  ksplit_plus  0.969             6  0.888
+         cosine   adaptive     0.961            11  0.871
+                  ksplit_plus  0.971            11  0.890
+
+[10] BLACK-HOLE SLOTS: size of the largest slot after all arrivals
+              mean  max  size
+K kind                       
+2 clustered  10.83   11    12
+
+    share of merge decisions (slots of different sizes) that went to the largest slot (cosine to the averaged slot vs mean cosine to its members)
+             picked_largest  member_rule_largest
+K kind                                          
+2 clustered           0.981                0.888
+
+    cosine between a new adapter and a slot, by slot size
+           cos  member_cos
+K size                    
+2 1     0.0593      0.0593
+  2     0.2229      0.1729
+  3     0.0396      0.0259
+  4     0.1116      0.0647
+  5     0.1292      0.0676
+  6     0.1756      0.0864
+  7     0.0452      0.0216
+  8     0.0960      0.0418
+  9     0.1290      0.0526
+  10    0.1561      0.0615
+====================================================================================================

@@ -1,0 +1,125 @@
+====================================================================================================
+SEND THIS BACK
+====================================================================================================
+REAL BENCHMARK | mode=B_SEED2S model=Qwen/Qwen2.5-1.5B-Instruct seeds=[2] tasks=12 train/test=800/150 LoRA r=32 on q_proj+k_proj+v_proj+o_proj K=[2] orders=['random', 'clustered'] dtype=float16 runtime=129 min | regmean pinv fallbacks=0 | whitening ridge retries=0
+
+[1] SINGLE-TASK QUALITY (primary metric: GEC F0.5 / summarization ROUGE-L / QA F1; base = no adapter)
+         base   solo
+task                
+gec_en  0.327  0.446
+gec_de  0.341  0.468
+gec_es  0.362  0.493
+gec_it  0.273  0.466
+sum_en  0.345  0.426
+sum_de  0.294  0.359
+sum_es  0.313  0.376
+sum_it  0.303  0.345
+qa_en   0.798  0.849
+qa_de   0.453  0.553
+qa_es   0.551  0.672
+qa_it   0.518  0.625
+
+[2] LEADERBOARD, K = 2 slots (normalised score = task score / own adapter; mean over tasks, seeds, orders)
+Empty DataFrame
+Columns: [mean, gec, sum, qa, worst_task, group, storage]
+Index: []
+
+[3] SIGNIFICANCE vs K-Merge, K = 2 (paired bootstrap over test examples, 2000 draws, Holm-corrected)
+Empty DataFrame
+Columns: []
+Index: []
+
+[4] KEY CONTRASTS, K = 2 (difference in normalised score, 95% CI, two-sided p)
+Empty DataFrame
+Columns: []
+Index: []
+
+[5] WHICH TASKS SHARED A SLOT (K-Merge's cosine rule, same for every method)
+  seed 2 K=2 clustered: gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  gec_es
+  seed 2 K=2 random   : sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it
+
+[6] CAPACITY STRESS TEST: all 12 tasks in ONE slot that has r_s directions (normalised score; seeds [2])
+              mean               worst_task              
+r_slot          4      8      16         4      8      16
+method                                                   
+kshare       0.955  0.970  0.987      0.842  0.911  0.933
+kshare0      0.952  0.964  0.987      0.821  0.889  0.951
+ksplit_plus  0.949  0.964  0.982      0.822  0.898  0.940
+adaptive     0.896  0.947  0.976      0.757  0.891  0.941
+kmerge       0.880  0.887  0.887      0.643  0.660  0.650
+split        0.879  0.924  0.985      0.811  0.820  0.947
+regmean      0.861  0.887  0.930      0.620  0.636  0.685
+
+[6b] STRESS CONTRASTS, r_s = 4 (paired bootstrap over test examples; Holm over this list)
+              contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+      adaptive - split  0.0171 [-0.002, +0.038]   0.088        0.352
+        kshare - split  0.0752 [+0.054, +0.096]   0.000        0.000
+       kshare - kmerge  0.0751 [+0.056, +0.095]   0.000        0.000
+        split - kmerge -0.0001 [-0.024, +0.024]   0.989        0.989
+  ksplit_plus - kshare -0.0060 [-0.014, +0.002]   0.129        0.387
+   ksplit_plus - split  0.0692 [+0.048, +0.090]   0.000        0.000
+ksplit_plus - adaptive  0.0522 [+0.035, +0.070]   0.000        0.000
+      kshare0 - kshare -0.0022 [-0.006, +0.002]   0.295        0.590
+  ksplit_plus - kmerge  0.0691 [+0.050, +0.087]   0.000        0.000
+
+[6b] STRESS CONTRASTS, r_s = 8 (paired bootstrap over test examples; Holm over this list)
+              contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+      adaptive - split  0.0230 [+0.006, +0.041]   0.013        0.040
+        kshare - split  0.0457 [+0.028, +0.064]   0.000        0.000
+       kshare - kmerge  0.0825 [+0.061, +0.105]   0.000        0.000
+        split - kmerge  0.0368 [+0.013, +0.060]   0.003        0.015
+  ksplit_plus - kshare -0.0059 [-0.015, +0.003]   0.187        0.187
+   ksplit_plus - split  0.0398 [+0.021, +0.059]   0.000        0.000
+ksplit_plus - adaptive  0.0168 [+0.001, +0.033]   0.028        0.056
+      kshare0 - kshare -0.0060 [-0.011, -0.001]   0.010        0.040
+  ksplit_plus - kmerge  0.0766 [+0.056, +0.098]   0.000        0.000
+
+[6b] STRESS CONTRASTS, r_s = 16 (paired bootstrap over test examples; Holm over this list)
+              contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+      adaptive - split -0.0093 [-0.019, +0.000]   0.058        0.348
+        kshare - split  0.0020 [-0.010, +0.014]   0.738        1.000
+      kshare - regmean  0.0570 [+0.038, +0.076]   0.000        0.000
+       split - regmean  0.0549 [+0.038, +0.073]   0.000        0.000
+        split - kmerge  0.0978 [+0.076, +0.119]   0.000        0.000
+  ksplit_plus - kshare -0.0050 [-0.012, +0.002]   0.179        0.895
+   ksplit_plus - split -0.0030 [-0.014, +0.009]   0.617        1.000
+ksplit_plus - adaptive  0.0064 [-0.005, +0.018]   0.289        1.000
+      kshare0 - kshare  0.0003 [-0.004, +0.005]   0.891        1.000
+  ksplit_plus - kmerge  0.0948 [+0.073, +0.117]   0.000        0.000
+
+[7] STORAGE OF THE NEW SLOTS (stored numbers / one LoRA of the same rank; must be <= 1 for K-Split+ and kshare0; dirs = share of the slot's directions kept; secs = time to fit the slot)
+                storage_max  dirs_min  dirs_mean     secs  n
+kind online r                                               
+diag False  4        1.0000    0.9933     0.9933  25.6707  1
+            8        1.0000    0.9933     0.9933  28.9188  1
+            16       1.0000    0.9933     0.9933  37.2746  1
+full False  4        0.9991    0.9732     0.9732  11.1098  1
+            8        0.9999    0.9509     0.9509  16.5294  1
+            16       0.9995    0.9090     0.9090  40.2889  1
+
+[10] BLACK-HOLE SLOTS: size of the largest slot after all arrivals
+              mean  max  size
+K kind                       
+2 clustered  11.00   11     6
+  random      8.32   11   200
+
+    share of merge decisions (slots of different sizes) that went to the largest slot (cosine to the averaged slot vs mean cosine to its members)
+             picked_largest  member_rule_largest
+K kind                                          
+2 clustered            1.00                0.926
+  random               0.68                0.648
+
+    cosine between a new adapter and a slot, by slot size
+           cos  member_cos
+K size                    
+2 1     0.0648      0.0648
+  2     0.0930      0.0707
+  3     0.0976      0.0643
+  4     0.0854      0.0488
+  5     0.1236      0.0640
+  6     0.1363      0.0664
+  7     0.1384      0.0647
+  8     0.1003      0.0442
+  9     0.1242      0.0513
+  10    0.1807      0.0710
+====================================================================================================

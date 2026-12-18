@@ -1,0 +1,17 @@
+seed,K,order,slot,tasks,size
+0,2,random,0,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8
+0,2,random,1,gec_en+gec_de+gec_es+gec_it,4
+0,2,clustered,0,gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,11
+0,2,clustered,1,sum_de,1
+0,2,random2,0,sum_en+sum_de+sum_es+sum_it,4
+0,2,random2,1,gec_en+gec_de+gec_es+gec_it+qa_en+qa_de+qa_es+qa_it,8
+0,2,random3,0,gec_en+sum_en+sum_de+sum_es+sum_it,5
+0,2,random3,1,gec_de+gec_es+gec_it+qa_en+qa_de+qa_es+qa_it,7
+1,2,random,0,qa_en+qa_de+qa_es+qa_it,4
+1,2,random,1,gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it,8
+1,2,clustered,0,gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,11
+1,2,clustered,1,sum_de,1
+1,2,random2,0,sum_en+sum_de+sum_es+sum_it,4
+1,2,random2,1,gec_en+gec_de+gec_es+gec_it+qa_en+qa_de+qa_es+qa_it,8
+1,2,random3,0,gec_en+gec_de+gec_es+gec_it,4
+1,2,random3,1,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8

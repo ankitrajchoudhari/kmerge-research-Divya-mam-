@@ -1,0 +1,9 @@
+seed,K,order,slot,tasks,size
+2,2,random,0,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8
+2,2,random,1,gec_en+gec_de+gec_es+gec_it,4
+2,2,clustered,0,gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,11
+2,2,clustered,1,gec_es,1
+2,2,random2,0,gec_en+gec_de+gec_es+gec_it+qa_en+qa_de+qa_es+qa_it,8
+2,2,random2,1,sum_en+sum_de+sum_es+sum_it,4
+2,2,random3,0,gec_en+gec_de+gec_es+gec_it+qa_en+qa_de+qa_es+qa_it,8
+2,2,random3,1,sum_en+sum_de+sum_es+sum_it,4
