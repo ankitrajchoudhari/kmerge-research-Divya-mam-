@@ -15,8 +15,8 @@ pulled back through the Kaggle API; its nine code cells are recorded in `proof/c
 | T5 | Same results as the original, end to end | PASS | Both notebooks run on the same adapters: 16,918 values identical (scores, normalised scores, kept energy, storage, predictions, per-example caches, bootstrap tables, K-Merge++, routing, black-hole tables; `proof/cpu_checks/summary.txt`). |
 | T6 | Training reproducible run to run | PASS | Cleaned notebook trained the 12 adapters twice: largest difference 0.0. The original set no global seed before training, so LoRA dropout depended on whatever the self-tests had last drawn. |
 | T7 | Built-in self-tests | PASS | Cleaned: 20/20 slot, 12/12 K-Split+, 7/7 baselines, 5/5 ablations. All 21 Kaggle runs: 31/31 and 12/12 (and 7/7, 5/5 where present), read from their logs. |
-| T8 | Fresh Kaggle session with real data on a T4 (`NEW_SMOKE`) | NOT VERIFIED | Pending: a smoke run of the cleaned notebook on Kaggle. |
-| T9 | GPU memory | NOT VERIFIED for the cleaned notebook | The original completed every run on a 15 GB T4 (logs). Nothing that changed touches tensors on the GPU. |
+| T8 | Fresh Kaggle session with real data on a T4 (`NEW_SMOKE`) | PASS | Kaggle notebook `kmerge-ksplit-clean-smoke`, 18 Dec, no attached inputs: data downloaded and translated, 12 adapters trained, all cells finished in 105 minutes without an error. Self-tests 20/20, 12/12, 7/7, 5/5. Results: 17 methods × 2 orders × 12 tasks in the stream and 17 methods × 2 slot ranks (8, 4) × 12 tasks in the crowded slot, none missing; K-Merge++ (24 rows), routing with both rules (96 rows), black-hole analysis (26 orders); every storage-exact slot at most one LoRA. Same versions as the paper's runs (Python 3.13.16, PyTorch 2.11.0, Transformers 5.20.2, PEFT 0.21.2, Tesla T4). Files: `proof/kaggle_smoke_clean/`. With 24 training and 10 test examples per task the scores only show that the pipeline works. |
+| T9 | GPU memory | PASS for Qwen2.5-1.5B | The smoke run used the full model, rank and number of adapters on a 15 GB T4. The Llama and Qwen2.5-3B modes were not re-run with the cleaned notebook; the original completed them on the same GPU type (logs), and nothing that changed touches tensors on the GPU. |
 | T10 | Pinned dependencies | FAIL (mitigated) | Kaggle's image is not pinned and the notebook installs peft only if it is missing. Each run now writes `environment_<mode>.json` (Python, torch, transformers, peft, numpy, pandas, GPU). The original runs' versions were read from their logs (see README). |
 | T11 | Data provenance | FAIL (mitigated) | Hugging Face files are read from `resolve/main`, not a fixed revision. Each run now writes SHA-256 checksums of the raw files and the task file (`data_checksums.json`). Across the original runs the task file was identical except in `q3b1` (59 of 11,400 examples re-translated, no test reference changed, as the paper states). |
 
@@ -89,8 +89,8 @@ with the original.
 
 ## 7. Limits of this verification
 
-* The cleaned notebook was run end to end on a CPU with a tiny model and generated data. On real data and a GPU it
-  is pending (T8).
+* The cleaned notebook ran end to end on a CPU with a tiny model and generated data (T3-T6), and on Kaggle with real
+  data at smoke size (T8). A full-size rerun of the study with the cleaned notebook was not done.
 * Equality with the original was shown on that CPU setting. On a GPU, both versions run the same operations in the
   same order.
 * Nothing here re-trains the paper's adapters. The paper's numbers are checked from the stored outputs (R1, R2).
