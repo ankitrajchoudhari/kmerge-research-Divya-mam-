@@ -1,0 +1,6 @@
+== 2. original notebook, all cells, CPU test mode
+== 3. cleaned notebook, all cells, same adapters
+values compared: 16918 | problems: 0
+== 4. training is reproducible: cleaned notebook trains the adapters twice from scratch
+adapters compared: 12 | largest absolute difference: 0.000e+00
+all checks passed

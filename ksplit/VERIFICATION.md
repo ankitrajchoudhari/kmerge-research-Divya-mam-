@@ -1,0 +1,104 @@
+# Verification of the benchmark notebook
+
+Checked on 18 December 2026. "Original" is the code that ran on Kaggle for the last run (`kmerge-ksplit-q3b1`,
+pulled back through the Kaggle API; its nine code cells are recorded in `proof/code_provenance.json`).
+"Cleaned" is `notebooks/kmerge_ksplit.ipynb`. Each line says PASS, FAIL or NOT VERIFIED and the evidence.
+
+## 1. Technical checks
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| T1 | Static analysis (pyflakes) of every code cell | PASS | Cleaned: no warnings. Original: two unused imports (`gc`, `io`) and the name `_h` reused for two different things (text hashing in the data cell, Gram statistics in the adapter cell). |
+| T2 | Notebook file format | PASS | Valid nbformat 4.5 with cell ids. |
+| T3 | All cells run in order in a fresh interpreter | PASS (CPU) | Tiny Qwen2 model, generated data, a test mode covering every reported method: all nine code cells ran in 2.1 minutes. Log: `proof/cpu_checks/cleaned_notebook_log.txt`. |
+| T4 | Same slots as the original | PASS | 25 slot types × slot ranks 32, 8, 4 × slots of 1, 2, 5 and 12 tasks: 18,000 factor tensors, largest difference 0.0 (`proof/cpu_checks/slot_comparison.txt`). |
+| T5 | Same results as the original, end to end | PASS | Both notebooks run on the same adapters: 16,918 values identical (scores, normalised scores, kept energy, storage, predictions, per-example caches, bootstrap tables, K-Merge++, routing, black-hole tables; `proof/cpu_checks/summary.txt`). |
+| T6 | Training reproducible run to run | PASS | Cleaned notebook trained the 12 adapters twice: largest difference 0.0. The original set no global seed before training, so LoRA dropout depended on whatever the self-tests had last drawn. |
+| T7 | Built-in self-tests | PASS | Cleaned: 20/20 slot, 12/12 K-Split+, 7/7 baselines, 5/5 ablations. All 21 Kaggle runs: 31/31 and 12/12 (and 7/7, 5/5 where present), read from their logs. |
+| T8 | Fresh Kaggle session with real data on a T4 (`NEW_SMOKE`) | NOT VERIFIED | Pending: a smoke run of the cleaned notebook on Kaggle. |
+| T9 | GPU memory | NOT VERIFIED for the cleaned notebook | The original completed every run on a 15 GB T4 (logs). Nothing that changed touches tensors on the GPU. |
+| T10 | Pinned dependencies | FAIL (mitigated) | Kaggle's image is not pinned and the notebook installs peft only if it is missing. Each run now writes `environment_<mode>.json` (Python, torch, transformers, peft, numpy, pandas, GPU). The original runs' versions were read from their logs (see README). |
+| T11 | Data provenance | FAIL (mitigated) | Hugging Face files are read from `resolve/main`, not a fixed revision. Each run now writes SHA-256 checksums of the raw files and the task file (`data_checksums.json`). Across the original runs the task file was identical except in `q3b1` (59 of 11,400 examples re-translated, no test reference changed, as the paper states). |
+
+## 2. Scientific checks
+
+| # | Check | Result | Evidence and consequence |
+|---|---|---|---|
+| S1 | Metrics match the paper | PARTIAL | Grammar F0.5 (difflib word edits, pooled over the test set) and QA token F1 (punctuation and articles removed) match the description. ROUGE-L tokenises with `\w+|[^\w\s]`, so punctuation marks count as tokens; the paper says "word tokens". The same metric is used for every method, so comparisons hold, but the description should be corrected. |
+| S2 | Train/test separation | PASS (by construction) | English: BEA-2019 train vs. dev; German: fm-train vs. fm-test; Spanish: COWS-L2H train vs. test; Italian: split by learner essay (hash of the essay id), so no essay is in both; SAMSum train vs. test; SQuAD train vs. validation. Translated test sets are translations of the English test sets. |
+| S2b | No duplicates across splits | NOT VERIFIED | Duplicates are removed within a split only. A check on the real task file needs the data (it is not stored here). |
+| S3 | No test information used for tuning | FAIL (minor) | The grammar output cap is the longest *test reference* plus 12 tokens (at most 160). It is the same for every method, so no method gains, but the sentence "No hyperparameter was tuned on test data" needs this qualification. Left unchanged, because changing it would change the results. |
+| S4 | Fair comparisons | PASS, with notes | Every method uses the slot assignment K-Merge produces on the same stream. Merges use scaling coefficient 1 (stated). When tasks outnumber directions, split gives the spare directions to the first tasks of the slot, and slots list grammar tasks first; the paper should state this order. |
+| S5 | Statistics | PASS (scope must be stated) | Paired bootstrap over test examples (2,000 draws) and Holm's step-down correction are implemented correctly. Seeds, orders and tasks are fixed, so the intervals cover test-set sampling only. |
+| S6 | Seeds | PASS | Data sampling (`DATA_SEED`), A initialisation, shuffling, DARE masks, arrival orders and the black-hole orders all use explicit seeds. Training dropout is now seeded too (T6). |
+| S7 | Storage accounting | PASS | The self-test reproduces K-Share's extra storage (1.97%, 3.95%, 7.89% at r = 4, 8, 16, as in Table 2). In the slot logs of all runs, all 223 storage-exact fits (K-Split+ offline and online, full cores, ablations) store at most one LoRA (largest ratio 1.0000). The only fits above 1 are, by design, K-Share refitted online (up to 1.079) and the "weights on top" ablation (1.005). |
+| S8 | Bias and data quality | NOTE | German, Spanish and Italian summarization and QA are machine translations; QA answers are translated separately from their contexts and may not occur in them. Learner corpora are anonymised by their creators. |
+| S9 | The code tests the paper's hypothesis | PARTIAL | It tests slot construction under a fixed slot assignment. It does not run K-Split+ end to end with routing from its own stored state, which the online claim would need. |
+
+## 3. Reviewer-level checks against the paper
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| R1 | Result files are the ones recorded when the paper's numbers were made | PASS | 63 of 63 MD5 checksums (evaluation cache, stream and stress results of 21 runs) equal the evidence ledger. |
+| R2 | Main differences recomputed from the raw files | PASS | 12 of 12 paired differences and their 95% intervals match the paper to 0.1 points (`proof/paper_contrasts_recomputed.csv`). |
+| R3 | Software versions in the appendix | PASS | Logs: Python 3.13.16, PyTorch 2.11.0, Transformers 5.20.2, PEFT 0.21.2 on a Tesla T4; the earlier run Transformers 5.16.1, PEFT 0.20.0. |
+| R4 | Compute | PARTIAL | The 21 benchmark runs took 49.3 GPU hours (sum of log times). The paper's 60 hours also counts the merge-lab and development runs, which were not re-checked here. |
+| R5 | Every run used the same method code | NOT VERIFIED independently | Earlier runs used earlier versions of cells 3-9; methods were added over time. The project's earlier checks (a re-evaluation of 96 rows from scratch and unit tests, both with difference 0.0) indicate unchanged outputs for K-Split+; they were not repeated here. |
+| R6 | Pooling script | NOTE | `tools/pool_contrasts.py` is the 23 November version. The version used for the final 3B re-pooling (MD5 071c1117) is not in this folder. The 23 November version reproduces the twelve contrasts in R2. |
+
+## 4. What changed, cell by cell
+
+No line that computes a slot, a score or a statistic was changed. Every check above compares the cleaned notebook
+with the original.
+
+| Cell | Changes |
+|---|---|
+| Setup | Imports one per line; unused `gc` and `io` removed. Pre-flight messages shortened. Run modes that no run used (`SMOKE`, `QUICK`, `FULL`, `NEW_A`, `NEW_B`, `LLAMA_A`, `H_BASE`, `H_BASE2`, `H_ABL`, `H_ABL2`) removed; every mode behind a reported run kept unchanged. `NEW_SMOKE` now also covers RegMean, the 2025 merges and the ablations. Writes `environment_<mode>.json`. |
+| Data | Helper names spelled out (`text_key`, `sample_rows`, `keep_gec_pair`, `split_speaker`); an unused French branch removed. Writes `data_checksums.json`. |
+| Model, training, metrics | Training seeds the global generator per task and seed, so dropout is reproducible. The grammar output cap is documented where it is computed. Helper names spelled out. |
+| Slot representations | Three exploratory slot types that the paper does not report (`adaptive_fair`, `wsplit`, `wadaptive`) removed with their helpers. Group labels corrected: split and K-Share are prior work, energy split is a baseline. `ip`/`_energy` renamed `frob_inner`/`frob_energy`. |
+| Self-tests | Checks of the removed slot types dropped. Any failing check now stops the run; before, some failures only removed methods from the run. The baseline test uses its own random generator. |
+| Adapters, stream, routing | Variable names (`_h`, `nz`, the second closure `get`) made distinct. The routing loop's method check simplified (same behaviour when the self-tests pass). |
+| Results | Contrasts of the removed methods dropped; summary heading and final message reworded; figure legend lists the method groups used. |
+| Markdown | Section notes added; no internal notebook names or account details. |
+
+## 5. Where each claim of the paper comes from
+
+| Claim (paper) | Runs | Files | Re-checked here |
+|---|---|---|---|
+| Split, K-Split+ vs K-Merge, K = 2 and 4; K-Split+ vs K-Share (Sec. 5.2, Table 3) | real-benchmark, a-stream, b-seed2m, e-koff-a/b, f-ow2, g-ow4a/b | `stream_results.csv`, `eval_cache.jsonl` | R2 |
+| Crowded slot, Qwen (Sec. 5.3, Table 4, Figure 3) | a-stress, b-seed2s, c-online, d-online-s, e-koff-a/b | `stress_results.csv`, `eval_cache.jsonl`, `slot_log.csv` | R2 |
+| Online refits (Sec. 5.3, 6, App. D) | a-stream, a-stress, c-online, d-online-s/m, e-koff-b/l, f-ow2, g-ow4a/b | as above | R2 (plain refit, R = 4) |
+| Llama-3.2-1B (Sec. 5.5, Tables 4, 8) | l-main, l-seed1, l-seed2, e-koff-l | as above | R1 |
+| Black-hole slot, K-Merge++, routing (Sec. 3, 5.4, Figure 2b) | black hole: a-stream, b-seed2s, l-main, q3b; K-Merge++: a-stream, b-seed2m, e-koff-a/b; routing: a-stress | `blackhole_*.csv`, `kmpp_results.csv`, `routing_results.csv` | R1 |
+| 2025 merges, ablations, new orders (Tables 9-11) | h-a, h-b | `stream_results.csv`, `stress_results.csv` | R1, R2 (two rows) |
+| Qwen2.5-3B (Table 12) | q3b, q3b1 | as above | R1 |
+| Lab test bed (Table 1) | merge-lab runs, folder `data/kaggle_outputs/lab05`, `lab15` at the top of this repository | | not re-checked here |
+
+## 6. How to reproduce
+
+* **On a CPU (minutes):** `bash tests/run_all_checks.sh <original notebook> notebooks/kmerge_ksplit.ipynb <work dir>`.
+* **The paper's contrasts from the stored outputs (seconds):** decompress the evaluation caches under
+  `proof/kaggle_runs/*/kmerge_real/<config>/`, take the union of the stream and stress results (later runs
+  replace earlier rows with the same seed, K, order, method and task), keep the orders `random` and `clustered`
+  for the main table, and run `tools/pool_contrasts.py ... --common`.
+* **From scratch on Kaggle:** run the modes in the README's table in order, attaching each finished run as input to
+  the next. A rerun gives close but not bit-identical numbers: GPU kernels are not deterministic, and the Kaggle
+  image and the Hugging Face files may have changed (compare with `environment_<mode>.json` and
+  `data_checksums.json`).
+
+## 7. Limits of this verification
+
+* The cleaned notebook was run end to end on a CPU with a tiny model and generated data. On real data and a GPU it
+  is pending (T8).
+* Equality with the original was shown on that CPU setting. On a GPU, both versions run the same operations in the
+  same order.
+* Nothing here re-trains the paper's adapters. The paper's numbers are checked from the stored outputs (R1, R2).
+
+## 8. Records
+
+* **External code.** The methods are implemented from the cited papers' descriptions. "K-Merge (code)" reproduces
+  the scaling of PEFT's `add_weighted_adapter`, as used in K-Merge's released code.
+* **Licences** of data and models: see the README.
+* **AI assistance.** An AI assistant helped with code, analysis scripts and the cleanup and checks recorded here;
+  the authors checked them. The paper discloses this in its Ethics Statement.

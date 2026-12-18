@@ -1,0 +1,2 @@
+methods compared: 25 | not in both versions: ['adaptive_fair', 'wadaptive', 'wsplit']
+factor tensors compared: 18000 | largest absolute difference: 0.000e+00 | mismatches: 0

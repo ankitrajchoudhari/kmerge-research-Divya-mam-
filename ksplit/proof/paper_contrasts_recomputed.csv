@@ -1,0 +1,13 @@
+file,contrast,paper,paper_points,recomputed_points,match
+contrasts_K2.csv,split - kmerge,Sec 5.2,"+7.6 [+5.9, +9.2]","+7.6 [+5.9, +9.2]",True
+contrasts_K2.csv,ksplit_plus - kmerge,Table 9,"+7.7 [+5.9, +9.3]","+7.7 [+5.9, +9.3]",True
+contrasts_K2.csv,kshare - split,Sec 5.2,"+0.2 [-0.2, +0.6]","+0.2 [-0.2, +0.6]",True
+contrasts_K2.csv,ksplit_plus - kshare,Sec 5.2,"-0.1 [-0.3, +0.2]","-0.1 [-0.3, +0.2]",True
+contrasts_K2.csv,ksplit_plus - split,Table 9,"+0.1 [-0.3, +0.5]","+0.1 [-0.3, +0.5]",True
+contrasts_K4.csv,ksplit_plus - kshare,Sec 5.2,"+0.0 [-0.2, +0.2]","-0.0 [-0.2, +0.2]",True
+stress_contrasts_r4.csv,ksplit_plus - split,Sec 5.3,"+7.2 [+5.3, +9.0]","+7.2 [+5.3, +9.0]",True
+stress_contrasts_r4.csv,ksplit_plus - adaptive,Sec 5.3,"+4.0 [+2.7, +5.5]","+4.0 [+2.7, +5.5]",True
+stress_contrasts_r4.csv,ksplit_plus - kshare,Sec 5.3,"-0.3 [-0.8, +0.1]","-0.3 [-0.8, +0.1]",True
+stress_contrasts_r4.csv,ksplit_plus_online - ksplit_plus,Sec 5.3 (plain refit),"-4.6 [-6.0, -3.0]","-4.6 [-6.0, -3.0]",True
+stress_contrasts_r8.csv,ksplit_plus - kshare,Sec 5.3,"-0.6 [-1.0, -0.2]","-0.6 [-1.0, -0.2]",True
+stress_contrasts_r8.csv,ksplit_plus - split,Table 9,"+4.6 [+3.1, +6.2]","+4.6 [+3.1, +6.2]",True

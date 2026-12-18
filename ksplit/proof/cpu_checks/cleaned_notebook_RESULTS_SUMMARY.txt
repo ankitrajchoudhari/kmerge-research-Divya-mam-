@@ -1,0 +1,196 @@
+====================================================================================================
+RESULTS SUMMARY (CPU_TEST)
+====================================================================================================
+REAL BENCHMARK | mode=CPU_TEST model=tiny-qwen seeds=[0] tasks=12 train/test=24/4 LoRA r=32 on q_proj+k_proj+v_proj+o_proj K=[2] orders=['random', 'random2'] dtype=float32 runtime=2 min | FAKE DATA (pipeline test only) | regmean pinv fallbacks=0
+
+[1] SINGLE-TASK QUALITY (primary metric: GEC F0.5 / summarization ROUGE-L / QA F1; base = no adapter)
+        base   solo
+task               
+gec_en   0.0  0.000
+gec_de   0.0  0.000
+gec_es   0.0  0.000
+gec_it   0.0  0.000
+sum_en   0.0  0.020
+sum_de   0.0  0.000
+sum_es   0.0  0.098
+sum_it   0.0  0.250
+qa_en    0.0  1.000
+qa_de    0.0  1.000
+qa_es    0.0  1.000
+qa_it    0.0  1.000
+
+[2] LEADERBOARD, K = 2 slots (normalised score = task score / own adapter; mean over tasks, seeds, orders)
+                        mean  gec    sum   qa  worst_task               group                                    storage
+method                                                                                                                  
+ksplit_plus_online_bo  0.559  0.0  0.678  1.0         0.0  sharing (K-Split+)  1 LoRA (weights and energies paid inside)
+ksplit_plus_online_ow  0.559  0.0  0.678  1.0         0.0  sharing (K-Split+)  1 LoRA (weights and energies paid inside)
+dare_ties              0.534  0.0  0.601  1.0         0.0     merging (prior)                                     1 LoRA
+linear                 0.534  0.0  0.601  1.0         0.0     merging (prior)                                     1 LoRA
+split                  0.525  0.0  0.574  1.0         0.0     sharing (prior)                                     1 LoRA
+kshare                 0.516  0.0  0.549  1.0         0.0     sharing (prior)                    1 LoRA + r x r per task
+ksplit_plus_online     0.511  0.0  0.534  1.0         0.0  sharing (K-Split+)               1 LoRA (weights paid inside)
+kshare_online          0.510  0.0  0.531  1.0         0.0     sharing (prior)                    1 LoRA + r x r per task
+isoc                   0.507  0.0  0.522  1.0         0.0      merging (2025)                                     1 LoRA
+isocts                 0.507  0.0  0.522  1.0         0.0      merging (2025)                                     1 LoRA
+tsvm                   0.502  0.0  0.505  1.0         0.0      merging (2025)                                     1 LoRA
+adaptive               0.501  0.0  0.502  1.0         0.0  sharing (baseline)                                     1 LoRA
+kshare0                0.488  0.0  0.465  1.0         0.0  sharing (K-Split+)                 1 LoRA (cores paid inside)
+ksplit_plus_online_fm  0.485  0.0  0.455  1.0         0.0  sharing (K-Split+)               1 LoRA (weights paid inside)
+ksplit_plus            0.485  0.0  0.454  1.0         0.0  sharing (K-Split+)               1 LoRA (weights paid inside)
+kmerge                 0.367  0.0  0.601  0.5         0.0   merging (K-Merge)                                     1 LoRA
+regmean                0.360  0.0  0.079  1.0         0.0     merging (prior)               1 LoRA (+32 inputs per task)
+ties                   0.360  0.0  0.079  1.0         0.0     merging (prior)                                     1 LoRA
+knots                  0.193  0.0  0.079  0.5         0.0      merging (2025)                                     1 LoRA
+kmerge_off             0.180  0.0  0.039  0.5         0.0   merging (K-Merge)                                     1 LoRA
+
+[3] SIGNIFICANCE vs K-Merge, K = 2 (paired bootstrap over test examples, 2000 draws, Holm-corrected)
+               method   mean           95CI  worst_task  d_vs_kmerge  p_vs_kmerge  p_holm
+ksplit_plus_online_bo 0.5593 [0.556, 0.565]         0.0       0.1922          0.0     0.0
+ksplit_plus_online_ow 0.5593 [0.556, 0.565]         0.0       0.1922          0.0     0.0
+            dare_ties 0.5338 [0.529, 0.539]         0.0       0.1667          0.0     0.0
+               linear 0.5338 [0.529, 0.539]         0.0       0.1667          0.0     0.0
+                split 0.5248 [0.523, 0.527]         0.0       0.1577          0.0     0.0
+               kshare 0.5164 [0.512, 0.520]         0.0       0.1493          0.0     0.0
+   ksplit_plus_online 0.5113 [0.509, 0.513]         0.0       0.1442          0.0     0.0
+        kshare_online 0.5105 [0.507, 0.514]         0.0       0.1434          0.0     0.0
+                 isoc 0.5074 [0.504, 0.512]         0.0       0.1403          0.0     0.0
+               isocts 0.5074 [0.504, 0.512]         0.0       0.1403          0.0     0.0
+                 tsvm 0.5015 [0.482, 0.533]         0.0       0.1344          0.0     0.0
+             adaptive 0.5008 [0.499, 0.503]         0.0       0.1337          0.0     0.0
+              kshare0 0.4883 [0.486, 0.491]         0.0       0.1212          0.0     0.0
+ksplit_plus_online_fm 0.4850 [0.482, 0.487]         0.0       0.1179          0.0     0.0
+          ksplit_plus 0.4846 [0.482, 0.486]         0.0       0.1175          0.0     0.0
+               kmerge 0.3671 [0.362, 0.373]         0.0          NaN          NaN     NaN
+              regmean 0.3597 [0.358, 0.361]         0.0      -0.0074          0.0     0.0
+                 ties 0.3597 [0.358, 0.361]         0.0      -0.0074          0.0     0.0
+                knots 0.1930 [0.192, 0.194]         0.0      -0.1741          0.0     0.0
+           kmerge_off 0.1798 [0.179, 0.180]         0.0      -0.1873          0.0     0.0
+
+[4] KEY CONTRASTS, K = 2 (difference in normalised score, 95% CI, two-sided p)
+                        contrast  d_mean        mean_95CI  p_mean  d_worst       worst_95CI  p_worst  p_mean_holm
+                adaptive - split -0.0240 [-0.025, -0.023]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+                  kshare - split -0.0084 [-0.011, -0.005]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+               adaptive - kshare -0.0156 [-0.017, -0.013]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+                  split - linear -0.0090 [-0.014, -0.004]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+               adaptive - linear -0.0330 [-0.037, -0.029]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+                 kshare - linear -0.0174 [-0.020, -0.014]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+                  split - kmerge  0.1577 [+0.152, +0.162]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+               adaptive - kmerge  0.1337 [+0.129, +0.137]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+                 linear - kmerge  0.1667 [+0.167, +0.167]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+             ksplit_plus - split -0.0402 [-0.042, -0.037]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+            ksplit_plus - kshare -0.0318 [-0.034, -0.030]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+                kshare0 - kshare -0.0281 [-0.031, -0.025]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+            ksplit_plus - kmerge  0.1175 [+0.113, +0.121]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+            ksplit_plus - linear -0.0492 [-0.054, -0.046]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+ksplit_plus_online - ksplit_plus  0.0267 [+0.026, +0.028]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+          kshare_online - kshare -0.0059 [-0.009, -0.004]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+
+[5] WHICH TASKS SHARED A SLOT (K-Merge's cosine rule, same for every method)
+  seed 0 K=2 random   : sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it
+  seed 0 K=2 random2  : gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it  |  qa_en+qa_de+qa_es+qa_it
+
+[6] CAPACITY STRESS TEST: all 12 tasks in ONE slot that has r_s directions (normalised score; seeds [0])
+                        mean worst_task
+r_slot                     4          4
+method                                 
+kshare0                0.386        0.0
+ksplit_plus            0.386        0.0
+ksp_hooi0              0.386        0.0
+ksp_ontop              0.386        0.0
+kshare                 0.386        0.0
+ksp_basic              0.348        0.0
+ksp_als0               0.348        0.0
+isoc                   0.308        0.0
+isocts                 0.308        0.0
+ksp_uniform            0.219        0.0
+ksplit_plus_online_ow  0.073        0.0
+ksplit_plus_online_bo  0.073        0.0
+regmean                0.055        0.0
+kshare_online          0.053        0.0
+ksplit_plus_online     0.053        0.0
+ksplit_plus_online_fm  0.048        0.0
+tsvm                   0.026        0.0
+adaptive               0.020        0.0
+knots                  0.000        0.0
+kmerge_off             0.000        0.0
+kmerge                 0.000        0.0
+split                  0.000        0.0
+
+[6b] STRESS CONTRASTS, r_s = 4 (paired bootstrap over test examples; Holm over this list)
+                        contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+                adaptive - split  0.0199 [+0.019, +0.021]     0.0          0.0
+                  kshare - split  0.3860 [+0.383, +0.388]     0.0          0.0
+                   kshare - isoc  0.0776 [+0.071, +0.083]     0.0          0.0
+                    split - isoc -0.3084 [-0.317, -0.301]     0.0          0.0
+                  split - kmerge  0.0000 [+0.000, +0.000]     1.0          1.0
+            ksplit_plus - kshare  0.0000 [+0.000, +0.000]     1.0          1.0
+             ksplit_plus - split  0.3860 [+0.383, +0.388]     0.0          0.0
+          ksplit_plus - adaptive  0.3661 [+0.365, +0.367]     0.0          0.0
+                kshare0 - kshare  0.0000 [+0.000, +0.000]     1.0          1.0
+ksplit_plus_online - ksplit_plus -0.3333 [-0.333, -0.333]     0.0          0.0
+          kshare_online - kshare -0.3333 [-0.333, -0.333]     0.0          0.0
+            ksplit_plus - kmerge  0.3860 [+0.383, +0.388]     0.0          0.0
+
+[7] STORAGE OF THE NEW SLOTS (stored numbers / one LoRA of the same rank; must be <= 1 for K-Split+ and kshare0; dirs = share of the slot's directions kept; secs = time to fit the slot)
+                            storage_max  dirs_min  dirs_mean    secs  n
+kind             online r                                              
+diag             False  4        0.9992    0.9375     0.9549  0.1765  9
+                        32       0.9997    0.9570     0.9707  0.7994  4
+                 True   4        0.9992    0.9375     0.9375  1.5763  1
+                        32       1.0000    0.9609     0.9736  2.6507  4
+diag-bo          True   4        0.9994    0.9062     0.9062  2.0917  1
+                        32       0.9991    0.9570     0.9697  2.8486  4
+diag-fm          True   4        0.9992    0.9375     0.9375  0.0865  1
+                        32       0.9998    0.9570     0.9678  0.0704  4
+diag-ksp_als0    False  4        0.9877    0.9375     0.9375  0.1970  1
+diag-ksp_basic   False  4        0.9967    0.9375     0.9375  0.1378  1
+diag-ksp_hooi0   False  4        0.9967    0.9375     0.9375  0.2735  1
+diag-ksp_ontop   False  4        1.0536    1.0000     1.0000  0.3214  1
+diag-ksp_uniform False  4        0.9967    0.9375     0.9375  0.3973  1
+diag-ow          True   4        0.9994    0.9062     0.9062  1.9601  1
+                        32       0.9991    0.9570     0.9697  3.0461  4
+full             False  4        0.9810    0.8125     0.8125  0.2093  1
+                        32       0.9966    0.5742     0.6328  2.1890  4
+                 True   4        1.2143    1.0000     1.0000  0.4018  1
+                        32       2.1429    1.0000     1.0000  0.6746  4
+
+[8] K-MERGE++ (threshold = median pairwise similarity of the seed's adapters) vs K-Merge
+            mean  worst  threshold  kmerge_cosine_rule
+K order                                               
+2 random   0.373    0.0      0.231               0.348
+  random2  0.373    0.0      0.231               0.386
+
+[9] ROUTING WHEN SLOTS ARE SMALL: K-Merge's cosine rule vs capacity-aware routing (same storage)
+                                mean  largest_slot  worst
+K r_slot route    method                                 
+2 4      capacity adaptive     0.036             7    0.0
+                  ksplit_plus  0.386             7    0.0
+         cosine   adaptive     0.023             8    0.0
+                  ksplit_plus  0.386             8    0.0
+
+[10] BLACK-HOLE SLOTS: size of the largest slot after all arrivals
+             mean  max  size
+K kind                      
+2 clustered  9.00   11     6
+  random     7.75    8    20
+
+    share of merge decisions (slots of different sizes) that went to the largest slot (cosine to the averaged slot vs mean cosine to its members)
+             picked_largest  member_rule_largest
+K kind                                          
+2 clustered           0.769                0.731
+  random              0.586                0.586
+
+    cosine between a new adapter and a slot, by slot size
+           cos  member_cos
+K size                    
+2 1     0.2597      0.2597
+  2     0.3357      0.2872
+  3     0.3684      0.2979
+  4     0.2977      0.2233
+  5     0.3191      0.2315
+  6     0.4222      0.2979
+  7     0.3268      0.2279
+  8     0.1601      0.1048
+  9     0.4072      0.2446
+  10    0.4642      0.2743
+====================================================================================================

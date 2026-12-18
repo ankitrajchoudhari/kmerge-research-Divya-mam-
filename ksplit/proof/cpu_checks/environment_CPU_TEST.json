@@ -1,0 +1,134 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "peft": "0.22.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "gpu": null,
+  "run_mode": "CPU_TEST",
+  "model": "tiny-qwen",
+  "dtype": "torch.float32",
+  "fake_data": true
+ },
+ "mode": {
+  "seeds": [
+   0
+  ],
+  "n_train": 24,
+  "n_test": 4,
+  "epochs": 2,
+  "lr": 0.005,
+  "micro": 4,
+  "accum": 1,
+  "Ks": [
+   2
+  ],
+  "orders": [
+   "random",
+   "random2"
+  ],
+  "methods": [
+   "kmerge",
+   "linear",
+   "ties",
+   "dare_ties",
+   "regmean",
+   "split",
+   "kshare",
+   "adaptive",
+   "ksplit_plus",
+   "kshare0",
+   "ksplit_plus_online",
+   "kshare_online",
+   "ksplit_plus_online_ow",
+   "ksplit_plus_online_fm",
+   "ksplit_plus_online_bo",
+   "kmerge_off",
+   "tsvm",
+   "isoc",
+   "isocts",
+   "knots",
+   "ksp_uniform",
+   "ksp_hooi0",
+   "ksp_als0",
+   "ksp_basic",
+   "ksp_ontop"
+  ],
+  "stream_methods": [
+   "kmerge",
+   "linear",
+   "ties",
+   "dare_ties",
+   "regmean",
+   "split",
+   "kshare",
+   "adaptive",
+   "ksplit_plus",
+   "kshare0",
+   "ksplit_plus_online",
+   "kshare_online",
+   "ksplit_plus_online_ow",
+   "ksplit_plus_online_fm",
+   "ksplit_plus_online_bo",
+   "kmerge_off",
+   "tsvm",
+   "isoc",
+   "isocts",
+   "knots"
+  ],
+  "online_K": [
+   2
+  ],
+  "stress_r": [
+   4
+  ],
+  "stress_seeds": [
+   0
+  ],
+  "stress_methods": [
+   "kmerge",
+   "regmean",
+   "split",
+   "kshare",
+   "adaptive",
+   "ksplit_plus",
+   "kshare0",
+   "ksplit_plus_online",
+   "kshare_online",
+   "ksplit_plus_online_ow",
+   "ksplit_plus_online_fm",
+   "ksplit_plus_online_bo",
+   "kmerge_off",
+   "tsvm",
+   "isoc",
+   "isocts",
+   "knots",
+   "ksp_uniform",
+   "ksp_hooi0",
+   "ksp_als0",
+   "ksp_basic",
+   "ksp_ontop"
+  ],
+  "routing": [
+   [
+    2,
+    4
+   ]
+  ],
+  "routing_methods": [
+   "adaptive",
+   "ksplit_plus"
+  ],
+  "kmpp": true,
+  "kmpp_K": [
+   2
+  ],
+  "kmpp_methods": [
+   "kmerge",
+   "kmerge_off"
+  ],
+  "bh_orders": 20
+ }
+}
