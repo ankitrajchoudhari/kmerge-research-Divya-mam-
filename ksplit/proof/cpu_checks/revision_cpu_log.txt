@@ -1,0 +1,273 @@
+python 3.13.18 | torch 2.16.0+cpu | transformers 5.27.1 | peft 0.22.0 | internet OFF | GPU none | model /tmp/ksplit-checks/tiny-qwen
+[   0.0 min] RUN_MODE=CPU_REV | model=/tmp/ksplit-checks/tiny-qwen | device=cpu (cpu) | dtype=torch.float32 | tasks=12 | FAKE DATA (offline test)
+### cell 1 finished (3s)
+[   0.0 min] gec_en : train/test=24/4 | e.g. Marco will bring dinner tomorrow morning (en).  ->  Marco will bring dinner tomorrow morning (en).
+[   0.0 min] gec_de : train/test=24/4 | e.g. Anna will bring the books tomorrow morning (de).  ->  Anna will bring the books tomorrow morning (de).
+[   0.0 min] gec_es : train/test=24/4 | e.g. Paul will bring the tickets tomorrow morning (es).  ->  Paul will bring the tickets tomorrow morning (es).
+[   0.0 min] gec_it : train/test=24/4 | e.g. Marco will bring the report tomorrow morning (it).  ->  Marco will bring the report tomorrow morning (it).
+[   0.0 min] sum_en : train/test=24/4 | e.g. Lea: Can you bring the meeting? / Lea: Yes, tomorrow.  ->  Lea will bring the meeting tomorrow.
+[   0.0 min] sum_de : train/test=24/4 | e.g. Marco: Can you bring dinner? / Marco: Yes, tomorrow.  ->  Marco will bring dinner tomorrow.
+[   0.0 min] sum_es : train/test=24/4 | e.g. Marco: Can you bring dinner? / Tom: Yes, tomorrow.  ->  Tom will bring dinner tomorrow.
+[   0.0 min] sum_it : train/test=24/4 | e.g. Paul: Can you bring the car? / Paul: Yes, tomorrow.  ->  Paul will bring the car tomorrow.
+[   0.0 min] qa_en  : train/test=24/4 | e.g. Paul lives in Rome. Anna lives in Paris. || Q: Where does Paul live?  ->  Rome
+[   0.0 min] qa_de  : train/test=24/4 | e.g. Marco lives in Rome. Tom lives in Paris. || Q: Where does Marco live?  ->  Rome
+[   0.0 min] qa_es  : train/test=24/4 | e.g. Lea lives in Rome. Sara lives in Paris. || Q: Where does Lea live?  ->  Rome
+[   0.0 min] qa_it  : train/test=24/4 | e.g. Lea lives in Rome. Paul lives in Paris. || Q: Where does Lea live?  ->  Rome
+### cell 2 finished (3s)
+Loading weights:   0%|          | 0/26 [00:00<?, ?it/s]Loading weights: 100%|██████████| 26/26 [00:00<00:00, 7023.82it/s]
+[   0.0 min] LoRA modules: 8 (2 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=False
+### cell 3 finished (3s)
+### cell 4 finished (3s)
+[   0.0 min] slot self-test: 20/20 checks passed
+[   0.0 min] K-Split+ self-test: 12/12 checks passed
+[   0.0 min] 2025 baselines self-test: 7/7 checks passed
+[   0.0 min] K-Split+ ablations self-test: 7/7 checks passed
+[   0.0 min] revision self-test: 7/7 checks passed
+### cell 5 finished (5s)
+[   0.0 min] RegMean input statistics ready for 12 tasks (0s, kept on CPU, bf16) | non-finite entries 0 | weakest channel / mean channel energy 2.56e-02 | largest channel energy 2.69
+[   0.0 min] trained gec_en seed 0: 24 examples (0 too long), 12 steps, loss 5.856 -> 5.651 (0s)
+[   0.0 min] trained gec_de seed 0: 24 examples (0 too long), 12 steps, loss 5.873 -> 5.731 (0s)
+[   0.0 min] trained gec_es seed 0: 24 examples (0 too long), 12 steps, loss 5.849 -> 5.381 (0s)
+[   0.0 min] trained gec_it seed 0: 24 examples (0 too long), 12 steps, loss 5.864 -> 5.519 (0s)
+[   0.1 min] trained sum_en seed 0: 24 examples (0 too long), 12 steps, loss 5.699 -> 5.285 (0s)
+[   0.1 min] trained sum_de seed 0: 24 examples (0 too long), 12 steps, loss 5.722 -> 5.340 (0s)
+[   0.1 min] trained sum_es seed 0: 24 examples (0 too long), 12 steps, loss 5.707 -> 5.093 (0s)
+[   0.1 min] trained sum_it seed 0: 24 examples (0 too long), 12 steps, loss 5.722 -> 5.251 (0s)
+[   0.1 min] trained qa_en seed 0: 24 examples (0 too long), 12 steps, loss 5.436 -> 3.884 (0s)
+[   0.1 min] trained qa_de seed 0: 24 examples (0 too long), 12 steps, loss 5.450 -> 3.906 (0s)
+[   0.1 min] trained qa_es seed 0: 24 examples (0 too long), 12 steps, loss 5.446 -> 4.086 (0s)
+[   0.1 min] trained qa_it seed 0: 24 examples (0 too long), 12 steps, loss 5.435 -> 3.924 (0s)
+[   0.1 min] trained gec_en seed 10: 24 examples (0 too long), 12 steps, loss 5.840 -> 5.540 (0s)
+[   0.1 min] trained gec_de seed 10: 24 examples (0 too long), 12 steps, loss 5.851 -> 5.483 (0s)
+[   0.1 min] trained gec_es seed 10: 24 examples (0 too long), 12 steps, loss 5.849 -> 5.548 (0s)
+[   0.1 min] trained gec_it seed 10: 24 examples (0 too long), 12 steps, loss 5.863 -> 5.546 (0s)
+[   0.1 min] trained sum_en seed 10: 24 examples (0 too long), 12 steps, loss 5.737 -> 5.015 (0s)
+[   0.1 min] trained sum_de seed 10: 24 examples (0 too long), 12 steps, loss 5.719 -> 5.187 (0s)
+[   0.1 min] trained sum_es seed 10: 24 examples (0 too long), 12 steps, loss 5.725 -> 5.236 (0s)
+[   0.1 min] trained sum_it seed 10: 24 examples (0 too long), 12 steps, loss 5.729 -> 5.744 (0s)
+[   0.1 min] trained qa_en seed 10: 24 examples (0 too long), 12 steps, loss 5.377 -> 4.017 (0s)
+[   0.1 min] trained qa_de seed 10: 24 examples (0 too long), 12 steps, loss 5.436 -> 4.348 (0s)
+[   0.1 min] trained qa_es seed 10: 24 examples (0 too long), 12 steps, loss 5.493 -> 5.165 (0s)
+[   0.1 min] trained qa_it seed 10: 24 examples (0 too long), 12 steps, loss 6.073 -> 4.067 (0s)
+        base   solo   gain
+task                      
+gec_en   0.0  0.000  0.000
+gec_de   0.0  0.000  0.000
+gec_es   0.0  0.000  0.000
+gec_it   0.0  0.000  0.000
+sum_en   0.0  0.039  0.039
+sum_de   0.0  0.019  0.019
+sum_es   0.0  0.039  0.039
+sum_it   0.0  0.034  0.034
+qa_en    0.0  1.000  1.000
+qa_de    0.0  1.000  1.000
+qa_es    0.0  1.000  1.000
+qa_it    0.0  1.000  1.000
+[   0.1 min] NOTE gec_en seed 0: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE gec_en seed 10: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE gec_de seed 0: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE gec_de seed 10: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE gec_es seed 0: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE gec_es seed 10: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE gec_it seed 0: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE gec_it seed 10: the adapter barely beats the base model (gain +0.000)
+[   0.1 min] NOTE sum_de seed 0: the adapter barely beats the base model (gain +0.000)
+### cell 6 finished (12s)
+[   0.1 min] seed 0 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   0.1 min]    kmerge        mean normalised score 0.000 | worst task 0.000 | gec 0.000 sum 0.000 qa 0.000 (0s)
+[   0.2 min]    ksp_meancoef  mean normalised score 0.086 | worst task 0.000 | gec 0.000 sum 0.259 qa 0.000 (2s)
+[   0.2 min]    kmerge_perm   mean normalised score 0.000 | worst task 0.000 | gec 0.000 sum 0.000 qa 0.000 (0s)
+[   0.2 min]    kmerge_off_perm mean normalised score 0.333 | worst task 0.000 | gec 0.000 sum 0.000 qa 1.000 (0s)
+[   0.3 min]    kspo_orig     mean normalised score 0.343 | worst task 0.000 | gec 0.000 sum 0.029 qa 1.000 (6s)
+[   0.3 min] seed 0 K=2 clustered: slots = sum_en+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it+sum_de+sum_es+sum_it
+[   0.3 min]    kmerge        mean normalised score 0.343 | worst task 0.000 | gec 0.000 sum 0.029 qa 1.000 (1s)
+[   0.3 min]    ksp_meancoef  mean normalised score 0.343 | worst task 0.000 | gec 0.000 sum 0.029 qa 1.000 (2s)
+[   0.4 min]    kmerge_perm   mean normalised score 0.005 | worst task 0.000 | gec 0.000 sum 0.015 qa 0.000 (1s)
+[   0.4 min]    kmerge_off_perm mean normalised score 0.343 | worst task 0.000 | gec 0.000 sum 0.029 qa 1.000 (1s)
+[   0.5 min]    kspo_orig     mean normalised score 0.343 | worst task 0.000 | gec 0.000 sum 0.029 qa 1.000 (6s)
+[   0.5 min] seed 10 K=2 random   : slots = sum_en+sum_de+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it+sum_es
+[   0.5 min]    kmerge        mean normalised score 0.002 | worst task 0.000 | gec 0.000 sum 0.005 qa 0.000 (1s)
+[   0.5 min]    ksp_meancoef  mean normalised score 0.002 | worst task 0.000 | gec 0.000 sum 0.005 qa 0.000 (2s)
+[   0.5 min]    kmerge_perm   mean normalised score 0.002 | worst task 0.000 | gec 0.000 sum 0.005 qa 0.000 (0s)
+[   0.5 min]    kmerge_off_perm mean normalised score 0.335 | worst task 0.000 | gec 0.000 sum 0.005 qa 1.000 (0s)
+[   0.6 min]    kspo_orig     mean normalised score 0.345 | worst task 0.000 | gec 0.000 sum 0.034 qa 1.000 (6s)
+[   0.6 min] seed 10 K=2 clustered: slots = gec_en+gec_de+gec_es+gec_it+sum_en | sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+[   0.6 min]    kmerge        mean normalised score 0.002 | worst task 0.000 | gec 0.000 sum 0.005 qa 0.000 (1s)
+[   0.7 min]    ksp_meancoef  mean normalised score 0.002 | worst task 0.000 | gec 0.000 sum 0.005 qa 0.000 (2s)
+[   0.7 min]    kmerge_perm   mean normalised score 0.002 | worst task 0.000 | gec 0.000 sum 0.005 qa 0.000 (1s)
+[   0.7 min]    kmerge_off_perm mean normalised score 0.272 | worst task 0.000 | gec 0.000 sum 0.005 qa 0.812 (1s)
+[   0.8 min]    kspo_orig     mean normalised score 0.346 | worst task 0.000 | gec 0.000 sum 0.037 qa 1.000 (6s)
+[   0.8 min] seed 0 K=2 random2  : slots = gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it | qa_en+qa_de+qa_es+qa_it
+[   0.8 min]    split         mean normalised score 0.355 | worst task 0.000 | gec 0.000 sum 0.066 qa 1.000 (1s)
+[   0.8 min] online stream benchmark done
+[   0.9 min]    stress: 1 slot x  4 directions for 12 tasks | kspo_orig     mean normalised score 0.013 | worst task 0.000 (3s)
+[   0.9 min]    stress: 1 slot x  4 directions for 12 tasks | kspo_cur      mean normalised score 0.013 | worst task 0.000 (3s)
+[   1.0 min]    stress: 1 slot x  4 directions for 12 tasks | kspo_eq       mean normalised score 0.013 | worst task 0.000 (3s)
+[   1.0 min]    stress: 1 slot x  4 directions for 12 tasks | ksp_droprand  mean normalised score 0.013 | worst task 0.000 (1s)
+[   1.0 min]    stress: 1 slot x  4 directions for 12 tasks | ksp_dropfix   mean normalised score 0.013 | worst task 0.000 (1s)
+[   1.0 min]    stress: 1 slot x  4 directions for 12 tasks | split_rot     mean normalised score 0.006 | worst task 0.000 (1s)
+[   1.0 min]    stress: 1 slot x  4 directions for 12 tasks | ksp_meancoef  mean normalised score 0.086 | worst task 0.000 (0s)
+[   1.0 min]    stress: 1 slot x  4 directions for 12 tasks | knotsx0.5     mean normalised score 0.000 | worst task 0.000 (0s)
+[   1.1 min]    stress: 1 slot x  4 directions for 12 tasks | kspo_orig     mean normalised score 0.008 | worst task 0.000 (3s)
+[   1.1 min] capacity stress test done
+### cell 7 finished (69s)
+[   1.1 min] black-hole analysis: 12 runs, 120 merge decisions (0s)
+             mean  max  size
+K kind                      
+2 clustered  8.75   11    12 
+              picked_largest  member_rule_largest
+K kind                                          
+2 clustered            0.74                0.692 
+            cos  member_cos
+K size                    
+2 1     0.1982      0.1982
+  2     0.3455      0.3097
+  3     0.1336      0.1083
+  4     0.3017      0.2377
+  5     0.2300      0.1706
+  6     0.2772      0.1990
+  7     0.1268      0.0870
+  8     0.1919      0.1315
+  9     0.2714      0.1753
+  10    0.3196      0.1999
+[   1.1 min] K-Merge++ seed 0 K=2 random    (threshold 0.0280): gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+[   1.1 min] K-Merge++ seed 0 K=2 clustered (threshold 0.0280): gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+[   1.1 min] K-Merge++ seed 10 K=2 random    (threshold 0.0280): gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it | qa_en+qa_de+qa_es+qa_it
+[   1.1 min] K-Merge++ seed 10 K=2 clustered (threshold 0.0280): gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it | qa_en+qa_de+qa_es+qa_it
+[   1.1 min] deep-dive section done
+### cell 8 finished (71s)
+[   1.1 min] PEFT merge check (K-Merge's code path):
+      update_err    B_coef  B_resid    A_coef  A_resid  scaling  ratio  cos_rank_same  cos_max_diff  pred_agree  n_preds    peft
+step                                                                                                                            
+2            0.0  1.414214      0.0  1.414214      0.0      1.0    2.0           True           0.0         1.0        8  0.22.0
+3            0.0  1.154701      0.0  1.154701      0.0      1.0    3.0           True           0.0         1.0       12  0.22.0
+[   1.2 min] timing:
+                                   median       max
+what                   method                      
+slot build             adaptive  0.019097  0.034757
+                       kmerge    0.003713  0.004657
+                       split     0.018970  0.033255
+task switch            any       0.000056  0.000056
+token latency, batch 1 base      0.001094  0.001094
+                       lora      0.001974  0.001974
+[   1.3 min] arrival curve seed 0 orig: mean after the last arrival 0.013 (9s)
+[   1.5 min] arrival curve seed 0 cur: mean after the last arrival 0.013 (8s)
+[   1.6 min] arrival curve seed 0 eq: mean after the last arrival 0.013 (8s)
+[   1.7 min] own routing seed 0 K=2 random    cos: sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it | mean 0.343 worst 0.000 (6s)
+[   1.8 min] own routing seed 0 K=2 random    load: gec_de+gec_es+gec_it+sum_de+sum_es+sum_it | gec_en+sum_en+qa_en+qa_de+qa_es+qa_it | mean 0.343 worst 0.000 (6s)
+[   1.9 min] own routing seed 0 K=2 clustered cos: gec_en+gec_de+gec_es+gec_it+sum_de+sum_es+sum_it | sum_en+qa_en+qa_de+qa_es+qa_it | mean 0.343 worst 0.000 (6s)
+[   2.0 min] own routing seed 0 K=2 clustered load: gec_de+gec_it+sum_de+sum_es+qa_en+qa_de | gec_en+gec_es+sum_en+sum_it+qa_es+qa_it | mean 0.343 worst 0.000 (5s)
+[   2.0 min] rank sweep seed 0 done
+[   2.0 min] revision experiments done
+### cell 9 finished (126s)
+<cell 10>:203: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+====================================================================================================
+RESULTS SUMMARY (CPU_REV)
+====================================================================================================
+REAL BENCHMARK | mode=CPU_REV model=/tmp/ksplit-checks/tiny-qwen seeds=[0, 10] tasks=12 train/test=24/4 LoRA r=32 on q_proj+k_proj+v_proj+o_proj K=[2] orders=['random', 'clustered'] dtype=float32 runtime=2 min | FAKE DATA (pipeline test only) | regmean pinv fallbacks=0
+
+[1] SINGLE-TASK QUALITY (primary metric: GEC F0.5 / summarization ROUGE-L / QA F1; base = no adapter)
+        base   solo
+task               
+gec_en   0.0  0.000
+gec_de   0.0  0.000
+gec_es   0.0  0.000
+gec_it   0.0  0.000
+sum_en   0.0  0.039
+sum_de   0.0  0.019
+sum_es   0.0  0.039
+sum_it   0.0  0.034
+qa_en    0.0  1.000
+qa_de    0.0  1.000
+qa_es    0.0  1.000
+qa_it    0.0  1.000
+
+[2] LEADERBOARD, K = 2 slots (normalised score = task score / own adapter; mean over tasks, seeds, orders)
+                  mean  gec    sum     qa  worst_task               group                                    storage
+method                                                                                                              
+kspo_orig        0.344  0.0  0.032  1.000         0.0  sharing (K-Split+)  1 LoRA (weights and energies paid inside)
+kmerge_off_perm  0.321  0.0  0.010  0.953         0.0   merging (K-Merge)                                     1 LoRA
+ksp_meancoef     0.108  0.0  0.074  0.250         0.0   K-Split+ ablation                                     1 LoRA
+kmerge           0.087  0.0  0.010  0.250         0.0   merging (K-Merge)                                     1 LoRA
+kmerge_perm      0.002  0.0  0.006  0.000         0.0   merging (K-Merge)                                     1 LoRA
+
+[3] SIGNIFICANCE vs K-Merge, K = 2 (paired bootstrap over test examples, 2000 draws, Holm-corrected)
+         method   mean           95CI  worst_task  d_vs_kmerge  p_vs_kmerge  p_holm
+      kspo_orig 0.3441 [0.344, 0.345]         0.0       0.2575          0.0     0.0
+kmerge_off_perm 0.3210 [0.305, 0.331]         0.0       0.2344          0.0     0.0
+   ksp_meancoef 0.1082 [0.108, 0.109]         0.0       0.0216          0.0     0.0
+         kmerge 0.0866 [0.087, 0.087]         0.0          NaN          NaN     NaN
+    kmerge_perm 0.0020 [0.002, 0.002]         0.0      -0.0845          0.0     0.0
+
+[4] KEY CONTRASTS, K = 2 (difference in normalised score, 95% CI, two-sided p)
+                contrast  d_mean        mean_95CI  p_mean  d_worst       worst_95CI  p_worst  p_mean_holm
+kmerge_off_perm - kmerge  0.2344 [+0.219, +0.245]     0.0      0.0 [+0.000, +0.000]      1.0          0.0
+
+[5] WHICH TASKS SHARED A SLOT (K-Merge's cosine rule, same for every method)
+  seed 0 K=2 clustered: sum_en+qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it+sum_de+sum_es+sum_it
+  seed 0 K=2 random   : sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it
+  seed 0 K=2 random2  : gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it  |  qa_en+qa_de+qa_es+qa_it
+  seed 10 K=2 clustered: gec_en+gec_de+gec_es+gec_it+sum_en  |  sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+  seed 10 K=2 random   : sum_en+sum_de+sum_it+qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it+sum_es
+
+[6] CAPACITY STRESS TEST: all 12 tasks in ONE slot that has r_s directions (normalised score; seeds [0, 10])
+               mean worst_task
+r_slot            4          4
+method                        
+ksp_meancoef  0.086        0.0
+ksp_dropfix   0.013        0.0
+ksp_droprand  0.013        0.0
+kspo_cur      0.013        0.0
+kspo_eq       0.013        0.0
+kspo_orig     0.011        0.0
+split_rot     0.006        0.0
+
+[6b] STRESS CONTRASTS, r_s = 4 (paired bootstrap over test examples; Holm over this list)
+Empty DataFrame
+Columns: []
+Index: []
+
+[7] STORAGE OF THE NEW SLOTS (stored numbers / one LoRA of the same rank; must be <= 1 for K-Split+ and kshare0; dirs = share of the slot's directions kept; secs = time to fit the slot)
+                             storage_max  dirs_min  dirs_mean    secs  n
+kind              online r                                              
+diag              False  4        0.9967    0.9375     0.9375  0.3523  1
+                         32       0.9997    0.9609     0.9683  0.7593  8
+diag-cur          True   4        1.0000       NaN        NaN  1.8503  1
+diag-eq           True   4        1.0000       NaN        NaN  1.9929  1
+diag-ksp_dropfix  False  4        0.9877    0.9375     0.9375  0.4658  1
+diag-ksp_droprand False  4        0.9967    0.9375     0.9375  0.3421  1
+diag-orig         True   4        0.9994       NaN        NaN  1.9278  2
+                         32       1.0000       NaN        NaN  2.5397  8
+
+[8] K-MERGE++ (threshold = median pairwise similarity of the seed's adapters) vs K-Merge
+              mean  worst  threshold  kmerge_cosine_rule
+K order                                                 
+2 clustered  0.003    0.0      0.028               0.172
+  random     0.003    0.0      0.028               0.001
+
+[10] BLACK-HOLE SLOTS: size of the largest slot after all arrivals
+             mean  max  size
+K kind                      
+2 clustered  8.75   11    12
+
+    share of merge decisions (slots of different sizes) that went to the largest slot (cosine to the averaged slot vs mean cosine to its members)
+             picked_largest  member_rule_largest
+K kind                                          
+2 clustered            0.74                0.692
+
+    cosine between a new adapter and a slot, by slot size
+           cos  member_cos
+K size                    
+2 1     0.1982      0.1982
+  2     0.3455      0.3097
+  3     0.1336      0.1083
+  4     0.3017      0.2377
+  5     0.2300      0.1706
+  6     0.2772      0.1990
+  7     0.1268      0.0870
+  8     0.1919      0.1315
+  9     0.2714      0.1753
+  10    0.3196      0.1999
+====================================================================================================
+[   2.1 min] done: results in /tmp/ksplit-rev/tiny_qwen_r32_tr24-te4_ep2_lr0.005_FAKE, archived in /tmp/ksplit-rev/results.zip
+### cell 10 finished (127s)

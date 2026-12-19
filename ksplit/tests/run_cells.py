@@ -4,7 +4,9 @@ usage: run_cells.py NOTEBOOK_OR_CELL_DIR OUT_DIR MODEL_DIR [LAST_CELL]
 
 A test-only run mode (CPU_TEST) is added to the MODE table before the cells run; it covers every method
 reported in the paper, small sizes, two arrival orders, the crowded slot, K-Merge++, routing and the
-black-hole analysis. The notebook files themselves are not modified.
+black-hole analysis. CPU_REV (set KM_TEST_MODE=CPU_REV) covers the second-revision runs: the online rules,
+controls, per-arrival scores, routing from the stored slots, the PEFT check, dilution, the rank sweep and a
+seed with its own A init per task. The notebook files themselves are not modified.
 """
 import json
 import os
@@ -25,6 +27,22 @@ CPU_TEST = '''
                      routing=[(2, 4)], routing_methods=["adaptive", "ksplit_plus"], kmpp=True, kmpp_K=[2],
                      kmpp_methods=["kmerge", "kmerge_off"], bh_orders=20),
 '''
+CPU_REV = '''
+    "CPU_REV": dict(seeds=[0, 10], n_train=24, n_test=4, epochs=2, lr=5e-3, micro=4, accum=1, Ks=[2],
+                    orders=["random", "clustered"],
+                    methods=REPORTED + NEW_METHODS + MERGE25 + ABLATIONS + ONLINE3 + DROPS + CONTROLS,
+                    stream_methods=["kmerge", "ksp_meancoef", "kmerge_perm", "kmerge_off_perm", "kspo_orig"],
+                    online_K=[2], stream_extra=[(0, 2, "random2", "split")],
+                    stress_r=[4], stress_seeds=[0], stress_methods=ONLINE3 + DROPS + ["split_rot", "ksp_meancoef"],
+                    stress_extra=[(0, 4, "knotsx0.5"), (10, 4, "kspo_orig")],
+                    routing=[], routing_methods=[], kmpp=True, kmpp_K=[2], kmpp_thr=0.028,
+                    kmpp_methods=["kmerge", "kmerge_off"], bh_orders=0,
+                    checks=dict(seed=0, tasks=["gec_en", "gec_de", "sum_en"], n=4),
+                    arrival=dict(seeds=[0], r=4, order="random", n=2),
+                    own_route=dict(seeds=[0], K=2, routes=["cos", "load"]),
+                    dilution=dict(seed=0, K=2, order="clustered", scales=[2, 4]),
+                    rank_sweep=dict(seeds=[0], ranks=[1, 4])),
+'''
 REPORTED = 'REPORTED = ["kmerge", "linear", "ties", "dare_ties", "regmean", "split", "kshare", "adaptive"]\n'
 
 path = Path(src)
@@ -34,9 +52,10 @@ else:
     nb = json.loads(path.read_text())
     cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
 setup = next(i for i, c in enumerate(cells) if "\nMODE = {" in c)
-cells[setup] = cells[setup].replace("\nMODE = {", "\n" + REPORTED + "MODE = {" + CPU_TEST, 1)
+extra = CPU_REV if "ONLINE3 = " in cells[setup] else ""
+cells[setup] = cells[setup].replace("\nMODE = {", "\n" + REPORTED + "MODE = {" + CPU_TEST + extra, 1)
 
-os.environ.update(KM_MODE="CPU_TEST", KM_MODEL=model_dir, KM_FAKE_DATA="1", KM_OUT=out_dir, KM_DTYPE="fp32",
+os.environ.update(KM_MODE=os.environ.get("KM_TEST_MODE", "CPU_TEST"), KM_MODEL=model_dir, KM_FAKE_DATA="1", KM_OUT=out_dir, KM_DTYPE="fp32",
                   KM_INPUT="/nonexistent")
 import torch  # noqa: E402
 

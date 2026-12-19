@@ -36,6 +36,9 @@ logs and checksums.
 | kmerge-ksplit-g-ow4a / -g-ow4b | `G_OW4A`, `G_OW4B` | Qwen2.5-1.5B | 0-2 | stored-energy refit on the K = 4 stream |
 | kmerge-ksplit-h-a / -h-b | `H_A`, `H_B` | Qwen2.5-1.5B | 0-2 | merging methods of 2025, K-Split+ ablations, two more random orders |
 | kmerge-ksplit-q3b / -q3b1 | `Q3B`, `Q3B1` | Qwen2.5-3B | 0, 1 | main methods on a larger model |
+| kmerge-ksplit-i-a1 / -i-a2 / -i-b | `I_A1`, `I_A2`, `I_B` | Qwen2.5-1.5B | 0-2 | second revision: online refits under three weightings with the cap checked at every arrival, scores after each arrival, slots chosen from the stored state, controls (random and fixed drops, rotating split, shared mean weights, permuted factors, scaled merges, dilution, rank sweep), K-Merge++ at 0.028, the PEFT check and timing |
+| kmerge-ksplit-i-l | `I_L` | Llama-3.2-1B | 0-2 | the three online weightings in the crowded slot |
+| kmerge-ksplit-i-c | `I_C` | Qwen2.5-1.5B | 10 | seed 0 retrained with a different A initialisation for every task |
 
 All runs used one Tesla T4, Python 3.13, PyTorch 2.11, Transformers 5.20 and PEFT 0.21 (the earlier benchmark
 run: Transformers 5.16 and PEFT 0.20), as their logs in `proof/` show. The 21 runs took 49.3 GPU hours.
@@ -53,6 +56,14 @@ bash tests/run_all_checks.sh ORIGINAL_NOTEBOOK notebooks/kmerge_ksplit.ipynb /tm
 `ORIGINAL_NOTEBOOK` is the code that produced the runs (the `kmerge-ksplit-q3b1` notebook on Kaggle). The
 script compares every slot type built by both versions, runs both notebooks from the first cell to the last
 and compares every output, then trains the adapters twice to check that training is reproducible.
+
+The second-revision code has its own CPU mode, which runs every new section once:
+
+```
+KM_TEST_MODE=CPU_REV python tests/run_cells.py notebooks/kmerge_ksplit.ipynb /tmp/ksplit-rev /tmp/ksplit-checks/tiny-qwen
+```
+
+`tools/peft_merge_versions.py` repeats K-Merge's PEFT merge step on random factors under several PEFT versions.
 
 ## Recomputing the paper's contrasts from the run outputs
 

@@ -1,0 +1,2 @@
+cleaned notebook before and after the second-revision changes, CPU_TEST mode, same adapters:
+values compared: 16925 | problems: 0
