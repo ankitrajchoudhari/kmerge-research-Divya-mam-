@@ -1,6 +1,6 @@
 # Verification of the benchmark notebook
 
-Checked on 18 December 2026. "Original" is the code that ran on Kaggle for the last run (`kmerge-ksplit-q3b1`,
+Checked on 18 December 2026; S2b, R4, R5 and the lab test bed (R7) re-checked on 19 December. "Original" is the code that ran on Kaggle for the last run (`kmerge-ksplit-q3b1`,
 pulled back through the Kaggle API; its nine code cells are recorded in `proof/code_provenance.json`).
 "Cleaned" is `notebooks/kmerge_ksplit.ipynb`. Each line says PASS, FAIL or NOT VERIFIED and the evidence.
 
@@ -26,7 +26,7 @@ pulled back through the Kaggle API; its nine code cells are recorded in `proof/c
 |---|---|---|---|
 | S1 | Metrics match the paper | PARTIAL | Grammar F0.5 (difflib word edits, pooled over the test set) and QA token F1 (punctuation and articles removed) match the description. ROUGE-L tokenises with `\w+|[^\w\s]`, so punctuation marks count as tokens; the paper says "word tokens". The same metric is used for every method, so comparisons hold, but the description should be corrected. |
 | S2 | Train/test separation | PASS (by construction) | English: BEA-2019 train vs. dev; German: fm-train vs. fm-test; Spanish: COWS-L2H train vs. test; Italian: split by learner essay (hash of the essay id), so no essay is in both; SAMSum train vs. test; SQuAD train vs. validation. Translated test sets are translations of the English test sets. |
-| S2b | No duplicates across splits | NOT VERIFIED | Duplicates are removed within a split only. A check on the real task file needs the data (it is not stored here). |
+| S2b | No duplicates across splits | PASS, one note | Checked on the task file of run h-b (`kmerge_real/data/tasks_tr800-te150.json`, MD5 e2751227, SHA-256 6de18510; the same file as every run except q3b1, see T11) with `tools/split_overlap.py` (Jaccard of character 5-grams). No test item of any task equals a training item. Italian grammar: 7 of 150 test sentences have a near-identical training sentence (similarity at least 0.85; 4 identical after lowercasing and removing punctuation; indices 26, 36, 66, 68, 91, 104, 124), all formulaic greetings and closings. Leaving them out changes no reported 12-task mean by more than 0.11 points (the Italian grammar score by at most 1.34, for K-Merge (code) in the crowded slot) and no listed paired difference by more than 0.05 (`tools/drop_items.py`). Every other task: highest similarity 0.69 (German grammar), at most 0.17 for summarization and QA; no QA test context occurs in training. The translated summarization test sets are parallel to the English test set (150 of 150 dialogues with the same speakers) and none matches an English training dialogue. In the translated QA test sets the reference answer occurs verbatim in the context for 62.0% (German), 60.0% (Spanish) and 55.3% (Italian) of questions (English 100%). Files: `proof/split_overlap/`. |
 | S3 | No test information used for tuning | FAIL (minor) | The grammar output cap is the longest *test reference* plus 12 tokens (at most 160). It is the same for every method, so no method gains, but the sentence "No hyperparameter was tuned on test data" needs this qualification. Left unchanged, because changing it would change the results. |
 | S4 | Fair comparisons | PASS, with notes | Every method uses the slot assignment K-Merge produces on the same stream. Merges use scaling coefficient 1 (stated). When tasks outnumber directions, split gives the spare directions to the first tasks of the slot, and slots list grammar tasks first; the paper should state this order. |
 | S5 | Statistics | PASS (scope must be stated) | Paired bootstrap over test examples (2,000 draws) and Holm's step-down correction are implemented correctly. Seeds, orders and tasks are fixed, so the intervals cover test-set sampling only. |
@@ -42,9 +42,10 @@ pulled back through the Kaggle API; its nine code cells are recorded in `proof/c
 | R1 | Result files are the ones recorded when the paper's numbers were made | PASS | 63 of 63 MD5 checksums (evaluation cache, stream and stress results of 21 runs) equal the evidence ledger. |
 | R2 | Main differences recomputed from the raw files | PASS | 12 of 12 paired differences and their 95% intervals match the paper to 0.1 points (`proof/paper_contrasts_recomputed.csv`). |
 | R3 | Software versions in the appendix | PASS | Logs: Python 3.13.16, PyTorch 2.11.0, Transformers 5.20.2, PEFT 0.21.2 on a Tesla T4; the earlier run Transformers 5.16.1, PEFT 0.20.0. |
-| R4 | Compute | PARTIAL | The 21 benchmark runs took 49.3 GPU hours (sum of log times). The paper's 60 hours also counts the merge-lab and development runs, which were not re-checked here. |
-| R5 | Every run used the same method code | NOT VERIFIED independently | Earlier runs used earlier versions of cells 3-9; methods were added over time. The project's earlier checks (a re-evaluation of 96 rows from scratch and unit tests, both with difference 0.0) indicate unchanged outputs for K-Split+; they were not repeated here. |
+| R4 | Compute | PASS | 60.2 GPU hours over 25 Kaggle runs, from the run logs: the 21 benchmark runs 49.3 h, the two merge-lab runs 1.96 h and 8.10 h, the development run 0.88 h and the unit-test run 43 s. |
+| R5 | Every run used the same method code | PASS | The 21 runs used six notebook versions. Each version was pulled back from Kaggle and its cells matched the MD5s in `proof/code_provenance.json`. Versions 1, 2 and 4 were run on the CPU test setting against the cleaned notebook (`tests/compare_slots.py`, after the mechanical patches in `proof/older_versions/patches.json` that make them run there): 12, 12 and 16 methods, 8,640, 8,640 and 11,520 factor tensors, largest difference 0.0 (`proof/older_versions/*.log`). Version 3 is version 4 without the K-Merge (code) block; version 5 differs from version 6 only in the summary cell; version 6 is the code of T4/T5. The oldest run (`kmerge-real-benchmark`) has the same method code as version 4 apart from the slot builder's signature and the online branches, and the same training and data cells. 2,246 cached evaluations stored by more than one run have identical values. Two things differ between versions without touching the methods: length-sorted generation batches (on for Qwen seed 2, Llama and 3B; the same for every method of a seed) and the random draw of the grouped arrival orders in the black-hole analysis, so grouped-order percentages differ by draw (100.0% vs 90.7% in the first runs, 98.8% vs 87.0% in the last). |
 | R6 | Pooling script | NOTE | `tools/pool_contrasts.py` is the 23 November version. The version used for the final 3B re-pooling (MD5 071c1117) is not in this folder. The 23 November version reproduces the twelve contrasts in R2. |
+| R7 | Lab test bed (Table 1) | PASS | All 24 values of Table 1 and the 5 numbers of the text about it recomputed from `data/kaggle_outputs/lab05` and `lab15` with `tools/table1_lab.py` (`proof/table1/table1_check.txt`). The 20 lab15 files equal the latest Kaggle output of the merge-lab notebook (MD5); the lab05 files equal its version 4 output (sequence results, sequence summary, results summary). Version 4's log: full mode, Qwen2.5-0.5B-Instruct, rank 8, alpha 16, q and v projections, 3 epochs, learning rate 5e-4, batch size 8, exact-match scoring. |
 
 ## 4. What changed, cell by cell
 
@@ -73,7 +74,7 @@ with the original.
 | Black-hole slot, K-Merge++, routing (Sec. 3, 5.4, Figure 2b) | black hole: a-stream, b-seed2s, l-main, q3b; K-Merge++: a-stream, b-seed2m, e-koff-a/b; routing: a-stress | `blackhole_*.csv`, `kmpp_results.csv`, `routing_results.csv` | R1 |
 | 2025 merges, ablations, new orders (Tables 9-11) | h-a, h-b | `stream_results.csv`, `stress_results.csv` | R1, R2 (two rows) |
 | Qwen2.5-3B (Table 12) | q3b, q3b1 | as above | R1 |
-| Lab test bed (Table 1) | merge-lab runs, folder `data/kaggle_outputs/lab05`, `lab15` at the top of this repository | | not re-checked here |
+| Lab test bed (Table 1) | merge-lab runs, folder `data/kaggle_outputs/lab05`, `lab15` at the top of this repository | `sequence_summary.csv` | R7 |
 
 ## 6. How to reproduce
 
@@ -82,6 +83,9 @@ with the original.
   `proof/kaggle_runs/*/kmerge_real/<config>/`, take the union of the stream and stress results (later runs
   replace earlier rows with the same seed, K, order, method and task), keep the orders `random` and `clustered`
   for the main table, and run `tools/pool_contrasts.py ... --common`.
+* **Table 1 (seconds):** `python tools/table1_lab.py ../data/kaggle_outputs/lab05 ../data/kaggle_outputs/lab15`.
+* **Train/test overlap (a minute):** `python tools/split_overlap.py <task file>`; the effect of leaving items out:
+  `python tools/drop_items.py --runs proof/kaggle_runs --task gec_it --drop 26 36 66 68 91 104 124`.
 * **From scratch on Kaggle:** run the modes in the README's table in order, attaching each finished run as input to
   the next. A rerun gives close but not bit-identical numbers: GPU kernels are not deterministic, and the Kaggle
   image and the Hugging Face files may have changed (compare with `environment_<mode>.json` and
@@ -94,6 +98,8 @@ with the original.
 * Equality with the original was shown on that CPU setting. On a GPU, both versions run the same operations in the
   same order.
 * Nothing here re-trains the paper's adapters. The paper's numbers are checked from the stored outputs (R1, R2).
+* The task file behind S2b is not stored here, because of the corpora's licences; the check names its checksums,
+  and it can be downloaded from the output of the h-b run.
 
 ## 8. Records
 

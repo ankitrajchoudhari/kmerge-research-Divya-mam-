@@ -1,0 +1,15 @@
+$ python table1_lab.py ../../data/kaggle_outputs/lab05 ../../data/kaggle_outputs/lab15
+                   weakest 0.5B  weakest 1.5B  s.d. of mean 0.5B  runs
+changed rule                                                          
+K-Merge                    81.2          96.1                2.6    72
+most similar pair          85.7          95.7                0.8    72
+oracle (labelled)          84.9          97.2                1.8    72
+Eq. 3 on dW                86.4          96.7                2.2    72
+TIES                       91.2          95.7                1.7    72
+RegMean-style              95.2          98.1                1.5    72
+split (no avg.)            99.0          99.7                0.5    72
+K-Share (no avg.)          98.8          99.4                0.4    72
+
+better partners: +4.47 (0.5B), +1.08 (1.5B)
+RegMean-style: +13.99; split: +17.72 (0.5B)
+s.d. of the mean score over the runs: 2.63 (K-Merge) -> 0.46 (split)

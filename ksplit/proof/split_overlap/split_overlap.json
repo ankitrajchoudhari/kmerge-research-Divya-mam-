@@ -1,0 +1,171 @@
+{
+ "file": {
+  "md5": "e2751227590e540c57eb585ac423e9fb",
+  "sha256": "6de18510be6e33e70b50118e28c9cc9fe07e0d5909a2054f8bc253198f75ce72"
+ },
+ "similarity": "Jaccard of character 5-grams after lowercasing and removing punctuation; QA uses context + question",
+ "tasks": {
+  "gec_en": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.433
+  },
+  "gec_de": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.694
+  },
+  "gec_es": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.541
+  },
+  "gec_it": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [
+    26,
+    36,
+    66,
+    68
+   ],
+   "near_0.80": 7,
+   "near_0.85": [
+    26,
+    36,
+    66,
+    68,
+    91,
+    104,
+    124
+   ],
+   "near_0.90": 6,
+   "max_similarity": 1.0
+  },
+  "sum_en": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.13
+  },
+  "sum_de": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.167
+  },
+  "sum_es": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.14
+  },
+  "sum_it": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.16
+  },
+  "qa_en": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.129,
+   "test_contexts_in_train": 0,
+   "answer_in_context": 1.0,
+   "answer_in_context_ignore_case": 1.0
+  },
+  "qa_de": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.112,
+   "test_contexts_in_train": 0,
+   "answer_in_context": 0.62,
+   "answer_in_context_ignore_case": 0.66
+  },
+  "qa_es": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.136,
+   "test_contexts_in_train": 0,
+   "answer_in_context": 0.6,
+   "answer_in_context_ignore_case": 0.693
+  },
+  "qa_it": {
+   "n_train": 800,
+   "n_test": 150,
+   "exact_raw": 0,
+   "exact_normalized": [],
+   "near_0.80": 0,
+   "near_0.85": [],
+   "near_0.90": 0,
+   "max_similarity": 0.126,
+   "test_contexts_in_train": 0,
+   "answer_in_context": 0.553,
+   "answer_in_context_ignore_case": 0.62
+  }
+ },
+ "translated_summaries": {
+  "sum_de": {
+   "same_speakers_as_english_test_item": 150,
+   "speakers_match_an_english_train_item": 0,
+   "of_which_also_match_their_english_test_item": 0
+  },
+  "sum_es": {
+   "same_speakers_as_english_test_item": 150,
+   "speakers_match_an_english_train_item": 0,
+   "of_which_also_match_their_english_test_item": 0
+  },
+  "sum_it": {
+   "same_speakers_as_english_test_item": 150,
+   "speakers_match_an_english_train_item": 0,
+   "of_which_also_match_their_english_test_item": 0
+  }
+ }
+}

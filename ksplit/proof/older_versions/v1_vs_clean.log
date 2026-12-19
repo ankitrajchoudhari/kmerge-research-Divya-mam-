@@ -1,0 +1,45 @@
+PRE-FLIGHT | python 3.13.18 | torch 2.16.0+cpu | transformers 5.27.1 | peft 0.22.0 | internet OFF | GPU none | model tiny-qwen
+[   0.0 min] RUN_MODE=NEW_SMOKE | model=tiny-qwen | device=cpu (cpu) | dtype=torch.float32 | tasks=12 | FAKE DATA (offline test)
+[   0.0 min] gec_en : train/test=24/10 | e.g. Marco will bring dinner tomorrow morning (en).  ->  Marco will bring dinner tomorrow morning (en).
+[   0.0 min] gec_de : train/test=24/10 | e.g. Anna will bring the report tomorrow morning (de).  ->  Anna will bring the report tomorrow morning (de).
+[   0.0 min] gec_es : train/test=24/10 | e.g. Paul will bring the tickets tomorrow morning (es).  ->  Paul will bring the tickets tomorrow morning (es).
+[   0.0 min] gec_it : train/test=24/10 | e.g. Marco will bring the books tomorrow morning (it).  ->  Marco will bring the books tomorrow morning (it).
+[   0.0 min] sum_en : train/test=24/10 | e.g. Marco: Can you bring dinner? / Tom: Yes, tomorrow.  ->  Tom will bring dinner tomorrow.
+[   0.0 min] sum_de : train/test=24/10 | e.g. Marco: Can you bring the car? / Marco: Yes, tomorrow.  ->  Marco will bring the car tomorrow.
+[   0.0 min] sum_es : train/test=24/10 | e.g. Lea: Can you bring the car? / Anna: Yes, tomorrow.  ->  Anna will bring the car tomorrow.
+[   0.0 min] sum_it : train/test=24/10 | e.g. Sara: Can you bring the tickets? / Tom: Yes, tomorrow.  ->  Tom will bring the tickets tomorrow.
+[   0.0 min] qa_en  : train/test=24/10 | e.g. Anna lives in Rome. Lea lives in Paris. || Q: Where does Anna live?  ->  Rome
+[   0.0 min] qa_de  : train/test=24/10 | e.g. Anna lives in Rome. Lea lives in Paris. || Q: Where does Anna live?  ->  Rome
+[   0.0 min] qa_es  : train/test=24/10 | e.g. Anna lives in Rome. Marco lives in Paris. || Q: Where does Anna live?  ->  Rome
+[   0.0 min] qa_it  : train/test=24/10 | e.g. Sara lives in Rome. Paul lives in Paris. || Q: Where does Sara live?  ->  Rome
+Loading weights:   0%|          | 0/26 [00:00<?, ?it/s]Loading weights: 100%|██████████| 26/26 [00:00<00:00, 5435.20it/s]
+[   0.0 min] LoRA modules: 8 (2 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=False
+[   0.0 min] SLOT MATH SELF-TEST: 31/31 checks passed
+[   0.0 min] K-SPLIT+ SELF-TEST: 12/12 checks passed
+python 3.13.18 | torch 2.16.0+cpu | transformers 5.27.1 | peft 0.22.0 | internet OFF | GPU none | model tiny-qwen
+[   0.0 min] RUN_MODE=NEW_SMOKE | model=tiny-qwen | device=cpu (cpu) | dtype=torch.float32 | tasks=12 | FAKE DATA (offline test)
+[   0.0 min] gec_en : train/test=24/10 | e.g. Marco will bring dinner tomorrow morning (en).  ->  Marco will bring dinner tomorrow morning (en).
+[   0.0 min] gec_de : train/test=24/10 | e.g. Anna will bring the report tomorrow morning (de).  ->  Anna will bring the report tomorrow morning (de).
+[   0.0 min] gec_es : train/test=24/10 | e.g. Paul will bring the tickets tomorrow morning (es).  ->  Paul will bring the tickets tomorrow morning (es).
+[   0.0 min] gec_it : train/test=24/10 | e.g. Marco will bring the books tomorrow morning (it).  ->  Marco will bring the books tomorrow morning (it).
+[   0.0 min] sum_en : train/test=24/10 | e.g. Marco: Can you bring dinner? / Tom: Yes, tomorrow.  ->  Tom will bring dinner tomorrow.
+[   0.0 min] sum_de : train/test=24/10 | e.g. Marco: Can you bring the car? / Marco: Yes, tomorrow.  ->  Marco will bring the car tomorrow.
+[   0.0 min] sum_es : train/test=24/10 | e.g. Lea: Can you bring the car? / Anna: Yes, tomorrow.  ->  Anna will bring the car tomorrow.
+[   0.0 min] sum_it : train/test=24/10 | e.g. Sara: Can you bring the tickets? / Tom: Yes, tomorrow.  ->  Tom will bring the tickets tomorrow.
+[   0.0 min] qa_en  : train/test=24/10 | e.g. Anna lives in Rome. Lea lives in Paris. || Q: Where does Anna live?  ->  Rome
+[   0.0 min] qa_de  : train/test=24/10 | e.g. Anna lives in Rome. Lea lives in Paris. || Q: Where does Anna live?  ->  Rome
+[   0.0 min] qa_es  : train/test=24/10 | e.g. Anna lives in Rome. Marco lives in Paris. || Q: Where does Anna live?  ->  Rome
+[   0.0 min] qa_it  : train/test=24/10 | e.g. Sara lives in Rome. Paul lives in Paris. || Q: Where does Sara live?  ->  Rome
+Loading weights:   0%|          | 0/26 [00:00<?, ?it/s]Loading weights: 100%|██████████| 26/26 [00:00<00:00, 22785.60it/s]
+[   0.0 min] LoRA modules: 8 (2 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=False
+[   0.0 min] slot self-test: 20/20 checks passed
+[   0.0 min] K-Split+ self-test: 12/12 checks passed
+[   0.0 min] 2025 baselines self-test: 7/7 checks passed
+[   0.0 min] K-Split+ ablations self-test: 5/5 checks passed
+methods compared: 12 | not in both versions: ['adaptive_fair', 'isoc', 'isocts', 'kmerge_off', 'knots', 'ksp_als0', 'ksp_basic', 'ksp_hooi0', 'ksp_ontop', 'ksp_uniform', 'ksplit_plus_online_bo', 'ksplit_plus_online_fm', 'ksplit_plus_online_ow', 'tsvm', 'wadaptive', 'wsplit']
+factor tensors compared: 8640 | largest absolute difference: 0.000e+00 | mismatches: 0
+
+real	1m12.889s
+user	1m25.757s
+sys	0m0.948s
+exit 0
