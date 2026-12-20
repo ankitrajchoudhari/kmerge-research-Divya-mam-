@@ -1,0 +1,71 @@
+{
+ "environment": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "gpu": "Tesla T4",
+  "run_mode": "I_L",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "dtype": "torch.float16",
+  "fake_data": false
+ },
+ "mode": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "n_train": 800,
+  "n_test": 150,
+  "epochs": 2,
+  "lr": 0.0001,
+  "micro": 4,
+  "accum": 2,
+  "Ks": [
+   2
+  ],
+  "fast_eval": true,
+  "orders": [
+   "random",
+   "clustered"
+  ],
+  "methods": [
+   "kmerge",
+   "linear",
+   "ties",
+   "regmean",
+   "split",
+   "kshare",
+   "adaptive",
+   "ksplit_plus",
+   "kshare0",
+   "kmerge_off",
+   "ksplit_plus_online_ow",
+   "kspo_orig",
+   "kspo_cur",
+   "kspo_eq"
+  ],
+  "stream_methods": [],
+  "stress_r": [
+   4,
+   8
+  ],
+  "stress_seeds": [
+   0,
+   1,
+   2
+  ],
+  "stress_methods": [
+   "kspo_orig",
+   "kspo_cur",
+   "kspo_eq"
+  ],
+  "routing": [],
+  "routing_methods": [],
+  "kmpp": false,
+  "bh_orders": 0
+ }
+}

@@ -590,5 +590,50 @@
   ],
   "private": true,
   "notebook": "notebooks/kmerge_ksplit.ipynb at 8f43483, RUN_MODE set"
+ },
+ "kmerge-ksplit-i-a2": {
+  "mode": "I_A2",
+  "cells": 10,
+  "same_as_q3b1": [],
+  "cell_md5": [
+   "e867cf27",
+   "a3c6010b",
+   "58fcadd5",
+   "0037be1b",
+   "04dc6098",
+   "4c777aee",
+   "8d59684f",
+   "d79de337",
+   "9ef5b9b9",
+   "342941d3"
+  ],
+  "sources": [
+   "ankitrajchoudhari01/kmerge-ksplit-e-koff-a"
+  ],
+  "private": true,
+  "notebook": "notebooks/kmerge_ksplit.ipynb at 8f43483, RUN_MODE set"
+ },
+ "kmerge-ksplit-i-l": {
+  "mode": "I_L",
+  "cells": 10,
+  "same_as_q3b1": [],
+  "cell_md5": [
+   "d246fff2",
+   "a3c6010b",
+   "58fcadd5",
+   "0037be1b",
+   "04dc6098",
+   "4c777aee",
+   "8d59684f",
+   "d79de337",
+   "9ef5b9b9",
+   "342941d3"
+  ],
+  "sources": [
+   "ankitrajchoudhari01/kmerge-ksplit-l-seed1",
+   "ankitrajchoudhari01/kmerge-ksplit-l-seed2"
+  ],
+  "private": true,
+  "notebook": "notebooks/kmerge_ksplit.ipynb at 8f43483, RUN_MODE set"
  }
 }
