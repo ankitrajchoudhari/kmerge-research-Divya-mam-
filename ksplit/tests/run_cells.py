@@ -6,7 +6,9 @@ A test-only run mode (CPU_TEST) is added to the MODE table before the cells run;
 reported in the paper, small sizes, two arrival orders, the crowded slot, K-Merge++, routing and the
 black-hole analysis. CPU_REV (set KM_TEST_MODE=CPU_REV) covers the second-revision runs: the online rules,
 controls, per-arrival scores, routing from the stored slots, the PEFT check, dilution, the rank sweep and a
-seed with its own A init per task. The notebook files themselves are not modified.
+seed with its own A init per task. CPU_PAIRS (KM_TEST_MODE=CPU_PAIRS) covers the worksheet pairs: the C and O
+refits on both orders, with the slot saved and counted in a fresh process after every arrival. The notebook files
+themselves are not modified.
 """
 import json
 import os
@@ -43,6 +45,14 @@ CPU_REV = '''
                     dilution=dict(seed=0, K=2, order="clustered", scales=[2, 4]),
                     rank_sweep=dict(seeds=[0], ranks=[1, 4])),
 '''
+CPU_PAIRS = '''
+    "CPU_PAIRS": dict(seeds=[0], n_train=24, n_test=4, epochs=2, lr=5e-3, micro=4, accum=1, Ks=[2],
+                      orders=["random", "clustered"], methods=REPORTED + NEW_METHODS + ONLINE3, stream_methods=[],
+                      stress_r=[4], stress_seeds=[0], stress_methods=["kspo_cur", "kspo_orig"],
+                      routing=[], routing_methods=[], kmpp=False, bh_orders=0,
+                      arrival=dict(seeds=[0], r=4, order="random", n=2, rules=["cur", "orig"]),
+                      pairs=dict(seeds=[0], r=4, rules=["cur", "orig"], orders=["clustered", "random"])),
+'''
 REPORTED = 'REPORTED = ["kmerge", "linear", "ties", "dare_ties", "regmean", "split", "kshare", "adaptive"]\n'
 
 path = Path(src)
@@ -52,7 +62,7 @@ else:
     nb = json.loads(path.read_text())
     cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
 setup = next(i for i, c in enumerate(cells) if "\nMODE = {" in c)
-extra = CPU_REV if "ONLINE3 = " in cells[setup] else ""
+extra = CPU_REV + CPU_PAIRS if "ONLINE3 = " in cells[setup] else ""
 cells[setup] = cells[setup].replace("\nMODE = {", "\n" + REPORTED + "MODE = {" + CPU_TEST + extra, 1)
 
 os.environ.update(KM_MODE=os.environ.get("KM_TEST_MODE", "CPU_TEST"), KM_MODEL=model_dir, KM_FAKE_DATA="1", KM_OUT=out_dir, KM_DTYPE="fp32",
