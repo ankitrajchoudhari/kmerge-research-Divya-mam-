@@ -9,11 +9,13 @@ grammar edits of K-Merge's scaled 11-task slot. Uses the loader and bootstrap of
 import argparse
 import glob
 import os
+import sys
 
 import numpy as np
 import pandas as pd
 
-from build_tables import CONFIGS, MAIN_SEEDS, TASKS, contrast, f05, key, load, rows, score
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_tables import CONFIGS, MAIN_SEEDS, TASKS, contrast, f05, key, load, rows, score  # noqa: E402
 
 SLOT11 = "gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it"
 PAIRS = [("stream", 2, "ksp_meancoef", "ksplit_plus"), ("stream", 2, "ksp_meancoef", "kmerge"),
