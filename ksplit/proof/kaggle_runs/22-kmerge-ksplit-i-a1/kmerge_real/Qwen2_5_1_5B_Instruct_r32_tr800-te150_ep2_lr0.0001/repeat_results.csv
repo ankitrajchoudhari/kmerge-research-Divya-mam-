@@ -1,0 +1,13 @@
+check,seed,method,task,type,slot,size,score,solo,nscore,kept,ekey
+repeat,0,kmerge_off_re,sum_en,sum,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.3676961771622792,0.41841070919561146,0.8787924617636336,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,sum_de,sum,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.3237424012434087,0.3620811392270792,0.8941156171086106,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,sum_es,sum,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.3389387363083274,0.38023891359654993,0.891383612220069,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,sum_it,sum,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.3154375454368855,0.3506074145454906,0.8996887468732014,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,qa_en,qa,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.7814544091386196,0.8660043290043291,0.9023677861253661,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,qa_de,qa,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.47113445813445815,0.5264374840845428,0.8949485406681198,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,qa_es,qa,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.5631539201539202,0.6751557186774577,0.8341096795522454,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,qa_it,qa,sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it,8,0.5466885521885523,0.6295715950715951,0.8683500915037037,,kmerge_off_re|s0|sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+repeat,0,kmerge_off_re,gec_en,gec,gec_en+gec_de+gec_es+gec_it,4,0.35816618911174786,0.4488778054862843,0.7979146768545049,,kmerge_off_re|s0|gec_en+gec_de+gec_es+gec_it
+repeat,0,kmerge_off_re,gec_de,gec,gec_en+gec_de+gec_es+gec_it,4,0.38425492033739456,0.4725972994440032,0.8130704953021508,,kmerge_off_re|s0|gec_en+gec_de+gec_es+gec_it
+repeat,0,kmerge_off_re,gec_es,gec,gec_en+gec_de+gec_es+gec_it,4,0.441334768568353,0.5030355594102341,0.8773430830332949,,kmerge_off_re|s0|gec_en+gec_de+gec_es+gec_it
+repeat,0,kmerge_off_re,gec_it,gec,gec_en+gec_de+gec_es+gec_it,4,0.42392566782810687,0.47987616099071206,0.8834063916676034,,kmerge_off_re|s0|gec_en+gec_de+gec_es+gec_it

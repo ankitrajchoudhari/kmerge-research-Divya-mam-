@@ -1,0 +1,105 @@
+====================================================================================================
+RESULTS SUMMARY (I_C)
+====================================================================================================
+REAL BENCHMARK | mode=I_C model=Qwen/Qwen2.5-1.5B-Instruct seeds=[10] tasks=12 train/test=800/150 LoRA r=32 on q_proj+k_proj+v_proj+o_proj K=[2] orders=['random', 'clustered'] dtype=float16 runtime=120 min | regmean pinv fallbacks=0
+
+[1] SINGLE-TASK QUALITY (primary metric: GEC F0.5 / summarization ROUGE-L / QA F1; base = no adapter)
+         base   solo
+task                
+gec_en  0.327  0.438
+gec_de  0.341  0.468
+gec_es  0.362  0.500
+gec_it  0.273  0.491
+sum_en  0.345  0.421
+sum_de  0.294  0.349
+sum_es  0.313  0.377
+sum_it  0.303  0.353
+qa_en   0.798  0.862
+qa_de   0.453  0.521
+qa_es   0.551  0.687
+qa_it   0.518  0.622
+
+[2] LEADERBOARD, K = 2 slots (normalised score = task score / own adapter; mean over tasks, seeds, orders)
+              mean    gec    sum     qa  worst_task               group                                    storage
+method                                                                                                            
+split        0.996  0.986  0.996  1.006       0.933     sharing (prior)                                     1 LoRA
+kspo_orig    0.996  0.990  0.998  1.000       0.948  sharing (K-Split+)  1 LoRA (weights and energies paid inside)
+ksplit_plus  0.996  0.988  0.998  1.001       0.943  sharing (K-Split+)               1 LoRA (weights paid inside)
+kmerge_off   0.945  0.874  0.947  1.014       0.781   merging (K-Merge)                                     1 LoRA
+kmerge       0.843  0.739  0.875  0.915       0.624   merging (K-Merge)                                     1 LoRA
+
+[3] SIGNIFICANCE vs K-Merge, K = 2 (paired bootstrap over test examples, 2000 draws, Holm-corrected)
+     method   mean           95CI  worst_task  d_vs_kmerge  p_vs_kmerge  p_holm
+      split 0.9960 [0.985, 1.006]      0.9333       0.1530          0.0     0.0
+  kspo_orig 0.9959 [0.985, 1.006]      0.9478       0.1529          0.0     0.0
+ksplit_plus 0.9956 [0.985, 1.006]      0.9425       0.1526          0.0     0.0
+ kmerge_off 0.9451 [0.925, 0.968]      0.7813       0.1021          0.0     0.0
+     kmerge 0.8430 [0.821, 0.869]      0.6235          NaN          NaN     NaN
+
+[4] KEY CONTRASTS, K = 2 (difference in normalised score, 95% CI, two-sided p)
+                contrast  d_mean        mean_95CI  p_mean  d_worst       worst_95CI  p_worst  p_mean_holm
+      split - kmerge_off  0.0509 [+0.030, +0.070]   0.000   0.1520 [+0.085, +0.251]    0.000        0.000
+          split - kmerge  0.1530 [+0.128, +0.175]   0.000   0.3098 [+0.205, +0.417]    0.000        0.000
+     kmerge_off - kmerge  0.1021 [+0.082, +0.122]   0.000   0.1578 [+0.068, +0.225]    0.000        0.000
+     ksplit_plus - split -0.0004 [-0.004, +0.003]   0.779   0.0092 [-0.010, +0.023]    0.459        0.779
+    ksplit_plus - kmerge  0.1526 [+0.127, +0.175]   0.000   0.3190 [+0.210, +0.423]    0.000        0.000
+ksplit_plus - kmerge_off  0.0505 [+0.030, +0.069]   0.000   0.1612 [+0.091, +0.263]    0.000        0.000
+
+[5] WHICH TASKS SHARED A SLOT (K-Merge's cosine rule, same for every method)
+  seed 10 K=2 clustered: gec_en+gec_de+gec_es+gec_it+sum_en  |  sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it
+  seed 10 K=2 random   : sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it  |  gec_en+gec_de+gec_es+gec_it
+
+[6] CAPACITY STRESS TEST: all 12 tasks in ONE slot that has r_s directions (normalised score; seeds [10])
+              mean worst_task
+r_slot           4          4
+method                       
+kshare       0.917      0.826
+ksplit_plus  0.915      0.821
+kspo_orig    0.909      0.796
+adaptive     0.906      0.810
+kmerge_off   0.874      0.648
+split        0.871      0.809
+kmerge       0.804      0.573
+
+[6b] STRESS CONTRASTS, r_s = 4 (paired bootstrap over test examples; Holm over this list)
+              contrast  d_mean        mean_95CI  p_mean  p_mean_holm
+      adaptive - split  0.0349 [+0.015, +0.054]   0.000        0.000
+        kshare - split  0.0460 [+0.027, +0.064]   0.000        0.000
+   kshare - kmerge_off  0.0425 [+0.022, +0.061]   0.000        0.000
+    split - kmerge_off -0.0035 [-0.027, +0.019]   0.747        0.747
+        split - kmerge  0.0667 [+0.048, +0.085]   0.000        0.000
+  ksplit_plus - kshare -0.0018 [-0.006, +0.002]   0.339        0.678
+   ksplit_plus - split  0.0442 [+0.025, +0.063]   0.000        0.000
+ksplit_plus - adaptive  0.0094 [+0.000, +0.019]   0.045        0.135
+  ksplit_plus - kmerge  0.1110 [+0.091, +0.131]   0.000        0.000
+
+[7] STORAGE OF THE NEW SLOTS (stored numbers / one LoRA of the same rank; must be <= 1 for K-Split+ and kshare0; dirs = share of the slot's directions kept; secs = time to fit the slot)
+                     storage_max  dirs_min  dirs_mean      secs  n
+kind      online r                                                
+diag      False  4        1.0000    0.9933     0.9933   23.6403  1
+                 32       0.9999    0.9964     0.9971   25.0120  4
+diag-orig True   4        0.9999       NaN        NaN  166.6984  1
+                 32       1.0000       NaN        NaN  105.8849  4
+
+[10] BLACK-HOLE SLOTS: size of the largest slot after all arrivals
+             mean  max  size
+K kind                      
+2 clustered   7.0    9     6
+
+    share of merge decisions (slots of different sizes) that went to the largest slot (cosine to the averaged slot vs mean cosine to its members)
+             picked_largest  member_rule_largest
+K kind                                          
+2 clustered            0.51                0.531
+
+    cosine between a new adapter and a slot, by slot size
+           cos  member_cos
+K size                    
+2 1     0.0042      0.0042
+  2     0.0031      0.0031
+  3     0.0019      0.0018
+  4     0.0040      0.0037
+  5     0.0027      0.0025
+  6     0.0017      0.0016
+  7     0.0012      0.0011
+  8     0.0045      0.0040
+====================================================================================================

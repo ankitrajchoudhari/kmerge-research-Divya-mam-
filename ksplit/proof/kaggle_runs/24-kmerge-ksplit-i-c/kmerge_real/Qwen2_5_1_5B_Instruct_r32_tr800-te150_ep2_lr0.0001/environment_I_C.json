@@ -1,0 +1,72 @@
+{
+ "environment": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "gpu": "Tesla T4",
+  "run_mode": "I_C",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "torch.float16",
+  "fake_data": false
+ },
+ "mode": {
+  "seeds": [
+   10
+  ],
+  "n_train": 800,
+  "n_test": 150,
+  "epochs": 2,
+  "lr": 0.0001,
+  "micro": 4,
+  "accum": 2,
+  "Ks": [
+   2
+  ],
+  "fast_eval": true,
+  "orders": [
+   "random",
+   "clustered"
+  ],
+  "methods": [
+   "kmerge",
+   "kmerge_off",
+   "split",
+   "adaptive",
+   "kshare",
+   "ksplit_plus",
+   "kspo_orig"
+  ],
+  "stream_methods": [
+   "kmerge",
+   "kmerge_off",
+   "split",
+   "ksplit_plus",
+   "kspo_orig"
+  ],
+  "online_K": [
+   2
+  ],
+  "stress_r": [
+   4
+  ],
+  "stress_seeds": [
+   10
+  ],
+  "stress_methods": [
+   "kmerge",
+   "kmerge_off",
+   "split",
+   "adaptive",
+   "kshare",
+   "ksplit_plus",
+   "kspo_orig"
+  ],
+  "routing": [],
+  "routing_methods": [],
+  "kmpp": false,
+  "bh_orders": 0
+ }
+}

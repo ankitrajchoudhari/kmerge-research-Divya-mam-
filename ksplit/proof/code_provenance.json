@@ -524,5 +524,71 @@
   ],
   "sources": [],
   "private": true
+ },
+ "kmerge-ksplit-i-a1": {
+  "mode": "I_A1",
+  "cells": 10,
+  "same_as_q3b1": [],
+  "cell_md5": [
+   "340389f1",
+   "a3c6010b",
+   "58fcadd5",
+   "0037be1b",
+   "04dc6098",
+   "4c777aee",
+   "8d59684f",
+   "d79de337",
+   "9ef5b9b9",
+   "342941d3"
+  ],
+  "sources": [
+   "ankitrajchoudhari01/kmerge-ksplit-e-koff-a"
+  ],
+  "private": true,
+  "notebook": "notebooks/kmerge_ksplit.ipynb at 8f43483, RUN_MODE set"
+ },
+ "kmerge-ksplit-i-b": {
+  "mode": "I_B",
+  "cells": 10,
+  "same_as_q3b1": [],
+  "cell_md5": [
+   "66bc2d49",
+   "a3c6010b",
+   "58fcadd5",
+   "0037be1b",
+   "04dc6098",
+   "4c777aee",
+   "8d59684f",
+   "d79de337",
+   "9ef5b9b9",
+   "342941d3"
+  ],
+  "sources": [
+   "ankitrajchoudhari01/kmerge-ksplit-h-b"
+  ],
+  "private": true,
+  "notebook": "notebooks/kmerge_ksplit.ipynb at 8f43483, RUN_MODE set"
+ },
+ "kmerge-ksplit-i-c": {
+  "mode": "I_C",
+  "cells": 10,
+  "same_as_q3b1": [],
+  "cell_md5": [
+   "3bea2dbb",
+   "a3c6010b",
+   "58fcadd5",
+   "0037be1b",
+   "04dc6098",
+   "4c777aee",
+   "8d59684f",
+   "d79de337",
+   "9ef5b9b9",
+   "342941d3"
+  ],
+  "sources": [
+   "ankitrajchoudhari01/kmerge-ksplit-h-b"
+  ],
+  "private": true,
+  "notebook": "notebooks/kmerge_ksplit.ipynb at 8f43483, RUN_MODE set"
  }
 }

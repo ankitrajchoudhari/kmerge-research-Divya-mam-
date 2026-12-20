@@ -1,0 +1,126 @@
+{
+ "environment": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "gpu": "Tesla T4",
+  "run_mode": "I_B",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "torch.float16",
+  "fake_data": false
+ },
+ "mode": {
+  "seeds": [
+   2
+  ],
+  "n_train": 800,
+  "n_test": 150,
+  "epochs": 2,
+  "lr": 0.0001,
+  "micro": 4,
+  "accum": 2,
+  "Ks": [
+   2
+  ],
+  "fast_eval": true,
+  "orders": [
+   "random",
+   "clustered"
+  ],
+  "methods": [
+   "kmerge",
+   "linear",
+   "ties",
+   "dare_ties",
+   "regmean",
+   "split",
+   "kshare",
+   "adaptive",
+   "ksplit_plus",
+   "kshare0",
+   "ksplit_plus_online",
+   "kshare_online",
+   "ksplit_plus_online_ow",
+   "ksplit_plus_online_fm",
+   "ksplit_plus_online_bo",
+   "kmerge_off",
+   "tsvm",
+   "isoc",
+   "isocts",
+   "knots",
+   "kspo_orig",
+   "kspo_cur",
+   "kspo_eq",
+   "ksp_droprand",
+   "ksp_dropfix",
+   "split_rot",
+   "ksp_meancoef",
+   "kmerge_perm",
+   "kmerge_off_perm",
+   "kmerge_off_re"
+  ],
+  "stream_methods": [
+   "ksp_meancoef",
+   "kmerge_perm",
+   "kmerge_off_perm"
+  ],
+  "online_K": [
+   2
+  ],
+  "stress_r": [
+   4,
+   8
+  ],
+  "stress_seeds": [
+   2
+  ],
+  "stress_methods": [
+   "kspo_orig",
+   "kspo_cur",
+   "kspo_eq",
+   "ksp_droprand",
+   "ksp_dropfix",
+   "split_rot"
+  ],
+  "stress_extra": [
+   [
+    2,
+    4,
+    "ksp_meancoef"
+   ]
+  ],
+  "routing": [],
+  "routing_methods": [],
+  "kmpp": true,
+  "kmpp_K": [
+   2
+  ],
+  "kmpp_thr": 0.028,
+  "kmpp_methods": [
+   "kmerge",
+   "kmerge_off"
+  ],
+  "bh_orders": 0,
+  "arrival": {
+   "seeds": [
+    2
+   ],
+   "r": 4,
+   "order": "random",
+   "n": 48
+  },
+  "own_route": {
+   "seeds": [
+    2
+   ],
+   "K": 2,
+   "routes": [
+    "cos",
+    "load"
+   ]
+  }
+ }
+}
