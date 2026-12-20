@@ -1,13 +1,16 @@
 # K-Split+ and the K-Merge analysis: code, checks and run records
 
 This folder holds the second stage of the study: the benchmark notebook behind every K-Split+ number, a NumPy
-reference implementation, CPU checks of the notebook, and the outputs of the 21 Kaggle runs together with their
+reference implementation, CPU checks of the notebook, and the outputs of the 26 Kaggle runs together with their
 logs and checksums.
 
 | Path | Contents |
 |---|---|
 | `notebooks/kmerge_ksplit.ipynb` | The benchmark: data, one LoRA per task, all merging and task-conditional slots, the crowded slot, K-Merge++, routing and the black-hole analysis. Runs on one Kaggle T4. |
 | `reference/` | NumPy implementation of the slot types (no GPU, no torch) and its tests: `python reference/test_ksplit.py` |
+| `tools/build_tables.py` | Rebuilds the main table, the crowded-slot table, the paired contrasts, the distinct-initialisation table and the black-hole counts from the stored run outputs |
+| `tools/controls.py` | The second-revision controls (mean weights, permuted factors, drop rules, rotated split, K-Merge++ at 0.028, Llama online rules), the held-out rank and scale checks, and the grammar edits of the scaled K-Merge slot |
+| `tools/blackhole_sim.py` | The seeded simulation behind Proposition 1: averaged updates against averaged factors |
 | `tools/pool_contrasts.py` | Pools the per-run evaluation caches and recomputes the paired bootstrap contrasts over all seeds |
 | `tests/` | CPU checks: a tiny model, a runner that executes the notebook's cells in order, and comparisons with the code that produced the runs |
 | `proof/` | Outputs, logs and checksums of the Kaggle runs (see `proof/README.md`) |
@@ -38,10 +41,11 @@ logs and checksums.
 | kmerge-ksplit-q3b / -q3b1 | `Q3B`, `Q3B1` | Qwen2.5-3B | 0, 1 | main methods on a larger model |
 | kmerge-ksplit-i-a1 / -i-a2 / -i-b | `I_A1`, `I_A2`, `I_B` | Qwen2.5-1.5B | 0-2 | second revision: online refits under three weightings with the cap checked at every arrival, scores after each arrival, slots chosen from the stored state, controls (random and fixed drops, rotating split, shared mean weights, permuted factors, scaled merges, dilution, rank sweep), K-Merge++ at 0.028, the PEFT check and timing |
 | kmerge-ksplit-i-l | `I_L` | Llama-3.2-1B | 0-2 | the three online weightings in the crowded slot |
-| kmerge-ksplit-i-c | `I_C` | Qwen2.5-1.5B | 10 | seed 0 retrained with a different A initialisation for every task |
+| kmerge-ksplit-i-c | `I_C` | Qwen2.5-1.5B | 10 | seed 0's data, dropout and order with a different A initialisation for every task |
 
 All runs used one Tesla T4, Python 3.13, PyTorch 2.11, Transformers 5.20 and PEFT 0.21 (the earlier benchmark
-run: Transformers 5.16 and PEFT 0.20), as their logs in `proof/` show. The 21 runs took 49.3 GPU hours.
+run: Transformers 5.16 and PEFT 0.20), as their logs in `proof/` show. The 26 runs took 63.2 GPU hours, 13.9 of them
+for the five second-revision runs.
 
 ## Checking the notebook on a CPU
 
@@ -65,7 +69,17 @@ KM_TEST_MODE=CPU_REV python tests/run_cells.py notebooks/kmerge_ksplit.ipynb /tm
 
 `tools/peft_merge_versions.py` repeats K-Merge's PEFT merge step on random factors under several PEFT versions.
 
-## Recomputing the paper's contrasts from the run outputs
+## Recomputing the paper's tables from the run outputs
+
+```
+python tools/build_tables.py proof/kaggle_runs tables
+```
+
+This writes `main_table.csv`, `crowded_table.csv` and `contrasts.csv` (seeds 0-2), `distinct_init.csv` (seed 10
+against seed 0 on the same test items) and `blackhole_events.csv`. `python tools/controls.py proof/kaggle_runs tables`
+adds `controls.csv` and `held_out.csv` with the same loader and bootstrap. Every score is recomputed from the per-example
+statistics; `--grouped` resamples the four translations of a summarisation or QA item together. The older pooling
+script gives the same contrasts:
 
 ```
 python tools/pool_contrasts.py --cache <eval caches> --stream <stream csv> --stress <stress csv> --out pooled --common

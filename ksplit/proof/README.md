@@ -1,7 +1,7 @@
 # Run records
 
-Everything here comes from Kaggle's own output of the 21 benchmark runs, downloaded through the Kaggle API on
-18 December 2026.
+Everything here comes from Kaggle's own output of the 26 benchmark runs, downloaded through the Kaggle API on
+18 December 2026 (runs 01-21) and 20 December 2026 (runs 22-26, the second revision).
 
 * `kaggle_runs/NN-<run>/` holds the files a run wrote. Each run starts from the outputs of the runs attached to it,
   so most of its files are unchanged copies. A file is stored once, under the first run that wrote that version;
@@ -9,11 +9,14 @@ Everything here comes from Kaggle's own output of the 21 benchmark runs, downloa
 * `eval_cache.jsonl.gz` holds the per-example statistics of every evaluation (edit counts for grammar correction,
   per-example ROUGE-L or F1 otherwise). The bootstrap intervals are computed from them.
 * `run_log.json.gz` is the run's log as Kaggle recorded it: package versions, self-test results, timings.
-* `code_provenance.json` gives each run's `RUN_MODE` and the MD5 of each of its nine code cells. The last run
-  (`kmerge-ksplit-q3b1`) is the code that `notebooks/kmerge_ksplit.ipynb` was cleaned from; earlier runs used
-  earlier versions of the notebook, which added methods over time.
+* `code_provenance.json` gives each run's `RUN_MODE`, its inputs and the MD5 of each code cell (first eight hex
+  digits, cell source stripped of surrounding whitespace). `kmerge-ksplit-q3b1` is the code that
+  `notebooks/kmerge_ksplit.ipynb` was cleaned from; earlier runs used earlier versions of the notebook, which added
+  methods over time. The second-revision runs (`i-a1` to `i-l`) ran `notebooks/kmerge_ksplit.ipynb` at commit
+  8f43483 with only `RUN_MODE` set, so their ten cells match apart from the first.
 * `paper_contrasts_recomputed.csv`: twelve main paired differences of the paper, recomputed from these files with
   `tools/pool_contrasts.py`; all twelve agree with the printed values to 0.1 points.
+* `blackhole_sim/blackhole_sim.json` is the output of `tools/blackhole_sim.py` (Proposition 1 in simulation).
 * `cpu_checks/` holds the logs of the CPU checks described in `../VERIFICATION.md`.
 * `kaggle_smoke_clean/` is a run of the cleaned notebook in `NEW_SMOKE` mode on a fresh Kaggle session (18 December):
   result tables, versions, data checksums and its log.

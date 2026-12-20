@@ -1,6 +1,7 @@
 # Verification of the benchmark notebook
 
-Checked on 18 December 2026; S2b, R4, R5 and the lab test bed (R7) re-checked on 19 December. "Original" is the code that ran on Kaggle for the last run (`kmerge-ksplit-q3b1`,
+Checked on 18 December 2026; S2b, R4, R5 and the lab test bed (R7) re-checked on 19 December; the five
+second-revision runs checked on 20 December (section 9). "Original" is the code that ran on Kaggle for the last run (`kmerge-ksplit-q3b1`,
 pulled back through the Kaggle API; its nine code cells are recorded in `proof/code_provenance.json`).
 "Cleaned" is `notebooks/kmerge_ksplit.ipynb`. Each line says PASS, FAIL or NOT VERIFIED and the evidence.
 
@@ -33,7 +34,7 @@ pulled back through the Kaggle API; its nine code cells are recorded in `proof/c
 | S6 | Seeds | PASS | Data sampling (`DATA_SEED`), A initialisation, shuffling, DARE masks, arrival orders and the black-hole orders all use explicit seeds. Training dropout is now seeded too (T6). |
 | S7 | Storage accounting | PASS | The self-test reproduces K-Share's extra storage (1.97%, 3.95%, 7.89% at r = 4, 8, 16, as in Table 2). In the slot logs of all runs, all 223 storage-exact fits (K-Split+ offline and online, full cores, ablations) store at most one LoRA (largest ratio 1.0000). The only fits above 1 are, by design, K-Share refitted online (up to 1.079) and the "weights on top" ablation (1.005). |
 | S8 | Bias and data quality | NOTE | German, Spanish and Italian summarization and QA are machine translations; QA answers are translated separately from their contexts and may not occur in them. Learner corpora are anonymised by their creators. |
-| S9 | The code tests the paper's hypothesis | PARTIAL | It tests slot construction under a fixed slot assignment. It does not run K-Split+ end to end with routing from its own stored state, which the online claim would need. |
+| S9 | The code tests the paper's hypothesis | PASS | It tests slot construction under a fixed slot assignment and, since the second revision, routing from the online slots' own stored state (`own_route_results.csv`): with cosine routing online K-Split+ chose K-Merge's slots in all 72 rows of the six K = 2 streams, and a least-loaded control is run beside it. |
 
 ## 3. Reviewer-level checks against the paper
 
@@ -93,8 +94,9 @@ with the original.
 
 ## 7. Limits of this verification
 
-* The cleaned notebook ran end to end on a CPU with a tiny model and generated data (T3-T6), and on Kaggle with real
-  data at smoke size (T8). A full-size rerun of the study with the cleaned notebook was not done.
+* The cleaned notebook ran end to end on a CPU with a tiny model and generated data (T3-T6), on Kaggle with real
+  data at smoke size (T8), and at full size for the five second-revision runs (section 9). The earlier results were
+  not rerun with it.
 * Equality with the original was shown on that CPU setting. On a GPU, both versions run the same operations in the
   same order.
 * Nothing here re-trains the paper's adapters. The paper's numbers are checked from the stored outputs (R1, R2).
@@ -108,3 +110,16 @@ with the original.
 * **Licences** of data and models: see the README.
 * **AI assistance.** An AI assistant helped with code, analysis scripts and the cleanup and checks recorded here;
   the authors checked them. The paper discloses this in its Ethics Statement.
+
+## 9. Second revision (20 December 2026)
+
+| ID | Check | Result | Evidence |
+|---|---|---|---|
+| V1 | The five new runs (`i-a1`, `i-b`, `i-c`, `i-a2`, `i-l`) ran the repository notebook | PASS | Their code was pulled back through the Kaggle API: cells 2-10 match `notebooks/kmerge_ksplit.ipynb` at commit 8f43483 exactly and cell 1 differs only in `RUN_MODE` (`proof/code_provenance.json`). |
+| V2 | Self-tests | PASS | Every log shows the slot (20/20), basic (12/12), baseline (7/7), ablation (7/7) and revision (7/7) self-tests passing, and no traceback. |
+| V3 | The new runs change no earlier result | PASS | Loading all runs with and without each new run gives identical stream and crowded-slot rows for every earlier seed of the three models and identical cached evaluations. Files that a run carried over from its inputs unchanged are stored once (`proof/MANIFEST.csv`). |
+| V4 | Tables rebuild from the stored outputs | PASS | `tools/build_tables.py` rebuilds the main table, the crowded-slot table, the contrasts, the distinct-initialisation table and the black-hole counts; `tools/controls.py` rebuilds every control, the held-out rank and scale checks and the grammar edits of the scaled K-Merge slot. |
+| V5 | Numbers in the revised paper | PASS | A separate script recomputed 108 numbers of the revised text and tables from the per-example statistics and found each one; four values that had been rounded by hand were corrected first. |
+| V6 | Repeat runs | PASS | K-Merge (code) rerun on seed 0's two K = 2 slots, and the current-energy online refit rerun at R = 4, give the same score on every task as the earlier runs. |
+| V7 | Distinct initialisation | PASS | Seed 10 reuses seed 0's data, dropout masks and orders (the notebook maps seed 10 to seed 0 for these) with its own A initialisation per task; its adapters score 0.5% below seed 0's on average. |
+| V8 | Run time | PASS | From the logs: `i-a1` 3.93 h, `i-b` 2.90 h, `i-c` 2.01 h, `i-a2` 3.65 h, `i-l` 1.44 h; all 26 runs 63.2 GPU hours. |
