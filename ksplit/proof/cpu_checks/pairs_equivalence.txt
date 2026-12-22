@@ -1,0 +1,6 @@
+CPU_PAIRS (tiny model, generated data, seed 0, R = 4)
+cur: task scores, pairs code vs crowded-slot code (random order): largest difference 0 over 12 tasks
+cur: kept energy per member and arrival, pairs code vs arrival log: largest difference 0 over 78 rows
+orig: task scores, pairs code vs crowded-slot code (random order): largest difference 0 over 12 tasks
+orig: kept energy per member and arrival, pairs code vs arrival log: largest difference 0 over 78 rows
+stored count in the fresh process vs the fit's own count: largest difference 9.09e-13 over 48 arrivals; over the cap: 0; largest reload error 1.7e-07

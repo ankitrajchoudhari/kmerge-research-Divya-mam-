@@ -15,7 +15,7 @@ This repository holds the Kaggle notebooks that trained and tested the adapters,
 | `analysis/` | CPU-only code for the geometry and capacity study (numpy, pandas, scipy) |
 | `results/` | What `analysis/` writes: every number in the geometry study |
 | `reports/` | Phase 3 report, decks, proof tracker and the geometry study, with their build scripts |
-| `ksplit/` | K-Split+ stage: the benchmark notebook, a NumPy reference, CPU checks, and the outputs and logs of the 21 Kaggle runs (see `ksplit/README.md`) |
+| `ksplit/` | K-Split+ stage: the benchmark notebook, a NumPy reference, CPU checks, and the outputs and logs of the 28 Kaggle runs (see `ksplit/README.md`) |
 
 ## Notebooks
 

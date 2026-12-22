@@ -47,8 +47,9 @@ CPU_REV = '''
 '''
 CPU_PAIRS = '''
     "CPU_PAIRS": dict(seeds=[0], n_train=24, n_test=4, epochs=2, lr=5e-3, micro=4, accum=1, Ks=[2],
-                      orders=["random", "clustered"], methods=REPORTED + NEW_METHODS + ONLINE3, stream_methods=[],
-                      stress_r=[4], stress_seeds=[0], stress_methods=["kspo_cur", "kspo_orig"],
+                      orders=["random", "clustered"], methods=REPORTED + NEW_METHODS + ONLINE3,
+                      stream_methods=["kmerge", "ksplit_plus"], stress_r=[4], stress_seeds=[0],
+                      stress_methods=["kspo_cur", "kspo_orig"],
                       routing=[], routing_methods=[], kmpp=False, bh_orders=0,
                       arrival=dict(seeds=[0], r=4, order="random", n=2, rules=["cur", "orig"]),
                       pairs=dict(seeds=[0], r=4, rules=["cur", "orig"], orders=["clustered", "random"])),

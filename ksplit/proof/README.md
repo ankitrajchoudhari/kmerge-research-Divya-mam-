@@ -1,7 +1,8 @@
 # Run records
 
-Everything here comes from Kaggle's own output of the 26 benchmark runs, downloaded through the Kaggle API on
-18 December 2026 (runs 01-21) and 20 December 2026 (runs 22-26, the second revision).
+Everything here comes from Kaggle's own output of the 28 benchmark runs, downloaded through the Kaggle API on
+18 December 2026 (runs 01-21), 20 December 2026 (runs 22-26, the second revision) and 22 December 2026
+(runs 27-28, the worksheet pairs).
 
 * `kaggle_runs/NN-<run>/` holds the files a run wrote. Each run starts from the outputs of the runs attached to it,
   so most of its files are unchanged copies. A file is stored once, under the first run that wrote that version;
@@ -14,6 +15,9 @@ Everything here comes from Kaggle's own output of the 26 benchmark runs, downloa
   `notebooks/kmerge_ksplit.ipynb` was cleaned from; earlier runs used earlier versions of the notebook, which added
   methods over time. The second-revision runs (`i-a1` to `i-l`) ran `notebooks/kmerge_ksplit.ipynb` at commit
   8f43483 with only `RUN_MODE` set, so their ten cells match apart from the first.
+  The worksheet runs (`j-a`, `j-b`) ran it at commit 30a7eb5 in the same way.
+* `pair_slots.csv`: size and SHA-256 of the twelve final slots that the worksheet runs saved
+  (`pair_slots/` in their Kaggle output, about 4.5 MB each, not copied here).
 * `paper_contrasts_recomputed.csv`: twelve main paired differences of the paper, recomputed from these files with
   `tools/pool_contrasts.py`; all twelve agree with the printed values to 0.1 points.
 * `blackhole_sim/blackhole_sim.json` is the output of `tools/blackhole_sim.py` (Proposition 1 in simulation).

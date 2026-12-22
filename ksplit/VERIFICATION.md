@@ -123,3 +123,18 @@ with the original.
 | V6 | Repeat runs | PASS | K-Merge (code) rerun on seed 0's two K = 2 slots, and the current-energy online refit rerun at R = 4, give the same score on every task as the earlier runs. |
 | V7 | Distinct initialisation | PASS | Seed 10 reuses seed 0's data, dropout masks and orders (the notebook maps seed 10 to seed 0 for these) with its own A initialisation per task; its adapters score 0.5% below seed 0's on average. |
 | V8 | Run time | PASS | From the logs: `i-a1` 3.93 h, `i-b` 2.90 h, `i-c` 2.01 h, `i-a2` 3.65 h, `i-l` 1.44 h; all 26 runs 63.2 GPU hours. |
+
+## 10. Worksheet pairs (22 December 2026)
+
+Qwen2.5-1.5B, one slot of rank 4, twelve tasks, seeds 0-2, the grouped and the random order: the current-energy (C)
+and original-energy (O) refits, twelve merge runs in all (runs `j-a` for seeds 0-1 and `j-b` for seed 2).
+
+| ID | Check | Result | Evidence |
+|---|---|---|---|
+| W1 | Both runs ran the repository notebook | PASS | Cells 2-10 pulled back through the Kaggle API match `notebooks/kmerge_ksplit.ipynb` at commit 30a7eb5 and cell 1 differs only in `RUN_MODE` (`proof/code_provenance.json`). Same Kaggle image, T4, PyTorch 2.11.0, Transformers 5.20.2 and PEFT 0.21.2 as the second-revision runs. |
+| W2 | Self-tests | PASS | Both logs show all five self-tests passing and no traceback. |
+| W3 | Same adapters, test items and decoding | PASS | Every task's individual and base score equals the earlier runs'. The six random-order merge runs, evaluated again under new cache keys, give the same score on every task as the stored runs (largest difference 0). Seed 2 kept `fast_eval`, as in its earlier runs. The two runs' summary tables list only the methods of their run mode; their other result files are unchanged copies (`proof/MANIFEST.csv`). |
+| W4 | Storage after every arrival | PASS | After each of the 144 arrivals the slot was saved and a fresh Python process loaded it, counted every stored number (factors, one weight per task and direction and, for O, one energy per task and module from the first task on) and rebuilt each member. Largest count 1,089,536 of 1,089,536 (C after the first arrival, the lone task's factors); O at most 1,089,421; none over the cap. The count equals the fit's own count at every arrival and the rebuilt members differ from the evaluated ones by at most 1.2e-7 (relative Frobenius error). The twelve final slots were downloaded and recounted, with the same counts and module ranks (`proof/pair_slots.csv`). |
+| W5 | The six pairs | PASS | `tools/pairs.py` rebuilds the worksheet rows: O minus C is +5.1 points of mean retention on average (+3.8 to +5.7 per pair; paired interval +3.9 to +6.4 from 2,000 resamples of the test items). O is higher on mean and gain in all six pairs and on worst-task retention in five (not on seed 2, grouped). Tasks arriving fifth or later gain in all 48 cases (+8.7 on average); 16 of the 24 tasks in the first four positions lose (-2.1 on average). |
+| W6 | CPU check | PASS | `CPU_PAIRS` runs all ten cells; on the same slots the pairs code gives the same task scores as the crowded-slot code and the same kept energy per member and arrival as the arrival log (largest difference 0) (`proof/cpu_checks/pairs_cpu_log.txt`, `pairs_equivalence.txt`). |
+| W7 | Run time | PASS | From the logs: `j-a` 1.16 h, `j-b` 0.52 h; all 28 runs 64.9 GPU hours. |

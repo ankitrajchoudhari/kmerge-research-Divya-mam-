@@ -1,7 +1,7 @@
 # K-Split+ and the K-Merge analysis: code, checks and run records
 
 This folder holds the second stage of the study: the benchmark notebook behind every K-Split+ number, a NumPy
-reference implementation, CPU checks of the notebook, and the outputs of the 26 Kaggle runs together with their
+reference implementation, CPU checks of the notebook, and the outputs of the 28 Kaggle runs together with their
 logs and checksums.
 
 | Path | Contents |
@@ -10,6 +10,7 @@ logs and checksums.
 | `reference/` | NumPy implementation of the slot types (no GPU, no torch) and its tests: `python reference/test_ksplit.py` |
 | `tools/build_tables.py` | Rebuilds the main table, the crowded-slot table, the paired contrasts, the distinct-initialisation table and the black-hole counts from the stored run outputs |
 | `tools/controls.py` | The second-revision controls (mean weights, permuted factors, drop rules, rotated split, K-Merge++ at 0.028, Llama online rules), the held-out rank and scale checks, and the grammar edits of the scaled K-Merge slot |
+| `tools/pairs.py` | The worksheet pairs (current against original energy in one rank-4 slot, both orders, seeds 0-2): the six rows and their average, per-task changes, stored counts and the paired interval |
 | `tools/blackhole_sim.py` | The seeded simulation behind Proposition 1: averaged updates against averaged factors |
 | `tools/pool_contrasts.py` | Pools the per-run evaluation caches and recomputes the paired bootstrap contrasts over all seeds |
 | `tests/` | CPU checks: a tiny model, a runner that executes the notebook's cells in order, and comparisons with the code that produced the runs |
@@ -42,10 +43,11 @@ logs and checksums.
 | kmerge-ksplit-i-a1 / -i-a2 / -i-b | `I_A1`, `I_A2`, `I_B` | Qwen2.5-1.5B | 0-2 | second revision: online refits under three weightings with the cap checked at every arrival, scores after each arrival, slots chosen from the stored state, controls (random and fixed drops, rotating split, shared mean weights, permuted factors, scaled merges, dilution, rank sweep), K-Merge++ at 0.028, the PEFT check and timing |
 | kmerge-ksplit-i-l | `I_L` | Llama-3.2-1B | 0-2 | the three online weightings in the crowded slot |
 | kmerge-ksplit-i-c | `I_C` | Qwen2.5-1.5B | 10 | seed 0's data, dropout and order with a different A initialisation for every task |
+| kmerge-ksplit-j-a / -j-b | `J_A`, `J_B` | Qwen2.5-1.5B | 0-2 | the worksheet pairs: current- and original-energy refits in one rank-4 slot on the grouped and random orders, the slot saved after every arrival and counted and rebuilt in a fresh process |
 
 All runs used one Tesla T4, Python 3.13, PyTorch 2.11, Transformers 5.20 and PEFT 0.21 (the earlier benchmark
-run: Transformers 5.16 and PEFT 0.20), as their logs in `proof/` show. The 26 runs took 63.2 GPU hours, 13.9 of them
-for the five second-revision runs.
+run: Transformers 5.16 and PEFT 0.20), as their logs in `proof/` show. The 28 runs took 64.9 GPU hours, 13.9 of them
+for the five second-revision runs and 1.7 for the two worksheet runs.
 
 ## Checking the notebook on a CPU
 
