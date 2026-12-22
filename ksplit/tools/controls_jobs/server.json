@@ -1,0 +1,796 @@
+[
+ {
+  "name": "fixed_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o",
+     "u_at_o",
+     "c_at_o",
+     "f_at_o",
+     "c_o",
+     "o_at_c",
+     "u_at_c",
+     "f_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "audit": true
+ },
+ {
+  "name": "fixed_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o",
+     "u_at_o",
+     "c_at_o",
+     "f_at_o",
+     "c_o",
+     "o_at_c",
+     "u_at_c",
+     "f_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "audit": true
+ },
+ {
+  "name": "fixed_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o",
+     "u_at_o",
+     "c_at_o",
+     "f_at_o",
+     "c_o",
+     "o_at_c",
+     "u_at_c",
+     "f_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "audit": true
+ },
+ {
+  "name": "compare_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c_free",
+     "share",
+     "randes",
+     "f_f",
+     "full",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "step",
+    4,
+    "o_o",
+    [
+     2,
+     6,
+     12
+    ],
+    true
+   ]
+  ],
+  "audit": true
+ },
+ {
+  "name": "compare_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c_free",
+     "share",
+     "randes",
+     "f_f",
+     "full",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "step",
+    4,
+    "o_o",
+    [
+     2,
+     6,
+     12
+    ],
+    true
+   ]
+  ],
+  "audit": true
+ },
+ {
+  "name": "compare_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c_free",
+     "share",
+     "randes",
+     "f_f",
+     "full",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "step",
+    4,
+    "o_o",
+    [
+     2,
+     6,
+     12
+    ],
+    true
+   ]
+  ],
+  "audit": true
+ },
+ {
+  "name": "rows_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "prefixes",
+    4,
+    48,
+    [
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "randes_dense"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "prefixes",
+    4,
+    48,
+    [
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "randes_dense"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "prefixes",
+    4,
+    48,
+    [
+     3,
+     6,
+     9,
+     12
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "randes_dense"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "codes_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "swaps",
+    8
+   ],
+   [
+    "rotation"
+   ]
+  ]
+ },
+ {
+  "name": "codes_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "swaps",
+    8
+   ]
+  ]
+ },
+ {
+  "name": "codes_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "swaps",
+    8
+   ]
+  ]
+ },
+ {
+  "name": "llama_s0",
+  "seed": 0,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "model": "unsloth/Llama-3.2-1B-Instruct"
+ },
+ {
+  "name": "llama_s1",
+  "seed": 1,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "model": "unsloth/Llama-3.2-1B-Instruct"
+ },
+ {
+  "name": "llama_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "model": "unsloth/Llama-3.2-1B-Instruct"
+ },
+ {
+  "name": "r8_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c",
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "r8_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c",
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "r8_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "o_o",
+     "c_at_o",
+     "c_o",
+     "o_at_c",
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "r16_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    16,
+    [
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "r16_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    16,
+    [
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "r16_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    1,
+    16,
+    [
+     "o_o",
+     "c_c_free"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "k2_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    2,
+    32,
+    [
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "k2_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    2,
+    32,
+    [
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "k2_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    2,
+    32,
+    [
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows8_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows8_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows8_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "indep_s10",
+  "seed": 10,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c_free"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ }
+]

@@ -3,6 +3,7 @@
 usage: run_controls.py BENCH.py JOBS.json HOURS
 A group is {"name", "seed", "fast", "input", "model"?, "jobs", "audit"?}; "input" is the earlier run whose adapters and
 scores it starts from. Every group writes to parts/<name>; adapters, data and scores known before are not kept.
+Outside Kaggle set KM_WORK (output folder), KM_SOURCES (earlier runs), KM_GPUS ("0" or "0,1") and KM_PER_GPU.
 """
 import json
 import os
@@ -14,13 +15,15 @@ from pathlib import Path
 
 bench, spec, hours = sys.argv[1], json.loads(Path(sys.argv[2]).read_text()), float(sys.argv[3])
 gpus = [l for l in subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.splitlines() if l.strip()]
-start, root = time.time(), Path("/kaggle/working/parts")
+ids = os.environ.get("KM_GPUS", ",".join(str(i) for i in range(max(len(gpus), 1)))).split(",")
+start, root = time.time(), Path(os.environ.get("KM_WORK", "/kaggle/working")) / "parts"
+SOURCES = Path(os.environ.get("KM_SOURCES", "/kaggle/input"))
 NEW = ("ctl_", "step_", "offpre", "swap_", "rot", "solo|", "base|")
 print(gpus, flush=True)
 
 
 def find_input(slug):
-    return next(p for p in Path("/kaggle/input").rglob("kmerge_real") if slug in str(p)).parent
+    return next(p for p in SOURCES.rglob("kmerge_real") if slug in str(p)).parent
 
 
 def launch(group, gpu):
@@ -51,8 +54,9 @@ def tidy(group):
             f.unlink()
 
 
-queue, running = list(spec), []
-free = list(range(max(len(gpus), 1)))
+# a group that already finished is skipped, so the same command continues an interrupted list
+queue, running = [g for g in spec if not (root / g["name"] / "finished").exists()], []
+free = ids * int(os.environ.get("KM_PER_GPU", "1"))
 while queue or running:
     while free and queue:
         running.append(launch(queue.pop(0), free.pop(0)))
@@ -68,4 +72,6 @@ while queue or running:
         print(f"[{(time.time() - start) / 60:6.1f} min] {group['name']} ended with code {proc.returncode}\n"
               + "\n".join(text.splitlines()[-60:]), flush=True)
         tidy(group)
+        if proc.returncode == 0:
+            (root / group["name"] / "finished").touch()
 print(f"[{(time.time() - start) / 60:6.1f} min] all groups done")
