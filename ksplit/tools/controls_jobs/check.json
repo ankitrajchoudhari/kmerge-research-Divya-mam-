@@ -1,0 +1,70 @@
+[
+ {
+  "name": "smoke_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "share",
+     "randes_dense"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "smoke_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "audit": true,
+  "jobs": [
+   [
+    "step",
+    4,
+    "o_o",
+    [
+     2,
+     6,
+     12
+    ],
+    false
+   ],
+   [
+    "costs",
+    4,
+    [
+     1,
+     2,
+     6,
+     12
+    ],
+    2
+   ],
+   [
+    "serving",
+    4,
+    3
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o",
+     "full"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ }
+]
