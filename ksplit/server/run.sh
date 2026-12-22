@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# usage: bash ksplit/server/run.sh check|all [processes on the GPU]
+# usage: bash ksplit/server/run.sh check|qwen|all [processes on the GPU]
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd); work=$(dirname "$repo")
-case ${1:-} in check) list=server_check;; all) list=server;; *) echo "usage: run.sh check|all [processes]"; exit 1;; esac
+case ${1:-} in check) list=server_check;; qwen) list=server_qwen;; all) list=server;; *) echo "usage: run.sh check|qwen|all [processes]"; exit 1;; esac
 export HF_HOME=$work/cache/hf TMPDIR=$work/tmp KM_WORK=$work/results KM_SOURCES=$work/sources_clean
 export KM_GPUS=${KM_GPUS:-0} KM_PER_GPU=${2:-1} KM_DTYPE=fp16 PYTHONUNBUFFERED=1
 free=$(df -BG --output=avail "$work" | tail -1 | tr -dc 0-9)
-[ "$free" -ge 8 ] || { echo "only ${free} GB free on this disk; not starting"; exit 1; }
+[ "$free" -ge 4 ] || { echo "only ${free} GB free on this disk; not starting"; exit 1; }
 mkdir -p "$KM_WORK" "$KM_SOURCES" "$TMPDIR"
 used=$(nvidia-smi -i "$KM_GPUS" --query-gpu=memory.used --format=csv,noheader,nounits | head -1)
 if [ "$used" -gt 3000 ] && [ -z "${KM_FORCE:-}" ]; then echo "GPU $KM_GPUS is in use ($used MB). Wait until it is free."; exit 1; fi
