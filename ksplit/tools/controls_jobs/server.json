@@ -3,7 +3,7 @@
   "name": "fixed_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -31,7 +31,7 @@
   "name": "fixed_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -59,7 +59,7 @@
   "name": "fixed_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -87,7 +87,7 @@
   "name": "compare_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -124,7 +124,7 @@
   "name": "compare_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -161,7 +161,7 @@
   "name": "compare_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -198,7 +198,7 @@
   "name": "rows_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -245,7 +245,7 @@
   "name": "rows_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -292,7 +292,7 @@
   "name": "rows_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -339,7 +339,7 @@
   "name": "codes_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "swaps",
@@ -354,7 +354,7 @@
   "name": "codes_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "swaps",
@@ -366,7 +366,7 @@
   "name": "codes_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "swaps",
@@ -495,7 +495,7 @@
   "name": "r8_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -522,7 +522,7 @@
   "name": "r8_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -549,7 +549,7 @@
   "name": "r8_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -576,7 +576,7 @@
   "name": "r16_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -595,7 +595,7 @@
   "name": "r16_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -614,7 +614,7 @@
   "name": "r16_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -634,7 +634,7 @@
   "name": "k2_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -657,7 +657,7 @@
   "name": "k2_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -680,7 +680,7 @@
   "name": "k2_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -703,7 +703,7 @@
   "name": "rows8_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -728,7 +728,7 @@
   "name": "rows8_s1",
   "seed": 1,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",
@@ -753,7 +753,7 @@
   "name": "rows8_s2",
   "seed": 2,
   "fast": true,
-  "input": "kmerge-ksplit-j-b",
+  "input": "kmerge-ksplit-i-c",
   "jobs": [
    [
     "slot",

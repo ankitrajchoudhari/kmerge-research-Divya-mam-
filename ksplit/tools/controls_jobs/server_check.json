@@ -3,7 +3,7 @@
   "name": "check_s0",
   "seed": 0,
   "fast": false,
-  "input": "kmerge-ksplit-j-a",
+  "input": "kmerge-ksplit-i-c",
   "audit": false,
   "jobs": [
    [
