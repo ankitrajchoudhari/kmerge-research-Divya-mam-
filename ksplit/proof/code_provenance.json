@@ -635,5 +635,49 @@
   ],
   "private": true,
   "notebook": "notebooks/kmerge_ksplit.ipynb at 8f43483, RUN_MODE set"
+ },
+ "kmerge-ksplit-j-a": {
+  "mode": "J_A",
+  "cells": 10,
+  "same_as_q3b1": [],
+  "cell_md5": [
+   "5c137e7d",
+   "a3c6010b",
+   "58fcadd5",
+   "0037be1b",
+   "04dc6098",
+   "4c777aee",
+   "8d59684f",
+   "d79de337",
+   "1d350444",
+   "342941d3"
+  ],
+  "sources": [
+   "ankitrajchoudhari01/kmerge-ksplit-i-a1"
+  ],
+  "private": true,
+  "notebook": "notebooks/kmerge_ksplit.ipynb at 30a7eb5, RUN_MODE set"
+ },
+ "kmerge-ksplit-j-b": {
+  "mode": "J_B",
+  "cells": 10,
+  "same_as_q3b1": [],
+  "cell_md5": [
+   "f80492d7",
+   "a3c6010b",
+   "58fcadd5",
+   "0037be1b",
+   "04dc6098",
+   "4c777aee",
+   "8d59684f",
+   "d79de337",
+   "1d350444",
+   "342941d3"
+  ],
+  "sources": [
+   "ankitrajchoudhari01/kmerge-ksplit-i-b"
+  ],
+  "private": true,
+  "notebook": "notebooks/kmerge_ksplit.ipynb at 30a7eb5, RUN_MODE set"
  }
 }
