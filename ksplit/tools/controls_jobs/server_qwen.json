@@ -1,380 +1,5 @@
 [
  {
-  "name": "fixed_s0",
-  "seed": 0,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "o_o",
-     "u_at_o",
-     "c_at_o",
-     "f_at_o",
-     "c_o",
-     "o_at_c",
-     "u_at_c",
-     "f_at_c"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ]
-  ],
-  "audit": true
- },
- {
-  "name": "fixed_s1",
-  "seed": 1,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "o_o",
-     "u_at_o",
-     "c_at_o",
-     "f_at_o",
-     "c_o",
-     "o_at_c",
-     "u_at_c",
-     "f_at_c"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ]
-  ],
-  "audit": true
- },
- {
-  "name": "fixed_s2",
-  "seed": 2,
-  "fast": true,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "o_o",
-     "u_at_o",
-     "c_at_o",
-     "f_at_o",
-     "c_o",
-     "o_at_c",
-     "u_at_c",
-     "f_at_c"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ]
-  ],
-  "audit": true
- },
- {
-  "name": "compare_s0",
-  "seed": 0,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "c_c_free",
-     "share",
-     "randes",
-     "f_f",
-     "full",
-     "u_c_free"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ],
-   [
-    "step",
-    4,
-    "o_o",
-    [
-     2,
-     6,
-     12
-    ],
-    true
-   ]
-  ],
-  "audit": true
- },
- {
-  "name": "compare_s1",
-  "seed": 1,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "c_c_free",
-     "share",
-     "randes",
-     "f_f",
-     "full",
-     "u_c_free"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ],
-   [
-    "step",
-    4,
-    "o_o",
-    [
-     2,
-     6,
-     12
-    ],
-    true
-   ]
-  ],
-  "audit": true
- },
- {
-  "name": "compare_s2",
-  "seed": 2,
-  "fast": true,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "c_c_free",
-     "share",
-     "randes",
-     "f_f",
-     "full",
-     "u_c_free"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ],
-   [
-    "step",
-    4,
-    "o_o",
-    [
-     2,
-     6,
-     12
-    ],
-    true
-   ]
-  ],
-  "audit": true
- },
- {
-  "name": "rows_s0",
-  "seed": 0,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "c_c",
-     "o_c",
-     "u_c",
-     "u_o",
-     "value",
-     "robin"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ],
-   [
-    "prefixes",
-    4,
-    48,
-    [
-     3,
-     6,
-     9,
-     12
-    ]
-   ],
-   [
-    "slot",
-    1,
-    4,
-    [
-     "randes_dense"
-    ],
-    [
-     "random"
-    ]
-   ]
-  ]
- },
- {
-  "name": "rows_s1",
-  "seed": 1,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "c_c",
-     "o_c",
-     "u_c",
-     "u_o",
-     "value",
-     "robin"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ],
-   [
-    "prefixes",
-    4,
-    48,
-    [
-     3,
-     6,
-     9,
-     12
-    ]
-   ],
-   [
-    "slot",
-    1,
-    4,
-    [
-     "randes_dense"
-    ],
-    [
-     "random"
-    ]
-   ]
-  ]
- },
- {
-  "name": "rows_s2",
-  "seed": 2,
-  "fast": true,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "slot",
-    1,
-    4,
-    [
-     "c_c",
-     "o_c",
-     "u_c",
-     "u_o",
-     "value",
-     "robin"
-    ],
-    [
-     "random",
-     "clustered"
-    ]
-   ],
-   [
-    "prefixes",
-    4,
-    48,
-    [
-     3,
-     6,
-     9,
-     12
-    ]
-   ],
-   [
-    "slot",
-    1,
-    4,
-    [
-     "randes_dense"
-    ],
-    [
-     "random"
-    ]
-   ]
-  ]
- },
- {
-  "name": "codes_s0",
-  "seed": 0,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "swaps",
-    8
-   ],
-   [
-    "rotation"
-   ]
-  ]
- },
- {
-  "name": "codes_s2",
-  "seed": 2,
-  "fast": true,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "swaps",
-    8
-   ]
-  ]
- },
- {
-  "name": "codes_s1",
-  "seed": 1,
-  "fast": false,
-  "input": "kmerge-ksplit-i-c",
-  "jobs": [
-   [
-    "swaps",
-    8
-   ]
-  ]
- },
- {
   "name": "r8_s0",
   "seed": 0,
   "fast": false,
@@ -524,6 +149,7 @@
     2,
     32,
     [
+     "o_o",
      "share",
      "randes",
      "u_c_free",
@@ -547,6 +173,7 @@
     2,
     32,
     [
+     "o_o",
      "share",
      "randes",
      "u_c_free",
@@ -570,6 +197,7 @@
     2,
     32,
     [
+     "o_o",
      "share",
      "randes",
      "u_c_free",
@@ -653,6 +281,25 @@
     [
      "random",
      "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "indep_s10",
+  "seed": 10,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c_free"
+    ],
+    [
+     "random"
     ]
    ]
   ]
