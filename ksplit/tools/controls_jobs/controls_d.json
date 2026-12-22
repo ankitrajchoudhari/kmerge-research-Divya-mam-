@@ -1,0 +1,165 @@
+[
+ {
+  "name": "k2_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    2,
+    32,
+    [
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "k2_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    2,
+    32,
+    [
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "k2_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    2,
+    32,
+    [
+     "share",
+     "randes",
+     "u_c_free",
+     "full"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows8_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows8_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-j-a",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "rows8_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-j-b",
+  "jobs": [
+   [
+    "slot",
+    1,
+    8,
+    [
+     "c_c",
+     "o_c",
+     "u_c",
+     "u_o",
+     "value",
+     "robin"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "indep_s10",
+  "seed": 10,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "c_c_free"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ }
+]
