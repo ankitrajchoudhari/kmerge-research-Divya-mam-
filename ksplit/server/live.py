@@ -11,11 +11,15 @@ from collections import deque
 
 work = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 ours = os.environ.get("KM_GPUS", "1").split(",")[0]
-jobs = json.load(open(os.path.join(work, "repo/ksplit/tools/controls_jobs/server.json")))
+lists = os.path.join(work, "repo/ksplit/tools/controls_jobs/server%s.json")
+jobs, more = json.load(open(lists % "")), json.load(open(lists % "_more"))
+if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in more):
+    jobs += more
 if not os.path.isdir(os.path.join(work, "sources/kmerge-ksplit-i-l/kmerge_real/adapters")):
     jobs = [g for g in jobs if not g.get("model")]
 size = {g["name"]: sum(len(j[3]) * len(j[4]) for j in g["jobs"]) for g in jobs}
-label = {"llama": "Llama", "r8": "Rank 8", "r16": "Rank 16", "k2": "Two slots", "rows8": "Removal rules", "indep": "Other init"}
+label = {"llama": "Llama", "r8": "Rank 8", "r16": "Rank 16", "k2": "Two slots", "rows8": "Removal rules", "indep": "Other init",
+         "rules4": "Rules, rank 4", "lbase": "Llama table", "qbase": "Qwen table", "rand": "Random module"}
 G, Y, R, C, D, B, X = ("\033[%sm" % c for c in ("92", "93", "91", "96", "90", "1", "0"))
 WIDTH, HEIGHT, EVERY = 44, 5, 2
 busy, memory = deque(maxlen=WIDTH), deque(maxlen=WIDTH)
