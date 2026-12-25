@@ -7,6 +7,8 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
 * `kaggle_runs/NN-<run>/` holds the files a run wrote. Each run starts from the outputs of the runs attached to it,
   so most of its files are unchanged copies. A file is stored once, under the first run that wrote that version;
   `MANIFEST.csv` lists every file of every run (size, MD5, and where the stored copy is).
+* `server_runs/<group>/` holds the control runs of `tools/controls_jobs/server.json` on an RTX A6000 (`server/run.sh`).
+  Scores from this GPU are not mixed with the T4 scores in one comparison. The generated texts are left out.
 * `eval_cache.jsonl.gz` holds the per-example statistics of every evaluation (edit counts for grammar correction,
   per-example ROUGE-L or F1 otherwise). The bootstrap intervals are computed from them.
 * `run_log.json.gz` is the run's log as Kaggle recorded it: package versions, self-test results, timings.

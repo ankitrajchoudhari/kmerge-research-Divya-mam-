@@ -1,0 +1,66 @@
+{
+ "environment": {
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.20.2",
+  "peft": "0.21.3",
+  "numpy": "2.2.6",
+  "pandas": "2.3.0",
+  "gpu": "NVIDIA RTX A6000",
+  "run_mode": "CONTROLS",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "torch.float16",
+  "fake_data": false
+ },
+ "mode": {
+  "seeds": [
+   1
+  ],
+  "n_train": 800,
+  "n_test": 150,
+  "epochs": 2,
+  "lr": 0.0001,
+  "micro": 4,
+  "accum": 2,
+  "Ks": [
+   2
+  ],
+  "fast_eval": false,
+  "orders": [
+   "random",
+   "clustered"
+  ],
+  "methods": [
+   "kmerge"
+  ],
+  "stream_methods": [],
+  "stress_r": [],
+  "stress_seeds": [],
+  "routing": [],
+  "routing_methods": [],
+  "kmpp": false,
+  "bh_orders": 0,
+  "controls": {
+   "jobs": [
+    [
+     "slot",
+     1,
+     8,
+     [
+      "c_c",
+      "o_c",
+      "u_c",
+      "u_o",
+      "value",
+      "robin"
+     ],
+     [
+      "random",
+      "clustered"
+     ]
+    ]
+   ],
+   "audit": false
+  }
+ }
+}

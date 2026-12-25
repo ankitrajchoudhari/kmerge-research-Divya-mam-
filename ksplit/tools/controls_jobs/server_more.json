@@ -580,5 +580,63 @@
     ]
    ]
   ]
+ },
+ {
+  "name": "init_s10",
+  "seed": 10,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "kmerge",
+     "split",
+     "c_c_free",
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    2,
+    32,
+    [
+     "kmerge",
+     "split",
+     "o_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "init_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "rotation"
+   ]
+  ]
  }
 ]
