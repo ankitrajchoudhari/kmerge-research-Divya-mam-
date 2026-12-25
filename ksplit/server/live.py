@@ -17,10 +17,10 @@ if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in mo
     jobs += more
 if not os.path.isdir(os.path.join(work, "sources/kmerge-ksplit-i-l/kmerge_real/adapters")):
     jobs = [g for g in jobs if not g.get("model")]
-size = {g["name"]: sum(len(j[3]) * len(j[4]) for j in g["jobs"] if j[0] == "slot") for g in jobs}
+size = {g["name"]: sum(len(j[3]) * len(j[4]) for j in g["jobs"] if j[0] in ("slot", "uneven")) for g in jobs}
 label = {"llama": "Llama", "r8": "Rank 8", "r16": "Rank 16", "k2": "Two slots", "rows8": "Removal rules", "indep": "Other init",
          "rules4": "Rules, rank 4", "lbase": "Llama table", "qbase": "Qwen table", "rand": "Random module",
-         "init": "Init table"}
+         "init": "Init table", "uneven": "Unequal sizes", "lsize": "Llama, equal"}
 G, Y, R, C, D, B, X = ("\033[%sm" % c for c in ("92", "93", "91", "96", "90", "1", "0"))
 WIDTH, HEIGHT, EVERY = 44, 5, 2
 busy, memory = deque(maxlen=WIDTH), deque(maxlen=WIDTH)

@@ -638,5 +638,194 @@
     "rotation"
    ]
   ]
+ },
+ {
+  "name": "uneven_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "uneven_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "uneven_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "lsize_s0",
+  "seed": 0,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "jobs": [
+   [
+    "sizes"
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "u_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "u_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "model": "unsloth/Llama-3.2-1B-Instruct"
+ },
+ {
+  "name": "lsize_s1",
+  "seed": 1,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "jobs": [
+   [
+    "sizes"
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "u_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "u_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "model": "unsloth/Llama-3.2-1B-Instruct"
+ },
+ {
+  "name": "lsize_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "jobs": [
+   [
+    "sizes"
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "u_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "u_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ],
+  "model": "unsloth/Llama-3.2-1B-Instruct"
  }
 ]
