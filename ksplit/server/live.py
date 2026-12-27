@@ -15,12 +15,16 @@ lists = os.path.join(work, "repo/ksplit/tools/controls_jobs/server%s.json")
 jobs, more = json.load(open(lists % "")), json.load(open(lists % "_more"))
 if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in more):
     jobs += more
+last_list = json.load(open(lists % "_last"))
+if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in last_list):
+    jobs = last_list
 if not os.path.isdir(os.path.join(work, "sources/kmerge-ksplit-i-l/kmerge_real/adapters")):
     jobs = [g for g in jobs if not g.get("model")]
-size = {g["name"]: sum(len(j[3]) * len(j[4]) for j in g["jobs"] if j[0] in ("slot", "uneven")) for g in jobs}
+size = {g["name"]: sum(len(j[3]) * len(j[4]) for j in g["jobs"] if j[0] in ("slot", "capacity", "uneven")) for g in jobs}
 label = {"llama": "Llama", "r8": "Rank 8", "r16": "Rank 16", "k2": "Two slots", "rows8": "Removal rules", "indep": "Other init",
          "rules4": "Rules, rank 4", "lbase": "Llama table", "qbase": "Qwen table", "rand": "Random module",
-         "init": "Init table", "uneven": "Unequal sizes", "lsize": "Llama, equal"}
+         "init": "Init table", "uneven": "Unequal sizes", "lsize": "Llama, equal",
+         "last": "Slot choice", "un8": "Sizes, rank 8", "unl": "Sizes, Llama", "unx": "Sizes, en+es", "q3b": "Qwen 3B"}
 G, Y, R, C, D, B, X = ("\033[%sm" % c for c in ("92", "93", "91", "96", "90", "1", "0"))
 WIDTH, HEIGHT, EVERY = 44, 5, 2
 busy, memory = deque(maxlen=WIDTH), deque(maxlen=WIDTH)

@@ -71,7 +71,7 @@ while queue or running:
         text = (root / group["name"] / "log.txt").read_text(errors="replace")
         print(f"[{(time.time() - start) / 60:6.1f} min] {group['name']} ended with code {proc.returncode}\n"
               + "\n".join(text.splitlines()[-60:]), flush=True)
-        tidy(group)
-        if proc.returncode == 0:
+        if proc.returncode == 0 and " FAILED: " not in text:
+            tidy(group)
             (root / group["name"] / "finished").touch()
 print(f"[{(time.time() - start) / 60:6.1f} min] all groups done")

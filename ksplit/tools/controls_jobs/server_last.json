@@ -1,0 +1,590 @@
+[
+ {
+  "name": "last_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "capacity",
+    2,
+    32,
+    [
+     "o_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "jd_diag",
+     "jd_full"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "jd_diag",
+     "jd_full"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "last_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "capacity",
+    2,
+    32,
+    [
+     "o_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "jd_diag",
+     "jd_full"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "jd_diag",
+     "jd_full"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "last_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "capacity",
+    2,
+    32,
+    [
+     "o_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    4,
+    [
+     "jd_diag",
+     "jd_full"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "jd_diag",
+     "jd_full"
+    ],
+    [
+     "random"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "un8_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    8,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "un8_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    8,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "un8_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    8,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "unl_s0",
+  "seed": 0,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "unl_s1",
+  "seed": 1,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "unl_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-l",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "de",
+     "it"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "unx_s0",
+  "seed": 0,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "en",
+     "es"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "unx_s1",
+  "seed": 1,
+  "fast": false,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "en",
+     "es"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "unx_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "jobs": [
+   [
+    "uneven",
+    4,
+    [
+     "en",
+     "es"
+    ],
+    [
+     "o_o",
+     "u_o",
+     "c_o",
+     "u_c_free"
+    ],
+    [
+     "random",
+     "clustered"
+    ],
+    4
+   ]
+  ]
+ },
+ {
+  "name": "q3b_s0",
+  "seed": 0,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    2,
+    32,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "q3b_s1",
+  "seed": 1,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    2,
+    32,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "q3b_s2",
+  "seed": 2,
+  "fast": true,
+  "input": "kmerge-ksplit-i-c",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "jobs": [
+   [
+    "slot",
+    1,
+    4,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    1,
+    8,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random"
+    ]
+   ],
+   [
+    "slot",
+    2,
+    32,
+    [
+     "kmerge",
+     "kmerge_off",
+     "regmean",
+     "tsvm",
+     "isoc",
+     "split",
+     "kshare",
+     "kshare0",
+     "ksplit_plus",
+     "o_o"
+    ],
+    [
+     "random",
+     "clustered"
+    ]
+   ]
+  ]
+ }
+]
