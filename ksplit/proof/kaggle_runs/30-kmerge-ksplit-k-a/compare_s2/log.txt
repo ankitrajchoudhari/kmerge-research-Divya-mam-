@@ -1,0 +1,20 @@
+[   0.1 min] slot self-test: 20/20 checks passed
+[   0.2 min] K-Split+ self-test: 12/12 checks passed
+[   0.2 min] 2025 baselines self-test: 7/7 checks passed
+[   0.2 min] K-Split+ ablations self-test: 7/7 checks passed
+[   0.4 min] revision self-test: 7/7 checks passed
+[   0.4 min] seed 2 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   0.4 min] seed 2 K=2 clustered: slots = gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_es
+[   3.3 min] c_c_free   seed 2 K=1 r=4 random   : mean 89.0 worst 64.4 gain 53.4 | largest slot 1.0000
+[   6.2 min] c_c_free   seed 2 K=1 r=4 clustered: mean 89.4 worst 82.9 gain 40.1 | largest slot 1.0000
+[  11.1 min] share      seed 2 K=1 r=4 random   : mean 84.0 worst 64.5 gain 26.9 | largest slot 0.9868
+[  16.1 min] share      seed 2 K=1 r=4 clustered: mean 84.7 worst 65.5 gain 29.9 | largest slot 0.9868
+[  20.1 min] randes     seed 2 K=1 r=4 random   : mean 91.1 worst 83.0 gain 56.9 | largest slot 1.0000
+[  24.2 min] randes     seed 2 K=1 r=4 clustered: mean 91.0 worst 83.5 gain 56.4 | largest slot 1.0000
+[  30.9 min] f_f        seed 2 K=1 r=4 random   : mean 89.8 worst 66.0 gain 57.8 | largest slot 0.9999
+[  38.1 min] f_f        seed 2 K=1 r=4 clustered: mean 90.8 worst 83.1 gain 47.2 | largest slot 0.9999
+[  42.5 min] full       seed 2 K=1 r=4 random   : mean 94.6 worst 80.4 gain 78.7 | largest slot 0.9987
+[  47.0 min] full       seed 2 K=1 r=4 clustered: mean 95.1 worst 82.1 gain 79.3 | largest slot 0.9988
+[  53.4 min] u_c_free   seed 2 K=1 r=4 random   : mean 94.6 worst 82.4 gain 78.4 | largest slot 1.0000
+[  60.0 min] u_c_free   seed 2 K=1 r=4 clustered: mean 93.8 worst 79.4 gain 74.5 | largest slot 1.0000
+[  87.3 min] controls done; failed: none

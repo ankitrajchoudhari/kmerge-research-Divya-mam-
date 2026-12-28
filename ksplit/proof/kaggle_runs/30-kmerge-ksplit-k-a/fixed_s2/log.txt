@@ -1,0 +1,24 @@
+[   0.6 min] slot self-test: 20/20 checks passed
+[   0.6 min] K-Split+ self-test: 12/12 checks passed
+[   0.6 min] 2025 baselines self-test: 7/7 checks passed
+[   0.6 min] K-Split+ ablations self-test: 7/7 checks passed
+[   0.8 min] revision self-test: 7/7 checks passed
+[   0.9 min] seed 2 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   0.9 min] seed 2 K=2 clustered: slots = gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_es
+[   4.0 min] o_o        seed 2 K=1 r=4 random   : mean 94.7 worst 82.4 gain 79.0 | largest slot 0.9999
+[   7.0 min] o_o        seed 2 K=1 r=4 clustered: mean 94.4 worst 81.0 gain 77.3 | largest slot 0.9999
+[  13.3 min] u_at_o     seed 2 K=1 r=4 random   : mean 95.1 worst 82.1 gain 79.7 | largest slot 0.9999
+[  19.7 min] u_at_o     seed 2 K=1 r=4 clustered: mean 94.0 worst 80.7 gain 76.0 | largest slot 0.9999
+[  26.3 min] c_at_o     seed 2 K=1 r=4 random   : mean 89.3 worst 65.2 gain 55.6 | largest slot 0.9999
+[  33.5 min] c_at_o     seed 2 K=1 r=4 clustered: mean 89.5 worst 83.4 gain 39.3 | largest slot 0.9999
+[  40.0 min] f_at_o     seed 2 K=1 r=4 random   : mean 90.0 worst 67.3 gain 59.1 | largest slot 0.9999
+[  47.0 min] f_at_o     seed 2 K=1 r=4 clustered: mean 91.1 worst 86.0 gain 50.2 | largest slot 0.9999
+[  53.7 min] c_o        seed 2 K=1 r=4 random   : mean 89.1 worst 65.2 gain 53.4 | largest slot 0.9999
+[  61.0 min] c_o        seed 2 K=1 r=4 clustered: mean 89.6 worst 82.6 gain 41.1 | largest slot 0.9999
+[  67.3 min] o_at_c     seed 2 K=1 r=4 random   : mean 95.0 worst 84.9 gain 80.9 | largest slot 0.9999
+[  73.8 min] o_at_c     seed 2 K=1 r=4 clustered: mean 94.2 worst 81.0 gain 76.6 | largest slot 0.9999
+[  80.1 min] u_at_c     seed 2 K=1 r=4 random   : mean 95.2 worst 82.4 gain 81.0 | largest slot 0.9999
+[  86.5 min] u_at_c     seed 2 K=1 r=4 clustered: mean 94.1 worst 80.3 gain 76.4 | largest slot 0.9999
+[  93.0 min] f_at_c     seed 2 K=1 r=4 random   : mean 89.8 worst 66.0 gain 58.0 | largest slot 0.9999
+[ 100.1 min] f_at_c     seed 2 K=1 r=4 clustered: mean 91.0 worst 83.8 gain 49.2 | largest slot 0.9999
+[ 100.1 min] controls done; failed: none
