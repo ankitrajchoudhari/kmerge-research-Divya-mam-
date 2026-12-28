@@ -1,0 +1,12 @@
+[   0.5 min] slot self-test: 20/20 checks passed
+[   0.5 min] K-Split+ self-test: 12/12 checks passed
+[   0.5 min] 2025 baselines self-test: 7/7 checks passed
+[   0.5 min] K-Split+ ablations self-test: 7/7 checks passed
+[   0.7 min] revision self-test: 7/7 checks passed
+[   0.7 min] seed 2 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   0.7 min] seed 2 K=2 clustered: slots = gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_es
+[   1.6 min] u_at_full: 1344 of 1344 ranks equal when full is computed again
+[   5.7 min] u_at_full  seed 2 K=1 r=4 random   : mean 95.3 worst 82.7 gain 82.1 | largest slot 0.9987
+[   6.5 min] u_at_full: 1344 of 1344 ranks equal when full is computed again
+[  10.6 min] u_at_full  seed 2 K=1 r=4 clustered: mean 94.9 worst 84.3 gain 77.2 | largest slot 0.9988
+[  16.1 min] controls done; failed: none
