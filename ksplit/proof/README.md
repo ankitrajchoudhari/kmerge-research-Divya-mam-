@@ -14,6 +14,8 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
   and weights every old task by the energy of its current reconstruction. `control_results_full.csv` are the original
   scores of the full core (`controls_a.json`, 22 December). A replay of seed 0, random order, gave the same twelve scores.
 * `kaggle_runs/30-kmerge-ksplit-k-a/` holds the first control runs on a T4 (`controls_a.json`, 22 December).
+* `kaggle_runs/31-kmerge-full-equal/` holds the equal-weight control on the ranks of the full core (`full_equal.json`, commit
+  4aa57e1, T4). `control_refits.csv.gz` lists every removed direction of `full` and `o_o` in order.
 * `qa_span_mask.csv` marks the QA test items whose reference answer is still in the translated passage.
 * `eval_cache.jsonl.gz` holds the per-example statistics of every evaluation (edit counts for grammar correction,
   per-example ROUGE-L or F1 otherwise). The bootstrap intervals are computed from them.
