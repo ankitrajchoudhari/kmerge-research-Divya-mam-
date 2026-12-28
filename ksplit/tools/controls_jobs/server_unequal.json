@@ -1,0 +1,5 @@
+[
+ {"name": "unequal_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-i-c", "trace": true, "keep": true, "jobs": [["uneven", 4, ["de", "it"], ["o_o", "u_at_o", "c_at_o"], ["random", "clustered"], 4]]},
+ {"name": "unequal_s1", "seed": 1, "fast": false, "input": "kmerge-ksplit-i-c", "trace": true, "keep": true, "jobs": [["uneven", 4, ["de", "it"], ["o_o", "u_at_o", "c_at_o"], ["random", "clustered"], 4]]},
+ {"name": "unequal_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-i-c", "trace": true, "keep": true, "jobs": [["uneven", 4, ["de", "it"], ["o_o", "u_at_o", "c_at_o"], ["random", "clustered"], 4]]}
+]
