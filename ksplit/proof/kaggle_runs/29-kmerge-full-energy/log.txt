@@ -1,0 +1,47 @@
+== full_energy_s0_random
+[   0.9 min] slot self-test: 20/20 checks passed
+[   0.9 min] K-Split+ self-test: 12/12 checks passed
+[   0.9 min] 2025 baselines self-test: 7/7 checks passed
+[   0.9 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.1 min] revision self-test: 7/7 checks passed
+[   2.0 min] ranks of full read from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-k-a/parts/compare_s0/kmerge_real/Qwen2_5_1_5B_Instruct_r32_tr800-te150_ep2_lr0.0001/control_ranks.csv
+[   2.0 min] c_at_full: 1344 of 1344 ranks equal when full is computed again
+[   7.9 min] c_at_full  seed 0 K=1 r=4 random   : mean 89.4 worst 66.1 gain 57.5 | largest slot 0.9988
+[  13.6 min] full       seed 0 K=1 r=4 random   : mean 94.7 worst 80.4 gain 79.2 | largest slot 0.9988
+[  13.6 min] controls done; failed: none
+== full_energy_s2
+[   0.5 min] slot self-test: 20/20 checks passed
+[   0.5 min] K-Split+ self-test: 12/12 checks passed
+[   0.6 min] 2025 baselines self-test: 7/7 checks passed
+[   0.6 min] K-Split+ ablations self-test: 7/7 checks passed
+[   0.7 min] revision self-test: 7/7 checks passed
+[   1.7 min] ranks of full read from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-k-a/parts/compare_s2/kmerge_real/Qwen2_5_1_5B_Instruct_r32_tr800-te150_ep2_lr0.0001/control_ranks.csv
+[   1.7 min] c_at_full: 1344 of 1344 ranks equal when full is computed again
+[   6.2 min] c_at_full  seed 2 K=1 r=4 random   : mean 89.1 worst 64.4 gain 53.2 | largest slot 0.9987
+[   6.9 min] ranks of full read from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-k-a/parts/compare_s2/kmerge_real/Qwen2_5_1_5B_Instruct_r32_tr800-te150_ep2_lr0.0001/control_ranks.csv
+[   6.9 min] c_at_full: 1344 of 1344 ranks equal when full is computed again
+[  12.0 min] c_at_full  seed 2 K=1 r=4 clustered: mean 89.8 worst 82.6 gain 43.3 | largest slot 0.9988
+[  12.0 min] controls done; failed: none
+== full_energy_s1
+[   0.8 min] slot self-test: 20/20 checks passed
+[   0.8 min] K-Split+ self-test: 12/12 checks passed
+[   0.9 min] 2025 baselines self-test: 7/7 checks passed
+[   0.9 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.0 min] revision self-test: 7/7 checks passed
+[   2.0 min] ranks of full read from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-k-a/parts/compare_s1/kmerge_real/Qwen2_5_1_5B_Instruct_r32_tr800-te150_ep2_lr0.0001/control_ranks.csv
+[   2.0 min] c_at_full: 1344 of 1344 ranks equal when full is computed again
+[   7.8 min] c_at_full  seed 1 K=1 r=4 random   : mean 89.8 worst 59.6 gain 60.1 | largest slot 0.9987
+[   8.6 min] ranks of full read from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-k-a/parts/compare_s1/kmerge_real/Qwen2_5_1_5B_Instruct_r32_tr800-te150_ep2_lr0.0001/control_ranks.csv
+[   8.6 min] c_at_full: 1344 of 1344 ranks equal when full is computed again
+[  14.6 min] c_at_full  seed 1 K=1 r=4 clustered: mean 88.6 worst 70.0 gain 50.0 | largest slot 0.9987
+[  14.6 min] controls done; failed: none
+== full_energy_s0
+[   0.8 min] slot self-test: 20/20 checks passed
+[   0.8 min] K-Split+ self-test: 12/12 checks passed
+[   0.9 min] 2025 baselines self-test: 7/7 checks passed
+[   0.9 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.1 min] revision self-test: 7/7 checks passed
+[   2.0 min] ranks of full read from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-k-a/parts/compare_s0/kmerge_real/Qwen2_5_1_5B_Instruct_r32_tr800-te150_ep2_lr0.0001/control_ranks.csv
+[   2.0 min] c_at_full: 1344 of 1344 ranks equal when full is computed again
+[   8.2 min] c_at_full  seed 0 K=1 r=4 clustered: mean 87.7 worst 65.6 gain 45.5 | largest slot 0.9988
+[   8.2 min] controls done; failed: none
