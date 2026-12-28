@@ -9,6 +9,10 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
   `MANIFEST.csv` lists every file of every run (size, MD5, and where the stored copy is).
 * `server_runs/<group>/` holds the control runs of `tools/controls_jobs/server.json`, `server_more.json` and `server_last.json` on an RTX A6000 (`server/run.sh`).
   Scores from this GPU are not mixed with the T4 scores in one comparison. The generated texts are left out.
+* `kaggle_runs/29-kmerge-full-energy/` holds the dense-core energy control (`tools/controls_jobs/full_energy_first.json`,
+  `full_energy.json`, commit 1f3092b, T4, 28 December). `c_at_full` replays the recorded ranks of the budgeted full core
+  and weights every old task by the energy of its current reconstruction. `control_results_full.csv` are the original
+  scores of the full core (`controls_a.json`, 22 December). A replay of seed 0, random order, gave the same twelve scores.
 * `eval_cache.jsonl.gz` holds the per-example statistics of every evaluation (edit counts for grammar correction,
   per-example ROUGE-L or F1 otherwise). The bootstrap intervals are computed from them.
 * `run_log.json.gz` is the run's log as Kaggle recorded it: package versions, self-test results, timings.
