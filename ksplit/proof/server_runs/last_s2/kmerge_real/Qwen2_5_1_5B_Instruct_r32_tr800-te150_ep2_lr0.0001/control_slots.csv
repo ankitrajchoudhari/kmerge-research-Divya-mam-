@@ -1,0 +1,5 @@
+method,seed,K,r_slot,order,size,slot
+o_o_capacity,2,2,32,random,6,sum_en+qa_es+sum_it+gec_de+gec_it+qa_de
+o_o_capacity,2,2,32,random,6,gec_en+sum_de+qa_it+gec_es+sum_es+qa_en
+o_o_capacity,2,2,32,clustered,6,gec_de+gec_en+sum_it+sum_de+qa_it+qa_es
+o_o_capacity,2,2,32,clustered,6,gec_es+gec_it+sum_es+sum_en+qa_en+qa_de
