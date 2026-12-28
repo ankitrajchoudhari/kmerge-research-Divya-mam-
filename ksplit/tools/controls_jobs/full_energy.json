@@ -1,0 +1,8 @@
+[
+ {"name": "full_energy_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-j-a", "ranks": "kmerge-ksplit-k-a", "audit": true,
+  "jobs": [["slot", 1, 4, ["c_at_full"], ["clustered"]]]},
+ {"name": "full_energy_s1", "seed": 1, "fast": false, "input": "kmerge-ksplit-j-a", "ranks": "kmerge-ksplit-k-a", "audit": true,
+  "jobs": [["slot", 1, 4, ["c_at_full"], ["random", "clustered"]]]},
+ {"name": "full_energy_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-j-b", "ranks": "kmerge-ksplit-k-a", "audit": true,
+  "jobs": [["slot", 1, 4, ["c_at_full"], ["random", "clustered"]]]}
+]

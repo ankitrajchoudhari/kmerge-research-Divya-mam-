@@ -1,8 +1,9 @@
 """Runs a list of control jobs on every GPU of the machine, one process per job group.
 
 usage: run_controls.py BENCH.py JOBS.json HOURS
-A group is {"name", "seed", "fast", "input", "model"?, "jobs", "audit"?}; "input" is the earlier run whose adapters and
-scores it starts from. Every group writes to parts/<name>; adapters, data and scores known before are not kept.
+A group is {"name", "seed", "fast", "input", "model"?, "jobs", "audit"?, "ranks"?}; "input" is the earlier run whose
+adapters and scores it starts from, "ranks" the run whose recorded ranks are replayed. Every group writes to
+parts/<name>; adapters, data and scores known before are not kept.
 Outside Kaggle set KM_WORK (output folder), KM_SOURCES (earlier runs), KM_GPUS ("0" or "0,1") and KM_PER_GPU.
 """
 import json
@@ -26,13 +27,20 @@ def find_input(slug):
     return next(p for p in SOURCES.rglob("kmerge_real") if slug in str(p)).parent
 
 
+def find_run(slug):
+    """Top folder of an earlier run whose recorded ranks are replayed."""
+    p = next(p for p in SOURCES.rglob("control_ranks.csv") if slug in str(p))
+    return next(q for q in reversed(p.parents) if slug in str(q))
+
+
 def launch(group, gpu):
     out = root / group["name"]
     out.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "KM_MODE": "CONTROLS", "KM_SEED": str(group["seed"]),
            "KM_FAST": "1" if group["fast"] else "0", "KM_OUT": str(out / "kmerge_real"),
            "KM_INPUT": str(find_input(group["input"])), "KM_STOP": str(start + 3600 * hours),
-           "KM_JOBS": json.dumps({"jobs": group["jobs"], "audit": group.get("audit", False)})}
+           "KM_JOBS": json.dumps({"jobs": group["jobs"], "audit": group.get("audit", False),
+                                  "ranks_from": str(find_run(group["ranks"])) if group.get("ranks") else ""})}
     if group.get("model"):
         env["KM_MODEL"] = group["model"]
     logf = open(out / "log.txt", "w")
