@@ -1,0 +1,29 @@
+Qwen/Qwen2.5-1.5B-Instruct: 2060 listed, 1706 with files, 1011 accounts, 300 drawn
+25 {'kept': 24, 'q_proj or v_proj not adapted in every layer': 1}
+50 {'kept': 48, 'q_proj or v_proj not adapted in every layer': 2}
+75 {'kept': 72, 'q_proj or v_proj not adapted in every layer': 2, 'other base model in the config': 1}
+100 {'kept': 96, 'q_proj or v_proj not adapted in every layer': 3, 'other base model in the config': 1}
+125 {'kept': 120, 'q_proj or v_proj not adapted in every layer': 3, 'other base model in the config': 1, 'zero energy': 1}
+150 {'kept': 142, 'q_proj or v_proj not adapted in every layer': 3, 'other base model in the config': 3, 'zero energy': 1, 'not a plain LoRA': 1}
+175 {'kept': 166, 'q_proj or v_proj not adapted in every layer': 3, 'other base model in the config': 3, 'zero energy': 1, 'not a plain LoRA': 2}
+200 {'kept': 188, 'q_proj or v_proj not adapted in every layer': 4, 'other base model in the config': 5, 'zero energy': 1, 'not a plain LoRA': 2}
+225 {'kept': 212, 'q_proj or v_proj not adapted in every layer': 5, 'other base model in the config': 5, 'zero energy': 1, 'not a plain LoRA': 2}
+250 {'kept': 236, 'q_proj or v_proj not adapted in every layer': 6, 'other base model in the config': 5, 'zero energy': 1, 'not a plain LoRA': 2}
+275 {'kept': 258, 'q_proj or v_proj not adapted in every layer': 6, 'other base model in the config': 5, 'zero energy': 2, 'not a plain LoRA': 2, 'too large': 1, 'not finite': 1}
+300 {'kept': 279, 'q_proj or v_proj not adapted in every layer': 10, 'other base model in the config': 5, 'zero energy': 2, 'not a plain LoRA': 2, 'too large': 1, 'not finite': 1}
+Qwen/Qwen2.5-1.5B-Instruct {'kept': 279, 'q_proj or v_proj not adapted in every layer': 10, 'other base model in the config': 5, 'zero energy': 2, 'not a plain LoRA': 2, 'too large': 1, 'not finite': 1}
+meta-llama/Llama-3.2-1B-Instruct: 705 listed, 631 with files, 341 accounts, 300 drawn
+25 {'other base model in the config': 1, 'kept': 22, 'too large': 1, 'zero energy': 1}
+50 {'other base model in the config': 1, 'kept': 46, 'too large': 1, 'zero energy': 1, 'q_proj or v_proj not adapted in every layer': 1}
+75 {'other base model in the config': 1, 'kept': 70, 'too large': 1, 'zero energy': 2, 'q_proj or v_proj not adapted in every layer': 1}
+100 {'other base model in the config': 2, 'kept': 93, 'too large': 2, 'zero energy': 2, 'q_proj or v_proj not adapted in every layer': 1}
+125 {'other base model in the config': 3, 'kept': 112, 'too large': 2, 'zero energy': 5, 'q_proj or v_proj not adapted in every layer': 3}
+150 {'other base model in the config': 3, 'kept': 132, 'too large': 4, 'zero energy': 7, 'q_proj or v_proj not adapted in every layer': 3, 'not finite': 1}
+175 {'other base model in the config': 4, 'kept': 155, 'too large': 4, 'zero energy': 7, 'q_proj or v_proj not adapted in every layer': 3, 'not finite': 1, 'not a plain LoRA': 1}
+200 {'other base model in the config': 5, 'kept': 177, 'too large': 5, 'zero energy': 7, 'q_proj or v_proj not adapted in every layer': 4, 'not finite': 1, 'not a plain LoRA': 1}
+225 {'other base model in the config': 5, 'kept': 201, 'too large': 5, 'zero energy': 7, 'q_proj or v_proj not adapted in every layer': 4, 'not finite': 1, 'not a plain LoRA': 2}
+250 {'other base model in the config': 5, 'kept': 225, 'too large': 6, 'zero energy': 7, 'q_proj or v_proj not adapted in every layer': 4, 'not finite': 1, 'not a plain LoRA': 2}
+275 {'other base model in the config': 5, 'kept': 248, 'too large': 6, 'zero energy': 7, 'q_proj or v_proj not adapted in every layer': 4, 'not finite': 1, 'not a plain LoRA': 4}
+300 {'other base model in the config': 5, 'kept': 268, 'too large': 6, 'zero energy': 8, 'q_proj or v_proj not adapted in every layer': 6, 'not finite': 1, 'not a plain LoRA': 6}
+meta-llama/Llama-3.2-1B-Instruct {'other base model in the config': 5, 'kept': 268, 'too large': 6, 'zero energy': 8, 'q_proj or v_proj not adapted in every layer': 6, 'not finite': 1, 'not a plain LoRA': 6}
+done
