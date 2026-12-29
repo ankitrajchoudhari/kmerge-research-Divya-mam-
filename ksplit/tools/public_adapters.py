@@ -1,7 +1,7 @@
 """Energy of public LoRA adapters on the Hugging Face hub. Rules: proof/public_adapters/PROTOCOL.md
 
 usage: public_adapters.py OUT_FOLDER [accounts per backbone]
-Writes listing.csv (what was drawn), adapters.csv (one row per adapter), modules.csv (q_proj and v_proj per layer).
+Writes listing.csv (what was drawn), adapters.csv (one row per adapter), modules.csv (attention projections per layer).
 """
 import csv
 import json
@@ -101,11 +101,13 @@ def measure(base, m):
     if not all(np.isfinite(e) for e in E.values()):
         return "not finite"
     qv = {k: e for k, e in E.items() if k[1] in ("q_proj", "v_proj")}
+    att = {k: e for k, e in E.items() if k[1] in ("q_proj", "k_proj", "v_proj", "o_proj")}
     if min(qv.values()) <= 0:
         return "zero energy"
     return dict(repo=m["id"], base=base, downloads=m.get("downloads", 0), created=m.get("createdAt", "")[:10], rank=r, alpha=alpha,
                 rslora=bool(cfg.get("use_rslora")), modules="+".join(sorted({k[1] for k in E})), other_tensors=odd,
-                energy_qv=sum(qv.values()), energy_all=sum(E.values())), qv
+                energy_qkvo=sum(att.values()) if len(att) == 4 * want["layers"] else float("nan"),
+                energy_qv=sum(qv.values()), energy_all=sum(E.values())), att
 
 
 def main():

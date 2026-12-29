@@ -22,3 +22,8 @@ One adapter per account, the one with the most downloads (ties by name). At most
 **Also reported.** The 10%, 50% and 90% points of the energy, the same ratios for each module, and the ratios for groups of four instead of twelve.
 
 **How we will read it.** Median ratio of 15 or more: sizes as different as in our test are normal. Between 3 and 15: sizes differ, but our test is on the strong side. Below 3: our test does not describe public adapters, and the claim has to be narrowed. The result is reported in every case.
+
+## Correction, 30 Dec 2026, before any adapter was measured
+The first start stopped for lack of memory after the listing. No energy had been computed or seen.
+
+The text above calls `q_proj` and `v_proj` the modules of our own adapters. That is wrong: ours adapt `q_proj`, `k_proj`, `v_proj` and `o_proj`. The main value is therefore the sum over these four, for adapters that have all four in every layer. The sum over `q_proj` and `v_proj` is reported for every kept adapter as a second value. The drawing, the other rules and the reading of the ratio stay as they are. The survey runs on a Kaggle CPU machine.
