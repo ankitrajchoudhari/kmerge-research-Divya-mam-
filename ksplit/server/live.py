@@ -15,7 +15,7 @@ lists = os.path.join(work, "repo/ksplit/tools/controls_jobs/server%s.json")
 jobs, more = json.load(open(lists % "")), json.load(open(lists % "_more"))
 if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in more):
     jobs += more
-for name in ("_last", "_unequal"):                       # the newest list that was started
+for name in ("_last", "_unequal", "_colors"):                       # the newest list that was started
     newer = json.load(open(lists % name))
     if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in newer):
         jobs = newer

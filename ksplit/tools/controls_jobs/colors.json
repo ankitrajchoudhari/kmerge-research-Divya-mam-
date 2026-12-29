@@ -1,0 +1,5 @@
+[
+ {"name": "colors_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-j-a", "jobs": [["slot", 1, 4, ["colors"], ["random", "clustered"]]]},
+ {"name": "colors_s1", "seed": 1, "fast": false, "input": "kmerge-ksplit-j-a", "jobs": [["slot", 1, 4, ["colors"], ["random", "clustered"]]]},
+ {"name": "colors_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-j-b", "jobs": [["slot", 1, 4, ["colors"], ["random", "clustered"]]]}
+]
