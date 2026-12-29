@@ -1,0 +1,23 @@
+[   1.3 min] slot self-test: 20/20 checks passed
+[   1.3 min] K-Split+ self-test: 12/12 checks passed
+[   1.4 min] 2025 baselines self-test: 7/7 checks passed
+[   1.4 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.5 min] revision self-test: 7/7 checks passed
+[   7.5 min] seed 0 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   7.6 min] seed 0 K=2 clustered: slots = gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | sum_de
+[   7.7 min] adapter energy, even: smallest 0.844 (qa_en), largest 1.14 (sum_it), ratio 1.4
+[   8.9 min] trained gec_de seed 0: 800 examples (0 too long), 200 steps, loss 0.357 -> 0.125 (70s)
+[  10.0 min] trained gec_it seed 0: 800 examples (0 too long), 200 steps, loss 0.585 -> 0.209 (66s)
+[  12.5 min] trained sum_de seed 0: 781 examples (19 too long), 196 steps, loss 1.817 -> 1.082 (149s)
+[  15.0 min] trained sum_it seed 0: 790 examples (10 too long), 198 steps, loss 1.658 -> 1.144 (153s)
+[  17.9 min] trained qa_de seed 0: 798 examples (2 too long), 200 steps, loss 1.558 -> 0.327 (169s)
+[  20.7 min] trained qa_it seed 0: 798 examples (2 too long), 200 steps, loss 1.283 -> 0.918 (168s)
+[  23.7 min] uneven library 30: gec_en 0.449 gec_de 0.459 gec_es 0.503 gec_it 0.526 sum_en 0.420 sum_de 0.356 sum_es 0.379 sum_it 0.359 qa_en 0.866 qa_de 0.525 qa_es 0.675 qa_it 0.634
+[  23.7 min] adapter energy, uneven: smallest 0.844 (qa_en), largest 15 (sum_it), ratio 17.8
+[  29.9 min] o_o        seed 30 K=1 r=4 random   : mean 93.7 worst 70.6 gain 79.2 | largest slot 0.9999
+[  36.2 min] o_o        seed 30 K=1 r=4 clustered: mean 93.7 worst 69.7 gain 78.6 | largest slot 0.9999
+[  42.6 min] u_at_o     seed 30 K=1 r=4 random   : mean 88.2 worst 72.0 gain 45.8 | largest slot 0.9999
+[  49.0 min] u_at_o     seed 30 K=1 r=4 clustered: mean 86.7 worst 71.8 gain 40.3 | largest slot 0.9999
+[  55.4 min] c_at_o     seed 30 K=1 r=4 random   : mean 89.6 worst 65.2 gain 59.5 | largest slot 0.9999
+[  61.8 min] c_at_o     seed 30 K=1 r=4 clustered: mean 86.1 worst 59.6 gain 38.6 | largest slot 0.9999
+[  61.8 min] controls done; failed: none

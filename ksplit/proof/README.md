@@ -16,6 +16,8 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
 * `kaggle_runs/30-kmerge-ksplit-k-a/` holds the first control runs on a T4 (`controls_a.json`, 22 December).
 * `kaggle_runs/31-kmerge-full-equal/` holds the equal-weight control on the ranks of the full core (`full_equal.json`, commit
   4aa57e1, T4). `control_refits.csv.gz` lists every removed direction of `full` and `o_o` in order.
+* `server_runs/unequal_s0` to `unequal_s2` hold the unequal-size test at identical ranks (`server_unequal.json`, RTX A6000,
+  29 December). The six German and Italian adapters were trained again for it.
 * `qa_span_mask.csv` marks the QA test items whose reference answer is still in the translated passage.
 * `eval_cache.jsonl.gz` holds the per-example statistics of every evaluation (edit counts for grammar correction,
   per-example ROUGE-L or F1 otherwise). The bootstrap intervals are computed from them.
