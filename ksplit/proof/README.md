@@ -18,6 +18,9 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
   4aa57e1, T4). `control_refits.csv.gz` lists every removed direction of `full` and `o_o` in order.
 * `server_runs/unequal_s0` to `unequal_s2` hold the unequal-size test at identical ranks (`server_unequal.json`, RTX A6000,
   29 December). The six German and Italian adapters were trained again for it.
+* `kaggle_runs/32-kmerge-colors/` holds COLORS in one rank-4 slot (`tools/controls_jobs/colors.json`, T4, 30 December). Its
+  `control_colors.csv` lists the error of every stored adapter for each size of the first basis. Both orders of seed 0 start
+  with the same task and end in the same slot, so their scores are equal.
 * `public_adapters/` holds the size survey of 547 public LoRA adapters (Kaggle CPU, 29 December, `tools/public_adapters.py`), its
   rules, log and energies. `tools/public_table.py` prints the ratios of the paper from them. `PROTOCOL_MERGE.md` has the
   rules of the merge test on the same adapters (`tools/public_merge.py`).
