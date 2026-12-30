@@ -1,0 +1,26 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<09:22,  1.67s/it]Loading weights:  58%|█████▊    | 195/338 [00:01<00:00, 145.85it/s]Loading weights:  78%|███████▊  | 264/338 [00:02<00:00, 147.24it/s]Loading weights:  91%|█████████ | 308/338 [00:02<00:00, 142.25it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 121.11it/s]
+[   0.5 min] 186 adapters, 64 prompts
+[ 227.1 min] 96 used, 8 groups
+[ 232.4 min] group 0: O stored, 777 directions, slot 1.0000
+[ 237.4 min] group 0: U stored, 777 directions, slot 1.0000
+[ 242.7 min] group 0: C stored, 777 directions, slot 1.0000
+[ 247.6 min] group 0: U_free stored, 779 directions, slot 1.0000
+[ 250.1 min] group 0 scored
+[ 255.5 min] group 2: O stored, 777 directions, slot 1.0000
+[ 260.4 min] group 2: U stored, 777 directions, slot 1.0000
+[ 265.5 min] group 2: C stored, 777 directions, slot 1.0000
+[ 270.3 min] group 2: U_free stored, 780 directions, slot 1.0000
+[ 273.0 min] group 2 scored
+[ 278.1 min] group 4: O stored, 777 directions, slot 1.0000
+[ 283.0 min] group 4: U stored, 777 directions, slot 1.0000
+[ 288.0 min] group 4: C stored, 777 directions, slot 1.0000
+[ 292.8 min] group 4: U_free stored, 778 directions, slot 1.0000
+[ 295.5 min] group 4 scored
+[ 300.5 min] group 6: O stored, 777 directions, slot 1.0000
+[ 305.4 min] group 6: U stored, 777 directions, slot 1.0000
+[ 310.4 min] group 6: C stored, 777 directions, slot 1.0000
+[ 315.2 min] group 6: U_free stored, 778 directions, slot 1.0000
+[ 317.9 min] group 6 scored
+[ 317.9 min] done

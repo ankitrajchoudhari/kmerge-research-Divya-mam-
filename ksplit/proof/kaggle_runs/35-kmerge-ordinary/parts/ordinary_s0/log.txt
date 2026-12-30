@@ -1,0 +1,102 @@
+Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported: uninstalling torchao
+python 3.13.16 | torch 2.11.0+cu130 | transformers 5.20.2 | peft 0.21.2 | internet ON | GPU Tesla T4 | model Qwen/Qwen2.5-1.5B-Instruct
+[   0.6 min] copied 108 files from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-j-a/kmerge_real; finished work is skipped
+[   0.6 min] RUN_MODE=CONTROLS | model=Qwen/Qwen2.5-1.5B-Instruct | device=cuda (Tesla T4) | dtype=torch.float16 | tasks=12
+[   0.6 min] task data loaded from cache (/kaggle/working/parts/ordinary_s0/kmerge_real/data/tasks_tr800-te150.json)
+[   0.6 min] gec_en : train/test=800/150 | e.g. For centuries this building had been the symbol of this city.  ->  For centuries, this building has been the symbol of this city.
+[   0.6 min] gec_de : train/test=800/150 | e.g. Diese rasche Bewegung, die irgendwie ploetzlich nach Gleichheit strebte, hat meiner Meinun  ->  Diese rasche Bewegung, die irgendwie plötzlich nach Gleichheit strebte
+[   0.6 min] gec_es : train/test=800/150 | e.g. Los patos son muy cómicos, y los caballos cerca el [PLACE] son hermosos.  ->  Los patos son muy cómicos y los caballos que están cerca del [PLACE] s
+[   0.6 min] gec_it : train/test=800/150 | e.g. Hai voglia di andare a cenare in un ristaurante tailandese?  ->  Hai voglia di andare a cenare in un ristorante tailandese?
+[   0.6 min] sum_en : train/test=800/150 | e.g. Anna: is anyone going to pick Mark from the airport? / Marcus: i could but when and where fr  ->  Marcus will pick Mark from the airport at 4pm. Anna will call Mark and
+[   0.6 min] sum_de : train/test=800/150 | e.g. Anna: Will jemand Mark vom Flughafen abholen? / Marcus: Ich könnte aber wann und woher? / Anna  ->  Marcus wird Mark um 16 Uhr vom Flughafen abholen. Anna wird Mark anruf
+[   0.6 min] sum_es : train/test=800/150 | e.g. Anna: ¿Alguien va a recoger a Mark del aeropuerto? / Marcus: ¿Podría pero cuándo y de dónde?  ->  Marcus recogerá a Mark del aeropuerto a las 4pm. Anna llamará a Mark y
+[   0.6 min] sum_it : train/test=800/150 | e.g. Anna: Qualcuno sceglie Mark dall'aeroporto? / Marcus: Potrei, ma quando e da dove? / Anna: Syd  ->  Marcus sceglierà Mark dall'aeroporto alle 16:00. Anna chiamerà Mark e 
+[   0.6 min] qa_en  : train/test=800/150 | e.g. The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since || Q: Who called for an agency to be created to be solel  ->  Christian Whiton
+[   0.6 min] qa_de  : train/test=800/150 | e.g. Die US-Regierung hat sich seit 2001 mit Bemühungen zur Bekämpfung des Islamismus oder des  || Q: Wer hat eine Agentur gefordert, die ausschließlich  ->  Christian Whiton
+[   0.6 min] qa_es  : train/test=800/150 | e.g. El gobierno de Estados Unidos ha estado empeñado en luchar contra el islamismo, o islamism || Q: ¿Quién pidió que se creara una agencia que se cent  ->  Christian Whiton
+[   0.6 min] qa_it  : train/test=800/150 | e.g. Il governo degli Stati Uniti si è impegnato a contrastare l'islamismo o l'islamismo violen || Q: Chi ha chiesto che un'agenzia sia creata per esser  ->  Christian Whiton
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<08:39,  1.54s/it]Loading weights:  51%|█████     | 171/338 [00:01<00:01, 141.67it/s]Loading weights:  74%|███████▍  | 250/338 [00:02<00:00, 141.42it/s]Loading weights:  89%|████████▉ | 300/338 [00:02<00:00, 140.30it/s]Loading weights:  99%|█████████▉| 336/338 [00:02<00:00, 141.94it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 119.25it/s]
+[   1.1 min] LoRA modules: 112 (28 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=True
+[   1.1 min] slot self-test: 20/20 checks passed
+[   1.1 min] K-Split+ self-test: 12/12 checks passed
+[   1.2 min] 2025 baselines self-test: 7/7 checks passed
+[   1.2 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.3 min] revision self-test: 7/7 checks passed
+         base   solo   gain
+task                       
+gec_en  0.327  0.449  0.122
+gec_de  0.341  0.473  0.132
+gec_es  0.362  0.503  0.141
+gec_it  0.273  0.480  0.207
+sum_en  0.345  0.418  0.073
+sum_de  0.294  0.362  0.068
+sum_es  0.313  0.380  0.067
+sum_it  0.303  0.351  0.047
+qa_en   0.798  0.866  0.068
+qa_de   0.453  0.526  0.073
+qa_es   0.551  0.675  0.124
+qa_it   0.518  0.630  0.112
+[   1.4 min] seed 0 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   1.4 min] seed 0 K=2 clustered: slots = gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | sum_de
+[   1.4 min] online stream benchmark done
+[   1.5 min] black-hole analysis: 6 runs, 60 merge decisions (8s)
+              mean  max  size
+K kind                       
+2 clustered  10.67   11     6 
+              picked_largest  member_rule_largest
+K kind                                          
+2 clustered           0.962                0.849 
+            cos  member_cos
+K size                    
+2 1     0.0608      0.0608
+  2     0.2237      0.1712
+  3     0.0443      0.0286
+  4     0.1190      0.0698
+  5     0.1196      0.0629
+  6     0.1549      0.0765
+  7     0.0531      0.0254
+  8     0.1030      0.0451
+  9     0.1188      0.0479
+  10    0.1653      0.0645
+[   1.5 min] deep-dive section done
+[   1.5 min] revision experiments done
+[   2.0 min] trained gec_en seed 0: 200 examples (0 too long), 75 steps, loss 0.748 -> 0.043 (32s)
+[   2.2 min] trained gec_de seed 0: 200 examples (0 too long), 25 steps, loss 0.349 -> 0.271 (12s)
+[   2.6 min] trained gec_es seed 0: 400 examples (0 too long), 50 steps, loss 0.462 -> 0.359 (22s)
+[   3.8 min] trained gec_it seed 0: 400 examples (0 too long), 150 steps, loss 0.732 -> 0.038 (69s)
+[   8.4 min] trained sum_en seed 0: 800 examples (0 too long), 300 steps, loss 1.489 -> 1.064 (277s)
+[  10.2 min] trained sum_de seed 0: 781 examples (19 too long), 98 steps, loss 1.817 -> 1.388 (106s)
+[  11.1 min] trained sum_es seed 0: 400 examples (9 too long), 50 steps, loss 1.571 -> 1.381 (55s)
+[  12.5 min] trained sum_it seed 0: 200 examples (10 too long), 75 steps, loss 1.465 -> 0.939 (81s)
+[  13.2 min] trained qa_en seed 0: 200 examples (0 too long), 50 steps, loss 0.498 -> 0.147 (45s)
+[  15.2 min] trained qa_de seed 0: 400 examples (2 too long), 100 steps, loss 0.908 -> 0.910 (117s)
+[  19.0 min] trained qa_es seed 0: 800 examples (0 too long), 200 steps, loss 1.375 -> 0.405 (226s)
+/kaggle/working/bench.py:865: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad(set_to_none=True)
+[  20.0 min] trained qa_it seed 0: 400 examples (2 too long), 50 steps, loss 1.304 -> 1.121 (59s)
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[  24.9 min] ordinary library:
+    seed    task      lr  epochs  examples  energy    solo    base
+0      0  gec_en  0.0002       3       200  1.7725  0.4017  0.3267
+1      0  gec_de  0.0001       1       200  0.1672  0.3766  0.3408
+2      0  gec_es  0.0001       1       400  0.2944  0.4669  0.3622
+3      0  gec_it  0.0002       3       400  3.0811  0.4452  0.2731
+4      0  sum_en  0.0001       3       800  1.9827  0.4292  0.3452
+5      0  sum_de  0.0002       1       800  1.7977  0.3455  0.2943
+6      0  sum_es  0.0002       1       400  1.0605  0.3535  0.3131
+7      0  sum_it  0.0002       3       200  1.9628  0.3461  0.3035
+8      0   qa_en  0.0000       2       200  0.0806  0.8467  0.7977
+9      0   qa_de  0.0001       2       400  0.5127  0.5154  0.4531
+10     0   qa_es  0.0002       2       800  3.4975  0.6577  0.5510
+11     0   qa_it  0.0002       1       400  1.0896  0.6118  0.5178
+[  24.9 min] adapter energy, ordinary: smallest 0.0806 (qa_en), largest 3.5 (qa_es), ratio 43.4
+[  32.5 min] o_o        seed 60 K=1 r=4 random   : mean 96.7 worst 80.0 gain 85.6 | largest slot 0.9999
+[  40.2 min] o_o        seed 60 K=1 r=4 clustered: mean 96.5 worst 83.2 gain 82.2 | largest slot 0.9999
+[  47.8 min] u_at_o     seed 60 K=1 r=4 random   : mean 94.3 worst 78.2 gain 58.2 | largest slot 0.9999
+[  55.4 min] u_at_o     seed 60 K=1 r=4 clustered: mean 95.5 worst 78.4 gain 70.8 | largest slot 0.9999
+[  63.3 min] c_at_o     seed 60 K=1 r=4 random   : mean 93.4 worst 70.7 gain 66.7 | largest slot 0.9999
+[  71.3 min] c_at_o     seed 60 K=1 r=4 clustered: mean 90.6 worst 66.6 gain 46.2 | largest slot 0.9999
+[  78.9 min] u_c_free   seed 60 K=1 r=4 random   : mean 94.1 worst 77.8 gain 56.9 | largest slot 1.0000
+[  86.5 min] u_c_free   seed 60 K=1 r=4 clustered: mean 95.8 worst 78.4 gain 72.9 | largest slot 1.0000
+[  86.5 min] controls done; failed: none

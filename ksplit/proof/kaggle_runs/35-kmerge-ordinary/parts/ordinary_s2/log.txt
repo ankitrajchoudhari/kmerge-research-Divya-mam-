@@ -1,0 +1,99 @@
+python 3.13.16 | torch 2.11.0+cu130 | transformers 5.20.2 | peft 0.21.2 | internet ON | GPU Tesla T4 | model Qwen/Qwen2.5-1.5B-Instruct
+[   0.6 min] copied 113 files from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-j-b/kmerge_real; finished work is skipped
+[   0.6 min] RUN_MODE=CONTROLS | model=Qwen/Qwen2.5-1.5B-Instruct | device=cuda (Tesla T4) | dtype=torch.float16 | tasks=12
+[   0.6 min] task data loaded from cache (/kaggle/working/parts/ordinary_s2/kmerge_real/data/tasks_tr800-te150.json)
+[   0.6 min] gec_en : train/test=800/150 | e.g. For centuries this building had been the symbol of this city.  ->  For centuries, this building has been the symbol of this city.
+[   0.6 min] gec_de : train/test=800/150 | e.g. Diese rasche Bewegung, die irgendwie ploetzlich nach Gleichheit strebte, hat meiner Meinun  ->  Diese rasche Bewegung, die irgendwie plötzlich nach Gleichheit strebte
+[   0.6 min] gec_es : train/test=800/150 | e.g. Los patos son muy cómicos, y los caballos cerca el [PLACE] son hermosos.  ->  Los patos son muy cómicos y los caballos que están cerca del [PLACE] s
+[   0.6 min] gec_it : train/test=800/150 | e.g. Hai voglia di andare a cenare in un ristaurante tailandese?  ->  Hai voglia di andare a cenare in un ristorante tailandese?
+[   0.6 min] sum_en : train/test=800/150 | e.g. Anna: is anyone going to pick Mark from the airport? / Marcus: i could but when and where fr  ->  Marcus will pick Mark from the airport at 4pm. Anna will call Mark and
+[   0.6 min] sum_de : train/test=800/150 | e.g. Anna: Will jemand Mark vom Flughafen abholen? / Marcus: Ich könnte aber wann und woher? / Anna  ->  Marcus wird Mark um 16 Uhr vom Flughafen abholen. Anna wird Mark anruf
+[   0.6 min] sum_es : train/test=800/150 | e.g. Anna: ¿Alguien va a recoger a Mark del aeropuerto? / Marcus: ¿Podría pero cuándo y de dónde?  ->  Marcus recogerá a Mark del aeropuerto a las 4pm. Anna llamará a Mark y
+[   0.6 min] sum_it : train/test=800/150 | e.g. Anna: Qualcuno sceglie Mark dall'aeroporto? / Marcus: Potrei, ma quando e da dove? / Anna: Syd  ->  Marcus sceglierà Mark dall'aeroporto alle 16:00. Anna chiamerà Mark e 
+[   0.6 min] qa_en  : train/test=800/150 | e.g. The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since || Q: Who called for an agency to be created to be solel  ->  Christian Whiton
+[   0.6 min] qa_de  : train/test=800/150 | e.g. Die US-Regierung hat sich seit 2001 mit Bemühungen zur Bekämpfung des Islamismus oder des  || Q: Wer hat eine Agentur gefordert, die ausschließlich  ->  Christian Whiton
+[   0.6 min] qa_es  : train/test=800/150 | e.g. El gobierno de Estados Unidos ha estado empeñado en luchar contra el islamismo, o islamism || Q: ¿Quién pidió que se creara una agencia que se cent  ->  Christian Whiton
+[   0.6 min] qa_it  : train/test=800/150 | e.g. Il governo degli Stati Uniti si è impegnato a contrastare l'islamismo o l'islamismo violen || Q: Chi ha chiesto che un'agenzia sia creata per esser  ->  Christian Whiton
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:38,  1.21it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 228.94it/s]Loading weights:  71%|███████   | 240/338 [00:01<00:00, 219.60it/s]Loading weights:  87%|████████▋ | 294/338 [00:01<00:00, 216.57it/s]Loading weights:  99%|█████████▉| 335/338 [00:01<00:00, 226.89it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 194.09it/s]
+[   0.7 min] LoRA modules: 112 (28 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=True
+[   0.7 min] slot self-test: 20/20 checks passed
+[   0.8 min] K-Split+ self-test: 12/12 checks passed
+[   0.8 min] 2025 baselines self-test: 7/7 checks passed
+[   0.8 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.0 min] revision self-test: 7/7 checks passed
+         base   solo   gain
+task                       
+gec_en  0.327  0.446  0.120
+gec_de  0.341  0.468  0.127
+gec_es  0.362  0.493  0.131
+gec_it  0.273  0.466  0.193
+sum_en  0.345  0.426  0.080
+sum_de  0.294  0.359  0.064
+sum_es  0.313  0.376  0.063
+sum_it  0.303  0.345  0.042
+qa_en   0.798  0.849  0.051
+qa_de   0.453  0.553  0.100
+qa_es   0.551  0.672  0.121
+qa_it   0.518  0.625  0.108
+[   1.0 min] seed 2 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   1.0 min] seed 2 K=2 clustered: slots = gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_es
+[   1.0 min] online stream benchmark done
+[   1.1 min] black-hole analysis: 6 runs, 60 merge decisions (8s)
+             mean  max  size
+K kind                      
+2 clustered  11.0   11     6 
+              picked_largest  member_rule_largest
+K kind                                          
+2 clustered             1.0                0.833 
+            cos  member_cos
+K size                    
+2 1     0.0588      0.0588
+  2     0.2248      0.1746
+  3     0.0296      0.0200
+  4     0.1025      0.0582
+  5     0.1659      0.0860
+  6     0.1848      0.0905
+  7     0.0417      0.0198
+  8     0.0871      0.0379
+  9     0.1213      0.0498
+  10    0.1757      0.0697
+[   1.1 min] deep-dive section done
+[   1.1 min] revision experiments done
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   1.5 min] trained gec_en seed 2: 400 examples (0 too long), 50 steps, loss 0.199 -> 0.371 (21s)
+[   2.3 min] trained gec_de seed 2: 800 examples (0 too long), 100 steps, loss 0.365 -> 0.287 (47s)
+[   2.5 min] trained gec_es seed 2: 200 examples (0 too long), 25 steps, loss 0.403 -> 0.244 (11s)
+[   3.2 min] trained gec_it seed 2: 400 examples (0 too long), 100 steps, loss 0.420 -> 0.164 (45s)
+[   7.9 min] trained sum_en seed 2: 800 examples (0 too long), 300 steps, loss 1.365 -> 1.110 (276s)
+[  11.4 min] trained sum_de seed 2: 781 examples (19 too long), 196 steps, loss 1.863 -> 1.226 (212s)
+[  11.9 min] trained sum_es seed 2: 200 examples (9 too long), 25 steps, loss 1.504 -> 1.379 (28s)
+[  13.7 min] trained sum_it seed 2: 400 examples (10 too long), 100 steps, loss 1.728 -> 1.371 (107s)
+[  18.3 min] trained qa_en seed 2: 800 examples (0 too long), 300 steps, loss 0.650 -> 0.008 (274s)
+[  22.3 min] trained qa_de seed 2: 798 examples (2 too long), 200 steps, loss 1.757 -> 1.118 (238s)
+[  25.1 min] trained qa_es seed 2: 400 examples (0 too long), 150 steps, loss 0.935 -> 0.192 (167s)
+[  25.6 min] trained qa_it seed 2: 200 examples (2 too long), 25 steps, loss 1.828 -> 0.981 (29s)
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[  29.2 min] ordinary library:
+    seed    task      lr  epochs  examples  energy    solo    base
+0      2  gec_en  0.0001       1       400  0.2875  0.4083  0.3267
+1      2  gec_de  0.0001       1       800  0.4791  0.4316  0.3408
+2      2  gec_es  0.0000       1       200  0.0530  0.4039  0.3622
+3      2  gec_it  0.0002       2       400  1.9779  0.4381  0.2731
+4      2  sum_en  0.0001       3       800  1.9957  0.4189  0.3452
+5      2  sum_de  0.0001       2       800  1.0717  0.3612  0.2943
+6      2  sum_es  0.0000       1       200  0.0518  0.3470  0.3131
+7      2  sum_it  0.0000       2       400  0.1912  0.3448  0.3035
+8      2   qa_en  0.0002       3       800  4.7279  0.8648  0.7977
+9      2   qa_de  0.0001       2       800  0.9485  0.5600  0.4531
+10     2   qa_es  0.0002       3       400  3.1060  0.6648  0.5510
+11     2   qa_it  0.0002       1       200  0.5827  0.6147  0.5178
+[  29.2 min] adapter energy, ordinary: smallest 0.0518 (sum_es), largest 4.73 (qa_en), ratio 91.3
+[  35.8 min] o_o        seed 62 K=1 r=4 random   : mean 96.1 worst 82.4 gain 80.0 | largest slot 0.9999
+[  42.4 min] o_o        seed 62 K=1 r=4 clustered: mean 96.1 worst 80.6 gain 81.0 | largest slot 0.9999
+[  49.2 min] u_at_o     seed 62 K=1 r=4 random   : mean 90.8 worst 79.2 gain 44.7 | largest slot 0.9999
+[  56.3 min] u_at_o     seed 62 K=1 r=4 clustered: mean 90.1 worst 83.5 gain 38.7 | largest slot 0.9999
+[  63.0 min] c_at_o     seed 62 K=1 r=4 random   : mean 90.4 worst 68.1 gain 45.5 | largest slot 0.9999
+[  69.8 min] c_at_o     seed 62 K=1 r=4 clustered: mean 91.7 worst 84.0 gain 50.1 | largest slot 0.9999
+[  76.4 min] u_c_free   seed 62 K=1 r=4 random   : mean 91.1 worst 79.0 gain 45.8 | largest slot 1.0000
+[  83.2 min] u_c_free   seed 62 K=1 r=4 clustered: mean 89.8 worst 82.3 gain 37.8 | largest slot 1.0000
+[  83.2 min] controls done; failed: none

@@ -1,0 +1,41 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<08:23,  1.49s/it]Loading weights:  47%|████▋     | 159/338 [00:01<00:01, 132.25it/s]Loading weights:  65%|██████▌   | 220/338 [00:02<00:00, 136.60it/s]Loading weights:  77%|███████▋  | 260/338 [00:02<00:00, 139.62it/s]Loading weights:  86%|████████▌ | 290/338 [00:02<00:00, 146.06it/s]Loading weights:  93%|█████████▎| 316/338 [00:02<00:00, 137.77it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 121.50it/s]
+[   0.5 min] 186 adapters, 64 prompts
+[ 224.5 min] 96 used, 8 groups
+[ 229.6 min] group 1: O stored, 777 directions, slot 1.0000
+[ 234.6 min] group 1: U stored, 777 directions, slot 1.0000
+[ 239.6 min] group 1: C stored, 777 directions, slot 1.0000
+[ 244.4 min] group 1: U_free stored, 778 directions, slot 1.0000
+[ 246.7 min] group 1 scored
+[ 251.9 min] group 3: O stored, 777 directions, slot 1.0000
+Traceback (most recent call last):
+  File "/kaggle/working/tools/public_merge.py", line 218, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/tools/public_merge.py", line 196, in main
+    stored[name], hist, used = lib["codes_stream"](ids, g, rule, plan if lib["RULES"][rule].get("ranks") else None)
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "kmerge_ksplit.ipynb", line 164, in codes_stream
+    "STRESS_NEW = [\"ksplit_plus\", \"kshare0\", \"ksplit_plus_online\", \"kshare_online\"]\n",
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    "LLAMA_METHODS = [\"kmerge\", \"linear\", \"ties\", \"regmean\", \"split\", \"kshare\", \"adaptive\", \"ksplit_plus\", \"kshare0\"]\n",
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    "MERGE25 = [\"tsvm\", \"isoc\", \"isocts\", \"knots\"]                      # merging baselines from 2025\n",
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "kmerge_ksplit.ipynb", line 56, in fit_slot
+    "import sys\n",
+    
+  File "kmerge_ksplit.ipynb", line 53, in fit
+    "import random\n",
+               ^^^^^^^
+  File "kmerge_ksplit.ipynb", line 289, in _shared_module
+    "                stress_methods=[\"kmerge\", \"split\", \"kshare\", \"ksplit_plus\", \"ksplit_plus_online_ow\", \"isoc\"],\n",
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "kmerge_ksplit.ipynb", line 268, in _joint_basis
+    "    # K-Split+ ablations in the crowded slot, and two more random arrival orders on the K = 2 stream\n",
+                                              ^^^^^^^^^^^^^^^^^^
+  File "kmerge_ksplit.ipynb", line 137, in _psd_sqrt
+    "\n",
+    
+torch._C._LinAlgError: linalg.eigh: The algorithm failed to converge because the input matrix is ill-conditioned or has too many repeated eigenvalues (error code: 1).
