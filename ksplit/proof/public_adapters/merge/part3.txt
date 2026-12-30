@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<08:05,  1.44s/it]Loading weights:  51%|█████     | 171/338 [00:01<00:01, 152.47it/s]Loading weights:  78%|███████▊  | 262/338 [00:02<00:00, 150.12it/s]Loading weights:  94%|█████████▍| 318/338 [00:02<00:00, 145.32it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 126.75it/s]
+[   0.6 min] 96 adapters, 64 prompts
+[   3.7 min] 96 used, 8 groups
+[   8.6 min] group 5: O stored, 777 directions, slot 1.0000
+[  13.5 min] group 5: U stored, 777 directions, slot 1.0000
+[  18.3 min] group 5: C stored, 777 directions, slot 1.0000
+[  23.1 min] group 5: U_free stored, 778 directions, slot 1.0000
+[  23.1 min] group 5: 0 eigenvalue problems solved in double precision so far
+[  25.8 min] group 5 scored
+[  25.8 min] done

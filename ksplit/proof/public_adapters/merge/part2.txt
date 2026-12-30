@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<07:53,  1.40s/it]Loading weights:  51%|█████     | 171/338 [00:01<00:01, 148.29it/s]Loading weights:  68%|██████▊   | 231/338 [00:01<00:00, 150.15it/s]Loading weights:  80%|████████  | 271/338 [00:02<00:00, 146.10it/s]Loading weights:  89%|████████▉ | 301/338 [00:02<00:00, 152.87it/s]Loading weights:  97%|█████████▋| 327/338 [00:02<00:00, 142.57it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 127.46it/s]
+[   0.6 min] 96 adapters, 64 prompts
+[   6.8 min] 96 used, 8 groups
+[  12.0 min] group 3: O stored, 777 directions, slot 1.0000
+[  16.9 min] group 3: U stored, 777 directions, slot 1.0000
+[  21.9 min] group 3: C stored, 777 directions, slot 1.0000
+[  26.8 min] group 3: U_free stored, 778 directions, slot 1.0000
+[  26.8 min] group 3: 1 eigenvalue problems solved in double precision so far
+[  29.3 min] group 3 scored
+[  34.3 min] group 7: O stored, 777 directions, slot 1.0000
+[  39.1 min] group 7: U stored, 777 directions, slot 1.0000
+[  43.9 min] group 7: C stored, 777 directions, slot 1.0000
+[  48.6 min] group 7: U_free stored, 778 directions, slot 1.0000
+[  48.6 min] group 7: 1 eigenvalue problems solved in double precision so far
+[  51.2 min] group 7 scored
+[  51.2 min] done
