@@ -22,6 +22,8 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
   `control_colors.csv` lists the error of every stored adapter for each size of the first basis. Both orders of seed 0 start
   with the same task and end in the same slot, so their scores are equal.
 * `server_runs/colors_s0` to `colors_s2` hold COLORS at K=1, R=8 and K=2, R=32 (`server_colors.json`, RTX A6000, 30 December).
+* `kaggle_runs/35-kmerge-ordinary/` holds the test with ordinary, randomly drawn training setups (T4, 30 December). The rules
+  are in `ORDINARY_SETTINGS.md`, committed before the run. `control_ordinary.csv` lists the setup, energy and score of every adapter.
 * `public_adapters/` holds the size survey of 547 public LoRA adapters (Kaggle CPU, 29 December, `tools/public_adapters.py`), its
   rules, log and energies. `tools/public_table.py` prints the ratios of the paper from them. `PROTOCOL_MERGE.md` has the
   rules of the merge test on the same adapters (`tools/public_merge.py`).
