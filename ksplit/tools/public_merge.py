@@ -1,6 +1,6 @@
 """Public adapters in one slot. Rules: proof/public_adapters/PROTOCOL_MERGE.md
 
-usage: public_merge.py NOTEBOOK ADAPTERS.csv OUT_FOLDER [part of parts, such as 0/2]
+usage: public_merge.py NOTEBOOK ADAPTERS.csv OUT_FOLDER [part of parts, such as 0/2, or groups, such as 3,7] [screen.csv of an earlier run]
 Uses the fitting functions of the notebook as they are. Writes screen.csv, scores.csv and slots.csv.
 """
 import ast
@@ -29,6 +29,23 @@ start = time.time()
 
 def log(*a):
     print(f"[{(time.time() - start) / 60:6.1f} min]", *a, flush=True)
+
+
+single = torch.linalg.eigh
+fallbacks = []
+
+
+def eigh(M, *a, **k):
+    """Double precision on the CPU where the usual routine does not converge."""
+    try:
+        return single(M, *a, **k)
+    except torch._C._LinAlgError:
+        fallbacks.append(tuple(M.shape))
+        e, Q = single(M.double().cpu(), *a, **k)
+        return e.to(M), Q.to(M)
+
+
+torch.linalg.eigh = eigh
 
 
 def notebook_functions(path):
@@ -149,13 +166,17 @@ def writer(path, names):
 def main():
     global STOP
     notebook, table, out = sys.argv[1], sys.argv[2], Path(sys.argv[3])
-    part, parts = map(int, (sys.argv[4] if len(sys.argv) > 4 else "0/1").split("/"))
+    which = sys.argv[4] if len(sys.argv) > 4 else "0/1"
+    mine = (lambda g: g % int(which.split("/")[1]) == int(which.split("/")[0])) if "/" in which else (lambda g: str(g) in which.split(","))
+    known = [r["repo"] for r in csv.DictReader(open(sys.argv[5])) if r["result"] == "used"] if len(sys.argv) > 5 else None
     out.mkdir(parents=True, exist_ok=True)
     lib, model = notebook_functions(notebook), Model()
     STOP = {model.tok.eos_token_id, model.tok.pad_token_id} | set(np.atleast_1d(model.net.generation_config.eos_token_id or []).tolist())
     prompts = questions(model.tok)
     pool = sorted(r["repo"] for r in csv.DictReader(open(table)) if "Qwen2.5-1.5B" in r["base"] and set(r["modules"].split("+")) == MODULES and int(r["rank"]) <= 32)
     pool = [pool[i] for i in np.random.default_rng(0).permutation(len(pool))]
+    if known:
+        pool = known
     log(f"{len(pool)} adapters, {len(prompts)} prompts")
     fs, ws = writer(out / "screen.csv", ["repo", "result", "base_agree", "base_loss", "base_kl", "length", "energy"])
     keep, cache = [], Path(tempfile.mkdtemp())
@@ -163,6 +184,9 @@ def main():
         if len(keep) == GROUPS * SIZE:
             break
         row = {"repo": repo}
+        if known and not mine(len(keep) // SIZE):
+            keep.append((repo, None, None))
+            continue
         try:
             rep = LOAD(repo)
             if {mk: (B.shape[0], A.shape[1]) for mk, (B, A) in rep.items()} != model.shape:
@@ -176,8 +200,10 @@ def main():
                              else "short answers" if row["length"] < 8 else "used")
         except Exception as e:
             row["result"] = f"not readable: {type(e).__name__}"
+        if known and row["result"] != "used":
+            raise RuntimeError(f"{repo}: {row['result']}, used before")
         if row["result"] == "used":
-            if len(keep) // SIZE % parts == part:
+            if mine(len(keep) // SIZE):
                 torch.save((rep, text), cache / f"{len(keep)}.pt")
             keep.append((repo, row["energy"], s))
         ws.writerow(row)
@@ -186,7 +212,7 @@ def main():
     log(f"{len(keep)} used, {groups} groups")
     fo, wo = writer(out / "scores.csv", ["group", "position", "repo", "energy", "rule", "agree", "kl", "kl_kept", "error", "peak", "base_agree", "tokens"])
     fr, wr = writer(out / "slots.csv", ["group", "rule", "directions", "peak"])
-    for g in range(part, groups, parts):
+    for g in filter(mine, range(groups)):
         ids = list(range(g * SIZE, (g + 1) * SIZE))
         data = {i: torch.load(cache / f"{i}.pt") for i in ids}
         lib["FAC"][g] = {i: {mk: (B.to(DEVICE), A.to(DEVICE)) for mk, (B, A) in data[i][0].items()} for i in ids}
@@ -200,6 +226,7 @@ def main():
             wr.writerow({"group": g, "rule": name, "directions": sum(hist[-1].values()), "peak": peak[name]})
             log(f"group {g}: {name} stored, {sum(hist[-1].values())} directions, slot {peak[name]:.4f}")
         fr.flush()
+        log(f"group {g}: {len(fallbacks)} eigenvalue problems solved in double precision so far")
         for pos, i in enumerate(ids):
             res = compare(model, prompts, data[i][1], {"self": data[i][0], "base": None, **{n: stored[n][i] for n, _ in KINDS}})
             for n, _ in KINDS:
