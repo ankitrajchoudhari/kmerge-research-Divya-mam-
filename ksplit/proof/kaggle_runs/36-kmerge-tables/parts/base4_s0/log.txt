@@ -1,0 +1,77 @@
+Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported: uninstalling torchao
+python 3.13.16 | torch 2.11.0+cu130 | transformers 5.20.2 | peft 0.21.2 | internet ON | GPU Tesla T4 | model Qwen/Qwen2.5-1.5B-Instruct
+[   0.5 min] copied 108 files from /kaggle/input/notebooks/ankitrajchoudhari01/kmerge-ksplit-j-a/kmerge_real; finished work is skipped
+[   0.5 min] RUN_MODE=CONTROLS | model=Qwen/Qwen2.5-1.5B-Instruct | device=cuda (Tesla T4) | dtype=torch.float16 | tasks=12
+[   0.5 min] task data loaded from cache (/kaggle/working/parts/base4_s0/kmerge_real/data/tasks_tr800-te150.json)
+[   0.5 min] gec_en : train/test=800/150 | e.g. For centuries this building had been the symbol of this city.  ->  For centuries, this building has been the symbol of this city.
+[   0.5 min] gec_de : train/test=800/150 | e.g. Diese rasche Bewegung, die irgendwie ploetzlich nach Gleichheit strebte, hat meiner Meinun  ->  Diese rasche Bewegung, die irgendwie plötzlich nach Gleichheit strebte
+[   0.5 min] gec_es : train/test=800/150 | e.g. Los patos son muy cómicos, y los caballos cerca el [PLACE] son hermosos.  ->  Los patos son muy cómicos y los caballos que están cerca del [PLACE] s
+[   0.5 min] gec_it : train/test=800/150 | e.g. Hai voglia di andare a cenare in un ristaurante tailandese?  ->  Hai voglia di andare a cenare in un ristorante tailandese?
+[   0.5 min] sum_en : train/test=800/150 | e.g. Anna: is anyone going to pick Mark from the airport? / Marcus: i could but when and where fr  ->  Marcus will pick Mark from the airport at 4pm. Anna will call Mark and
+[   0.5 min] sum_de : train/test=800/150 | e.g. Anna: Will jemand Mark vom Flughafen abholen? / Marcus: Ich könnte aber wann und woher? / Anna  ->  Marcus wird Mark um 16 Uhr vom Flughafen abholen. Anna wird Mark anruf
+[   0.5 min] sum_es : train/test=800/150 | e.g. Anna: ¿Alguien va a recoger a Mark del aeropuerto? / Marcus: ¿Podría pero cuándo y de dónde?  ->  Marcus recogerá a Mark del aeropuerto a las 4pm. Anna llamará a Mark y
+[   0.5 min] sum_it : train/test=800/150 | e.g. Anna: Qualcuno sceglie Mark dall'aeroporto? / Marcus: Potrei, ma quando e da dove? / Anna: Syd  ->  Marcus sceglierà Mark dall'aeroporto alle 16:00. Anna chiamerà Mark e 
+[   0.5 min] qa_en  : train/test=800/150 | e.g. The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since || Q: Who called for an agency to be created to be solel  ->  Christian Whiton
+[   0.5 min] qa_de  : train/test=800/150 | e.g. Die US-Regierung hat sich seit 2001 mit Bemühungen zur Bekämpfung des Islamismus oder des  || Q: Wer hat eine Agentur gefordert, die ausschließlich  ->  Christian Whiton
+[   0.5 min] qa_es  : train/test=800/150 | e.g. El gobierno de Estados Unidos ha estado empeñado en luchar contra el islamismo, o islamism || Q: ¿Quién pidió que se creara una agencia que se cent  ->  Christian Whiton
+[   0.5 min] qa_it  : train/test=800/150 | e.g. Il governo degli Stati Uniti si è impegnato a contrastare l'islamismo o l'islamismo violen || Q: Chi ha chiesto che un'agenzia sia creata per esser  ->  Christian Whiton
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<09:00,  1.60s/it]Loading weights:  51%|█████     | 171/338 [00:01<00:01, 130.53it/s]Loading weights:  67%|██████▋   | 226/338 [00:02<00:00, 131.87it/s]Loading weights:  78%|███████▊  | 262/338 [00:02<00:00, 130.94it/s]Loading weights:  86%|████████▌ | 289/338 [00:02<00:00, 133.09it/s]Loading weights:  92%|█████████▏| 312/338 [00:02<00:00, 127.65it/s]Loading weights:  98%|█████████▊| 331/338 [00:03<00:00, 127.54it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 111.60it/s]
+[   1.1 min] LoRA modules: 112 (28 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=True
+[   1.1 min] slot self-test: 20/20 checks passed
+[   1.1 min] K-Split+ self-test: 12/12 checks passed
+[   1.2 min] 2025 baselines self-test: 7/7 checks passed
+[   1.2 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.4 min] revision self-test: 7/7 checks passed
+         base   solo   gain
+task                       
+gec_en  0.327  0.449  0.122
+gec_de  0.341  0.473  0.132
+gec_es  0.362  0.503  0.141
+gec_it  0.273  0.480  0.207
+sum_en  0.345  0.418  0.073
+sum_de  0.294  0.362  0.068
+sum_es  0.313  0.380  0.067
+sum_it  0.303  0.351  0.047
+qa_en   0.798  0.866  0.068
+qa_de   0.453  0.526  0.073
+qa_es   0.551  0.675  0.124
+qa_it   0.518  0.630  0.112
+[   1.4 min] seed 0 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   1.4 min] seed 0 K=2 clustered: slots = gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | sum_de
+[   1.4 min] online stream benchmark done
+[   1.5 min] black-hole analysis: 6 runs, 60 merge decisions (8s)
+              mean  max  size
+K kind                       
+2 clustered  10.67   11     6 
+              picked_largest  member_rule_largest
+K kind                                          
+2 clustered           0.962                0.849 
+            cos  member_cos
+K size                    
+2 1     0.0608      0.0608
+  2     0.2237      0.1712
+  3     0.0443      0.0286
+  4     0.1190      0.0698
+  5     0.1196      0.0629
+  6     0.1549      0.0765
+  7     0.0531      0.0254
+  8     0.1030      0.0451
+  9     0.1188      0.0479
+  10    0.1653      0.0645
+[   1.5 min] deep-dive section done
+[   1.5 min] revision experiments done
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[   6.6 min] kmerge     seed 0 K=1 r=4 random   : mean 87.9 worst 63.8 gain 48.9 | largest slot 1.0000
+[  11.6 min] kmerge     seed 0 K=1 r=4 clustered: mean 87.9 worst 63.6 gain 49.1 | largest slot 1.0000
+[  18.2 min] kmerge_off seed 0 K=1 r=4 random   : mean 65.8 worst 36.0 gain -63.3 | largest slot 1.0000
+[  25.0 min] kmerge_off seed 0 K=1 r=4 clustered: mean 65.8 worst 37.0 gain -63.5 | largest slot 1.0000
+[  30.9 min] split      seed 0 K=1 r=4 random   : mean 82.9 worst 56.9 gain 25.3 | largest slot 1.0000
+[  36.4 min] split      seed 0 K=1 r=4 clustered: mean 83.0 worst 56.9 gain 22.8 | largest slot 1.0000
+[  42.0 min] adaptive   seed 0 K=1 r=4 random   : mean 90.7 worst 81.6 gain 54.9 | largest slot 1.0000
+[  47.6 min] adaptive   seed 0 K=1 r=4 clustered: mean 90.7 worst 81.6 gain 54.9 | largest slot 1.0000
+[  50.8 min] errors of o_o seed 0 r=4 random written
+[  53.9 min] errors of c_at_o seed 0 r=4 random written
+[  57.0 min] errors of o_o seed 0 r=4 clustered written
+[  60.0 min] errors of c_at_o seed 0 r=4 clustered written
+[  60.0 min] controls done; failed: none
