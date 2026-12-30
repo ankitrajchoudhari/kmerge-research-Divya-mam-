@@ -24,6 +24,9 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
 * `server_runs/colors_s0` to `colors_s2` hold COLORS at K=1, R=8 and K=2, R=32 (`server_colors.json`, RTX A6000, 30 December).
 * `kaggle_runs/35-kmerge-ordinary/` holds the test with ordinary, randomly drawn training setups (T4, 30 December). The rules
   are in `ORDINARY_SETTINGS.md`, committed before the run. `control_ordinary.csv` lists the setup, energy and score of every adapter.
+* `kaggle_runs/36-kmerge-tables/` holds the runs for the open table cells (`tools/controls_jobs/tables.json`, T4, 31 December):
+  K-Merge, Split and Energy split at rank four in both orders, the errors behind the link to the scores, and the update and
+  serving costs of every method. The rules are in `TABLE_RUNS.md`.
 * `public_adapters/` holds the size survey of 547 public LoRA adapters (Kaggle CPU, 29 December, `tools/public_adapters.py`), its
   rules, log and energies. `tools/public_table.py` prints the ratios of the paper from them. `PROTOCOL_MERGE.md` has the
   rules of the merge test on the same adapters (`tools/public_merge.py`).
