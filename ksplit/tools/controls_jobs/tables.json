@@ -1,0 +1,6 @@
+[
+ {"name": "cost_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-j-a", "jobs": [["updates", 4, 30], ["serving", 4, 120, true]]},
+ {"name": "base4_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-j-a", "jobs": [["slot", 1, 4, ["kmerge", "kmerge_off", "split", "adaptive"], ["random", "clustered"]], ["errors", 4, ["o_o", "c_at_o"], ["random", "clustered"]]]},
+ {"name": "base4_s1", "seed": 1, "fast": false, "input": "kmerge-ksplit-j-a", "jobs": [["slot", 1, 4, ["kmerge", "kmerge_off", "split", "adaptive"], ["random", "clustered"]], ["errors", 4, ["o_o", "c_at_o"], ["random", "clustered"]]]},
+ {"name": "base4_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-j-b", "jobs": [["slot", 1, 4, ["kmerge", "kmerge_off", "split", "adaptive"], ["random", "clustered"]], ["errors", 4, ["o_o", "c_at_o"], ["random", "clustered"]]]}
+]

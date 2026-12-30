@@ -1,9 +1,10 @@
 """Runs a list of control jobs on every GPU of the machine, one process per job group.
 
 usage: run_controls.py BENCH.py JOBS.json HOURS
-A group is {"name", "seed", "fast", "input", "model"?, "jobs", "audit"?, "ranks"?, "trace"?, "keep"?}; "input" is the
+A group is {"name", "seed", "fast", "input", "model"?, "jobs", "audit"?, "ranks"?, "trace"?, "keep"?, "adapters"?}; "input" is the
 earlier run whose adapters and scores it starts from, "ranks" the run whose recorded ranks are replayed. "trace" logs
-every removed direction, "keep" keeps the final slots and the adapters that the group trained. Every group writes to
+every removed direction, "keep" keeps the final slots and the adapters that the group trained, "adapters" takes them over
+from a finished group. Every group writes to
 parts/<name>; adapters, data and scores known before are not kept.
 Outside Kaggle set KM_WORK (output folder), KM_SOURCES (earlier runs), KM_GPUS ("0" or "0,1") and KM_PER_GPU.
 """
@@ -20,7 +21,7 @@ gpus = [l for l in subprocess.run(["nvidia-smi", "-L"], capture_output=True, tex
 ids = os.environ.get("KM_GPUS", ",".join(str(i) for i in range(max(len(gpus), 1)))).split(",")
 start, root = time.time(), Path(os.environ.get("KM_WORK", "/kaggle/working")) / "parts"
 SOURCES = Path(os.environ.get("KM_SOURCES", "/kaggle/input"))
-NEW = ("ctl_", "step_", "offpre", "swap_", "rot", "solo|", "base|")
+NEW = ("ctl_", "arr_", "step_", "offpre", "swap_", "rot", "solo|", "base|")
 print(gpus, flush=True)
 
 
@@ -37,6 +38,9 @@ def find_run(slug):
 def launch(group, gpu):
     out = root / group["name"]
     out.mkdir(parents=True, exist_ok=True)
+    if group.get("adapters"):
+        for d in (root / group["adapters"]).rglob("adapters/uneven*"):
+            shutil.copytree(d, out / "kmerge_real" / "adapters" / d.name, dirs_exist_ok=True)
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "KM_MODE": "CONTROLS", "KM_SEED": str(group["seed"]),
            "KM_FAST": "1" if group["fast"] else "0", "KM_OUT": str(out / "kmerge_real"),
            "KM_INPUT": str(find_input(group["input"])), "KM_STOP": str(start + 3600 * hours),
@@ -59,7 +63,7 @@ def tidy(group):
     for cache in out.rglob("eval_cache.jsonl"):
         lines = [l for l in open(cache, encoding="utf-8") if json.loads(l)["k"].startswith(NEW)]
         cache.write_text("".join(lines), encoding="utf-8")
-    keep = ("control_", "one_step", "implementation", "offline_pre", "code_swaps", "rotation", "device", "serving",
+    keep = ("control_", "one_step", "implementation", "offline_pre", "code_swaps", "rotation", "device", "serving", "update_costs", "error_ranks",
             "eval_cache", "environment", "adapter_quality", "predictions")
     for f in (out / "kmerge_real").rglob("*"):
         if f.is_file() and not f.name.startswith(keep) and not (group.get("keep") and f.parent.name.startswith(("uneven", "slots"))):
