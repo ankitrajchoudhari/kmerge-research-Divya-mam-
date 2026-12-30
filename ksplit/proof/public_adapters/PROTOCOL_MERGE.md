@@ -28,3 +28,8 @@ The first 96 that pass form eight groups of twelve in the order of the shuffle. 
 The screening found 96 adapters, so there are eight groups. Groups 0, 1, 2, 4 and 6 finished (`merge/part0`, `merge/part1`). In group 3 the eigenvalue routine did not converge on the GPU while fitting equal weights, which stopped that half before groups 3, 5 and 7 were scored. The results of the five finished groups were seen before this note was written.
 
 Groups 3, 5 and 7 are run again with the same adapters, order, rules and scores. One change: if the routine does not converge in single precision, the same matrix is solved in double precision on the CPU. The number of such cases is logged. The finished groups are not run again. All eight are reported together.
+
+## Second note, 30 Dec 2026, after all eight groups were scored
+The two halves of the first run screened the adapters separately, and some downloads broke off in one half but not in the other. Their lists therefore differ, and eight adapters were used in two groups. The rules ask for each adapter once.
+
+Groups 1, 3, 5 and 7 follow the list of `merge/part1`. Groups 0, 2, 4 and 6 are run again from the same list, so that all 96 adapters are different. The first version of these four groups stays in `merge/part0` and is reported next to the corrected result. Its outcome was known when this note was written: original minus equal was +1.75 points over the eight groups, with all eight groups won. No rule, score or adapter was changed because of it.
