@@ -1,11 +1,15 @@
-"""Results of the merge test on public adapters, as fixed in PROTOCOL_MERGE.md. usage: public_merge_table.py proof/public_adapters/merge"""
+"""Results of the merge test on public adapters, as fixed in PROTOCOL_MERGE.md. usage: public_merge_table.py proof/public_adapters/merge [first]
+
+parts 1 to 5 share one list of 96 adapters. With "first", groups 0, 2, 4 and 6 come from the first version in part0.
+"""
 import glob
 import sys
 
 import numpy as np
 import pandas as pd
 
-s = pd.concat(pd.read_csv(p) for p in sorted(glob.glob(sys.argv[1] + "/part*/scores.csv")))
+use = "0123" if sys.argv[2:] == ["first"] else "12345"
+s = pd.concat(pd.read_csv(p) for p in sorted(glob.glob(sys.argv[1] + f"/part[{use}]/scores.csv")))
 assert len(s) == 8 * 12 * 4 and not s.duplicated(["group", "rule", "repo"]).any() and s.peak.max() <= 1
 s["small"] = s.groupby(["group", "rule"]).energy.rank() <= 6
 g = s.groupby(["rule", "group"]).agg(agree=("agree", "mean"), lowest=("agree", "min"), kl_kept=("kl_kept", "mean"), error=("error", "mean"),
@@ -25,7 +29,7 @@ def paired(a, b, what, part=None):
     rng = np.random.default_rng(0)
     draws = [v.to_numpy()[rng.integers(len(v), size=len(v))].mean() for _ in range(10000)]
     lo, hi = np.percentile(draws, [2.5, 97.5])
-    print(f"{a} - {b:6s} {what:8s} {'' if part is None else 'small' if part else 'large':5s} {v.mean():6.2f} [{lo:.2f}, {hi:.2f}]  groups won {(v > 0).sum()} of {len(v)}  {v.round(1).tolist()}")
+    print(f"{a} - {b:6s} {what:8s} {'' if part is None else 'small' if part else 'large':5s} {v.mean():7.3f} [{lo:.3f}, {hi:.3f}]  groups won {(v > 0).sum()} of {len(v)}  {v.round(1).tolist()}")
 
 
 for b in ("U", "C", "U_free"):
