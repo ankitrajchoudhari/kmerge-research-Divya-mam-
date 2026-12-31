@@ -1,7 +1,7 @@
 """Runs a list of control jobs on every GPU of the machine, one process per job group.
 
 usage: run_controls.py BENCH.py JOBS.json HOURS
-A group is {"name", "seed", "fast", "input", "model"?, "jobs", "audit"?, "ranks"?, "trace"?, "keep"?, "adapters"?}; "input" is the
+A group is {"name", "seed", "fast", "input", "model"?, "jobs", "audit"?, "ranks"?, "trace"?, "keep"?, "adapters"?, "date"?}; "input" is the
 earlier run whose adapters and scores it starts from, "ranks" the run whose recorded ranks are replayed. "trace" logs
 every removed direction, "keep" keeps the final slots and the adapters that the group trained, "adapters" takes them over
 from a finished group. Every group writes to
@@ -41,7 +41,8 @@ def launch(group, gpu):
     if group.get("adapters"):
         for d in (root / group["adapters"]).rglob("adapters/uneven*"):
             shutil.copytree(d, out / "kmerge_real" / "adapters" / d.name, dirs_exist_ok=True)
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "KM_MODE": "CONTROLS", "KM_SEED": str(group["seed"]),
+    day = {"KM_DATE": group["date"]} if group.get("date") else {}
+    env = {**os.environ, **day, "CUDA_VISIBLE_DEVICES": str(gpu), "KM_MODE": "CONTROLS", "KM_SEED": str(group["seed"]),
            "KM_FAST": "1" if group["fast"] else "0", "KM_OUT": str(out / "kmerge_real"),
            "KM_INPUT": str(find_input(group["input"])), "KM_STOP": str(start + 3600 * hours),
            "KM_JOBS": json.dumps({"jobs": group["jobs"], "audit": group.get("audit", False),
