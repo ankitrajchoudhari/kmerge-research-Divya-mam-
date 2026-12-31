@@ -1,0 +1,14 @@
+[
+ {"name": "tll_s0", "seed": 0, "fast": true, "input": "kmerge-ksplit-i-l", "model": "unsloth/Llama-3.2-1B-Instruct", "date": "31 Dec 2026", "jobs": [["slot", 1, 4, ["o_o", "c_at_o"], ["random", "clustered"]], ["slot", 1, 4, ["kmerge", "split", "adaptive"], ["random"]], ["slot", 1, 8, ["o_o", "c_at_o"], ["random", "clustered"]]]},
+ {"name": "tll_s1", "seed": 1, "fast": true, "input": "kmerge-ksplit-i-l", "model": "unsloth/Llama-3.2-1B-Instruct", "date": "31 Dec 2026", "jobs": [["slot", 1, 4, ["o_o", "c_at_o"], ["random", "clustered"]], ["slot", 1, 4, ["kmerge", "split", "adaptive"], ["random"]], ["slot", 1, 8, ["o_o", "c_at_o"], ["random", "clustered"]]]},
+ {"name": "tll_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-i-l", "model": "unsloth/Llama-3.2-1B-Instruct", "date": "31 Dec 2026", "jobs": [["slot", 1, 4, ["o_o", "c_at_o"], ["random", "clustered"]], ["slot", 1, 4, ["kmerge", "split", "adaptive"], ["random"]], ["slot", 1, 8, ["o_o", "c_at_o"], ["random", "clustered"]]]},
+ {"name": "one_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-i-c", "jobs": [["slot", 1, 4, ["s_at_o", "s_free"], ["random", "clustered"]], ["slot", 1, 8, ["s_at_o", "s_free"], ["random", "clustered"]]]},
+ {"name": "one_s1", "seed": 1, "fast": false, "input": "kmerge-ksplit-i-c", "jobs": [["slot", 1, 4, ["s_at_o", "s_free"], ["random", "clustered"]], ["slot", 1, 8, ["s_at_o", "s_free"], ["random", "clustered"]]]},
+ {"name": "one_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-i-c", "jobs": [["slot", 1, 4, ["s_at_o", "s_free"], ["random", "clustered"]], ["slot", 1, 8, ["s_at_o", "s_free"], ["random", "clustered"]]]},
+ {"name": "rev_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-i-c", "jobs": [["slot", 1, 4, ["o_o", "c_at_o"], ["random_rev", "clustered_rev"]]]},
+ {"name": "rev_s1", "seed": 1, "fast": false, "input": "kmerge-ksplit-i-c", "jobs": [["slot", 1, 4, ["o_o", "c_at_o"], ["random_rev", "clustered_rev"]]]},
+ {"name": "rev_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-i-c", "jobs": [["slot", 1, 4, ["o_o", "c_at_o"], ["random_rev", "clustered_rev"]]]},
+ {"name": "arc_s0", "seed": 0, "fast": false, "input": "kmerge-ksplit-i-c", "jobs": [["arrivals", 4, ["c_at_o", "u_at_o"], ["random", "clustered"], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]]},
+ {"name": "arc_s1", "seed": 1, "fast": false, "input": "kmerge-ksplit-i-c", "jobs": [["arrivals", 4, ["c_at_o", "u_at_o"], ["random", "clustered"], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]]},
+ {"name": "arc_s2", "seed": 2, "fast": true, "input": "kmerge-ksplit-i-c", "jobs": [["arrivals", 4, ["c_at_o", "u_at_o"], ["random", "clustered"], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]]}
+]

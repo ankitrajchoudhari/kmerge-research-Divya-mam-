@@ -15,7 +15,7 @@ lists = os.path.join(work, "repo/ksplit/tools/controls_jobs/server%s.json")
 jobs, more = json.load(open(lists % "")), json.load(open(lists % "_more"))
 if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in more):
     jobs += more
-for name in ("_last", "_unequal", "_colors", "_tables", "_llama_day"):                       # the newest list that was started
+for name in ("_last", "_unequal", "_colors", "_tables", "_llama_day", "_v063"):                       # the newest list that was started
     newer = json.load(open(lists % name))
     if any(os.path.isdir(os.path.join(work, "results/parts", g["name"])) for g in newer):
         jobs = newer
@@ -28,7 +28,7 @@ label = {"llama": "Llama", "r8": "Rank 8", "r16": "Rank 16", "k2": "Two slots", 
          "init": "Init table", "uneven": "Unequal sizes", "lsize": "Llama, equal",
          "last": "Slot choice", "un8": "Sizes, rank 8", "unl": "Sizes, Llama", "unx": "Sizes, en+es", "q3b": "Qwen 3B", "unequal": "Same ranks",
          "tq4": "Qwen, rank 4", "tl4": "Llama, rank 4", "tuq": "First saved", "tq8": "Qwen, rank 8", "tm8": "Fixed, Qwen 8", "tml": "Fixed, Llama",
-         "tk2": "Two slots", "trot": "Rotated", "tarr": "Every arrival", "tll": "Llama, one day"}
+         "tk2": "Two slots", "trot": "Rotated", "tarr": "Every arrival", "tll": "Llama, one day", "one": "One energy", "rev": "Reversed", "arc": "Arrivals C, U"}
 G, Y, R, C, D, B, X = ("\033[%sm" % c for c in ("92", "93", "91", "96", "90", "1", "0"))
 WIDTH, HEIGHT, EVERY = 44, 5, 2
 busy, memory = deque(maxlen=WIDTH), deque(maxlen=WIDTH)

@@ -25,3 +25,13 @@ therefore move a little from day to day (up to 1.5 points on one task). Qwen has
 on every day. Llama rows are now compared only if they were made with the same day in the prompt. The table runs were made on 31
 December 2026. `server_llama_day.json` runs the other rules and the baselines of those tables with this day fixed (`KM_DATE`). The check is that
 the scores of the individual adapters and of the base model equal those of `tl4_s0` to `tl4_s2`.
+
+## Remaining items of the experiment list (added 1 January 2027, before the runs)
+
+`server_v063.json` holds the Llama runs above and:
+
+* `one`: one energy per adapter at ranks four and eight. `s_at_o` replays the ranks of `o_o`. `s_free` saves only twelve energies in the
+  slot and chooses its ranks with the space that this frees.
+* `rev`: both orders of every seed from the last task to the first. `c_at_o` replays the ranks of `o_o` in the reversed stream. The gaps
+  are averaged over the tasks that stand at positions 1-4, 5-8 and 9-12 of the forward stream.
+* `arc`: scores after every arrival for the current and the equal weights at the ranks of `o_o`. `tarr` has them for `o_o`.
