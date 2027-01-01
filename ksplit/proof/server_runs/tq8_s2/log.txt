@@ -1,0 +1,72 @@
+python 3.10.21 | torch 2.6.0+cu124 | transformers 5.20.2 | peft 0.21.3 | internet ON | GPU NVIDIA RTX A6000 | model Qwen/Qwen2.5-1.5B-Instruct
+[   0.1 min] copied 49 files from WORK/sources_clean/kmerge-ksplit-i-c/kmerge_real; finished work is skipped
+[   0.1 min] RUN_MODE=CONTROLS | model=Qwen/Qwen2.5-1.5B-Instruct | device=cuda (NVIDIA RTX A6000) | dtype=torch.float16 | tasks=12
+[   0.1 min] task data loaded from cache (WORK/results/parts/tq8_s2/kmerge_real/data/tasks_tr800-te150.json)
+[   0.1 min] gec_en : train/test=800/150 | e.g. For centuries this building had been the symbol of this city.  ->  For centuries, this building has been the symbol of this city.
+[   0.1 min] gec_de : train/test=800/150 | e.g. Diese rasche Bewegung, die irgendwie ploetzlich nach Gleichheit strebte, hat meiner Meinun  ->  Diese rasche Bewegung, die irgendwie plötzlich nach Gleichheit strebte
+[   0.1 min] gec_es : train/test=800/150 | e.g. Los patos son muy cómicos, y los caballos cerca el [PLACE] son hermosos.  ->  Los patos son muy cómicos y los caballos que están cerca del [PLACE] s
+[   0.1 min] gec_it : train/test=800/150 | e.g. Hai voglia di andare a cenare in un ristaurante tailandese?  ->  Hai voglia di andare a cenare in un ristorante tailandese?
+[   0.1 min] sum_en : train/test=800/150 | e.g. Anna: is anyone going to pick Mark from the airport? / Marcus: i could but when and where fr  ->  Marcus will pick Mark from the airport at 4pm. Anna will call Mark and
+[   0.1 min] sum_de : train/test=800/150 | e.g. Anna: Will jemand Mark vom Flughafen abholen? / Marcus: Ich könnte aber wann und woher? / Anna  ->  Marcus wird Mark um 16 Uhr vom Flughafen abholen. Anna wird Mark anruf
+[   0.1 min] sum_es : train/test=800/150 | e.g. Anna: ¿Alguien va a recoger a Mark del aeropuerto? / Marcus: ¿Podría pero cuándo y de dónde?  ->  Marcus recogerá a Mark del aeropuerto a las 4pm. Anna llamará a Mark y
+[   0.1 min] sum_it : train/test=800/150 | e.g. Anna: Qualcuno sceglie Mark dall'aeroporto? / Marcus: Potrei, ma quando e da dove? / Anna: Syd  ->  Marcus sceglierà Mark dall'aeroporto alle 16:00. Anna chiamerà Mark e 
+[   0.1 min] qa_en  : train/test=800/150 | e.g. The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since || Q: Who called for an agency to be created to be solel  ->  Christian Whiton
+[   0.1 min] qa_de  : train/test=800/150 | e.g. Die US-Regierung hat sich seit 2001 mit Bemühungen zur Bekämpfung des Islamismus oder des  || Q: Wer hat eine Agentur gefordert, die ausschließlich  ->  Christian Whiton
+[   0.1 min] qa_es  : train/test=800/150 | e.g. El gobierno de Estados Unidos ha estado empeñado en luchar contra el islamismo, o islamism || Q: ¿Quién pidió que se creara una agencia que se cent  ->  Christian Whiton
+[   0.1 min] qa_it  : train/test=800/150 | e.g. Il governo degli Stati Uniti si è impegnato a contrastare l'islamismo o l'islamismo violen || Q: Chi ha chiesto che un'agenzia sia creata per esser  ->  Christian Whiton
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  21%|██        | 71/338 [00:00<00:00, 298.47it/s]Loading weights:  30%|██▉       | 101/338 [00:01<00:03, 59.76it/s]Loading weights:  34%|███▍      | 115/338 [00:01<00:03, 60.66it/s]Loading weights:  37%|███▋      | 126/338 [00:01<00:03, 59.65it/s]Loading weights:  65%|██████▍   | 219/338 [00:02<00:01, 104.77it/s]Loading weights:  68%|██████▊   | 231/338 [00:03<00:01, 59.93it/s] Loading weights:  71%|███████   | 239/338 [00:03<00:01, 56.11it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 95.23it/s]
+[   0.2 min] LoRA modules: 112 (28 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=True
+[   0.3 min] slot self-test: 20/20 checks passed
+[   0.3 min] K-Split+ self-test: 12/12 checks passed
+[   0.3 min] 2025 baselines self-test: 7/7 checks passed
+[   0.3 min] K-Split+ ablations self-test: 7/7 checks passed
+[   0.7 min] revision self-test: 7/7 checks passed
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+         base   solo   gain
+task                       
+gec_en  0.327  0.440  0.113
+gec_de  0.342  0.468  0.126
+gec_es  0.362  0.493  0.131
+gec_it  0.273  0.466  0.193
+sum_en  0.347  0.424  0.077
+sum_de  0.291  0.358  0.067
+sum_es  0.313  0.376  0.063
+sum_it  0.303  0.345  0.042
+qa_en   0.798  0.849  0.051
+qa_de   0.453  0.553  0.100
+qa_es   0.557  0.673  0.116
+qa_it   0.519  0.625  0.106
+[   4.4 min] seed 2 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   4.4 min] seed 2 K=2 clustered: slots = gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_es
+[   4.4 min] online stream benchmark done
+[   4.6 min] black-hole analysis: 6 runs, 60 merge decisions (8s)
+             mean  max  size
+K kind                      
+2 clustered  11.0   11     6 
+              picked_largest  member_rule_largest
+K kind                                          
+2 clustered             1.0                0.833 
+            cos  member_cos
+K size                    
+2 1     0.0588      0.0588
+  2     0.2248      0.1746
+  3     0.0296      0.0200
+  4     0.1025      0.0582
+  5     0.1659      0.0860
+  6     0.1848      0.0905
+  7     0.0417      0.0198
+  8     0.0871      0.0379
+  9     0.1213      0.0498
+  10    0.1757      0.0697
+[   4.6 min] deep-dive section done
+[   4.6 min] revision experiments done
+[   7.0 min] split      seed 2 K=1 r=8 clustered: mean 92.6 worst 82.0 gain 55.1 | largest slot 1.0000
+[   9.7 min] adaptive   seed 2 K=1 r=8 clustered: mean 94.7 worst 87.6 gain 73.0 | largest slot 1.0000
+[  11.8 min] kmerge     seed 2 K=1 r=8 clustered: mean 88.9 worst 66.0 gain 55.1 | largest slot 1.0000
+[  18.3 min] f_o        seed 2 K=1 r=8 random   : mean 95.4 worst 76.2 gain 81.9 | largest slot 0.9998
+[  24.5 min] f_o        seed 2 K=1 r=8 clustered: mean 96.3 worst 93.4 gain 79.4 | largest slot 0.9999
+[  32.2 min] s_o        seed 2 K=1 r=8 random   : mean 96.5 worst 89.7 gain 86.3 | largest slot 0.9999
+[  39.7 min] s_o        seed 2 K=1 r=8 clustered: mean 96.1 worst 87.6 gain 84.7 | largest slot 0.9999
+[  41.8 min] ksplit_plus_online_fm seed 2 K=1 r=8 random   : mean 96.2 worst 91.0 gain 82.0 | largest slot 1.0000
+[  44.0 min] ksplit_plus_online_fm seed 2 K=1 r=8 clustered: mean 96.4 worst 89.9 gain 82.4 | largest slot 1.0000
+[  44.0 min] controls done; failed: none

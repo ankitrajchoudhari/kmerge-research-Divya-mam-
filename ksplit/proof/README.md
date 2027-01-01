@@ -27,6 +27,8 @@ Everything here comes from Kaggle's own output of the 28 benchmark runs, downloa
 * `kaggle_runs/36-kmerge-tables/` holds the runs for the open table cells (`tools/controls_jobs/tables.json`, T4, 31 December):
   K-Merge, Split and Energy split at rank four in both orders, the errors behind the link to the scores, and the update and
   serving costs of every method. The rules are in `TABLE_RUNS.md`.
+* `server_runs/t*` holds the RTX A6000 runs for the same cells (`server_tables.json`, 31 December) and `tll_*` the Llama runs with the
+  day of the prompt kept fixed (`server_llama_day.json`, 1 January). See `TABLE_RUNS.md`.
 * `public_adapters/` holds the size survey of 547 public LoRA adapters (Kaggle CPU, 29 December, `tools/public_adapters.py`), its
   rules, log and energies. `tools/public_table.py` prints the ratios of the paper from them. `PROTOCOL_MERGE.md` has the
   rules of the merge test on the same adapters (`tools/public_merge.py`).
