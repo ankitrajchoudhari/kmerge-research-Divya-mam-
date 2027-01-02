@@ -35,3 +35,28 @@ the scores of the individual adapters and of the base model equal those of `tl4_
 * `rev`: both orders of every seed from the last task to the first. `c_at_o` replays the ranks of `o_o` in the reversed stream. The gaps
   are averaged over the tasks that stand at positions 1-4, 5-8 and 9-12 of the forward stream.
 * `arc`: scores after every arrival for the current and the equal weights at the ranks of `o_o`. `tarr` has them for `o_o`.
+
+### Results (2 January 2027)
+
+All twelve groups finished without a failure. Records: `server_runs/one_s*`, `rev_s*`, `arc_s*`.
+
+| Qwen, one slot, both orders, seeds 0-2 | R=4 mean | worst | R=8 mean | worst |
+|---|---|---|---|---|
+| one energy, ranks of `o_o` (`s_at_o`) | 93.9 | 79.4 | 96.0 | 85.1 |
+| one energy, freed space used (`s_free`) | 94.0 | 79.8 | 95.8 | 85.7 |
+
+| `o_o` minus `c_at_o`, points | tasks 1-4 | 5-8 | 9-12 | all |
+|---|---|---|---|---|
+| grouped | -2.7 | +7.7 | +10.5 | +5.2 |
+| grouped, reversed | +11.3 | +7.9 | +0.7 | +6.6 |
+| random | -1.2 | +8.0 | +8.1 | +5.0 |
+| random, reversed | +6.6 | +6.5 | -2.6 | +3.5 |
+
+| After arrival 12 | random mean | worst | change since arrival | grouped mean | worst | change since arrival |
+|---|---|---|---|---|---|---|
+| `o_o` | 94.5 | 82.0 | -2.2 | 93.8 | 79.2 | -3.2 |
+| `c_at_o` | 89.5 | 63.2 | -0.1 | 88.6 | 72.8 | -0.2 |
+| `u_at_o` | 94.2 | 80.7 | -2.2 | 93.8 | 81.2 | -3.0 |
+
+The change compares each earlier task with its own score on arrival. Earlier tasks lose more with the original weights than with the
+current ones, while every new task starts higher.

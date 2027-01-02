@@ -1,0 +1,71 @@
+python 3.10.21 | torch 2.6.0+cu124 | transformers 5.20.2 | peft 0.21.3 | internet ON | GPU NVIDIA RTX A6000 | model Qwen/Qwen2.5-1.5B-Instruct
+[   0.0 min] copied 49 files from WORK/sources_clean/kmerge-ksplit-i-c/kmerge_real; finished work is skipped
+[   0.0 min] RUN_MODE=CONTROLS | model=Qwen/Qwen2.5-1.5B-Instruct | device=cuda (NVIDIA RTX A6000) | dtype=torch.float16 | tasks=12
+[   0.0 min] task data loaded from cache (WORK/results/parts/one_s1/kmerge_real/data/tasks_tr800-te150.json)
+[   0.0 min] gec_en : train/test=800/150 | e.g. For centuries this building had been the symbol of this city.  ->  For centuries, this building has been the symbol of this city.
+[   0.0 min] gec_de : train/test=800/150 | e.g. Diese rasche Bewegung, die irgendwie ploetzlich nach Gleichheit strebte, hat meiner Meinun  ->  Diese rasche Bewegung, die irgendwie plötzlich nach Gleichheit strebte
+[   0.0 min] gec_es : train/test=800/150 | e.g. Los patos son muy cómicos, y los caballos cerca el [PLACE] son hermosos.  ->  Los patos son muy cómicos y los caballos que están cerca del [PLACE] s
+[   0.0 min] gec_it : train/test=800/150 | e.g. Hai voglia di andare a cenare in un ristaurante tailandese?  ->  Hai voglia di andare a cenare in un ristorante tailandese?
+[   0.0 min] sum_en : train/test=800/150 | e.g. Anna: is anyone going to pick Mark from the airport? / Marcus: i could but when and where fr  ->  Marcus will pick Mark from the airport at 4pm. Anna will call Mark and
+[   0.0 min] sum_de : train/test=800/150 | e.g. Anna: Will jemand Mark vom Flughafen abholen? / Marcus: Ich könnte aber wann und woher? / Anna  ->  Marcus wird Mark um 16 Uhr vom Flughafen abholen. Anna wird Mark anruf
+[   0.0 min] sum_es : train/test=800/150 | e.g. Anna: ¿Alguien va a recoger a Mark del aeropuerto? / Marcus: ¿Podría pero cuándo y de dónde?  ->  Marcus recogerá a Mark del aeropuerto a las 4pm. Anna llamará a Mark y
+[   0.0 min] sum_it : train/test=800/150 | e.g. Anna: Qualcuno sceglie Mark dall'aeroporto? / Marcus: Potrei, ma quando e da dove? / Anna: Syd  ->  Marcus sceglierà Mark dall'aeroporto alle 16:00. Anna chiamerà Mark e 
+[   0.0 min] qa_en  : train/test=800/150 | e.g. The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since || Q: Who called for an agency to be created to be solel  ->  Christian Whiton
+[   0.0 min] qa_de  : train/test=800/150 | e.g. Die US-Regierung hat sich seit 2001 mit Bemühungen zur Bekämpfung des Islamismus oder des  || Q: Wer hat eine Agentur gefordert, die ausschließlich  ->  Christian Whiton
+[   0.0 min] qa_es  : train/test=800/150 | e.g. El gobierno de Estados Unidos ha estado empeñado en luchar contra el islamismo, o islamism || Q: ¿Quién pidió que se creara una agencia que se cent  ->  Christian Whiton
+[   0.0 min] qa_it  : train/test=800/150 | e.g. Il governo degli Stati Uniti si è impegnato a contrastare l'islamismo o l'islamismo violen || Q: Chi ha chiesto che un'agenzia sia creata per esser  ->  Christian Whiton
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:03<20:24,  3.63s/it]Loading weights:  12%|█▏        | 39/338 [00:03<00:21, 13.92it/s]Loading weights:  15%|█▌        | 51/338 [00:04<00:22, 12.76it/s]Loading weights:  17%|█▋        | 57/338 [00:05<00:20, 13.52it/s]Loading weights:  19%|█▉        | 64/338 [00:05<00:17, 15.42it/s]Loading weights:  20%|██        | 69/338 [00:05<00:16, 15.91it/s]Loading weights:  22%|██▏       | 75/338 [00:06<00:18, 14.13it/s]Loading weights:  24%|██▍       | 82/338 [00:06<00:15, 16.11it/s]Loading weights:  26%|██▌       | 87/338 [00:07<00:20, 12.29it/s]Loading weights:  29%|██▉       | 98/338 [00:07<00:12, 19.13it/s]Loading weights:  30%|███       | 102/338 [00:07<00:14, 15.81it/s]Loading weights:  31%|███       | 105/338 [00:08<00:14, 15.93it/s]Loading weights:  33%|███▎      | 111/338 [00:08<00:17, 13.06it/s]Loading weights:  34%|███▎      | 114/338 [00:08<00:15, 14.08it/s]Loading weights:  36%|███▌      | 121/338 [00:09<00:15, 13.67it/s]Loading weights:  36%|███▋      | 123/338 [00:09<00:20, 10.40it/s]Loading weights:  39%|███▉      | 132/338 [00:10<00:11, 17.30it/s]Loading weights:  40%|████      | 136/338 [00:10<00:18, 10.77it/s]Loading weights:  41%|████      | 139/338 [00:11<00:23,  8.63it/s]Loading weights:  44%|████▍     | 148/338 [00:11<00:15, 12.00it/s]Loading weights:  45%|████▌     | 153/338 [00:12<00:14, 12.81it/s]Loading weights:  47%|████▋     | 159/338 [00:13<00:18,  9.70it/s]Loading weights:  48%|████▊     | 161/338 [00:13<00:21,  8.30it/s]Loading weights:  51%|█████     | 171/338 [00:15<00:23,  7.07it/s]Loading weights:  51%|█████     | 173/338 [00:15<00:22,  7.32it/s]Loading weights:  53%|█████▎    | 179/338 [00:16<00:21,  7.28it/s]Loading weights:  54%|█████▍    | 183/338 [00:17<00:27,  5.56it/s]Loading weights:  55%|█████▍    | 185/338 [00:18<00:32,  4.68it/s]Loading weights:  55%|█████▌    | 186/338 [00:19<00:38,  3.99it/s]Loading weights:  58%|█████▊    | 195/338 [00:20<00:25,  5.65it/s]Loading weights:  58%|█████▊    | 197/338 [00:21<00:37,  3.77it/s]Loading weights:  60%|██████    | 203/338 [00:22<00:32,  4.19it/s]Loading weights:  61%|██████    | 206/338 [00:23<00:26,  4.98it/s]Loading weights:  61%|██████    | 207/338 [00:25<00:51,  2.53it/s]Loading weights:  64%|██████▍   | 216/338 [00:26<00:32,  3.76it/s]Loading weights:  64%|██████▍   | 217/338 [00:28<00:46,  2.62it/s]Loading weights:  65%|██████▍   | 219/338 [00:29<00:53,  2.23it/s]Loading weights:  65%|██████▌   | 220/338 [00:34<01:47,  1.10it/s]Loading weights:  68%|██████▊   | 230/338 [00:35<00:41,  2.58it/s]Loading weights:  68%|██████▊   | 231/338 [00:35<00:41,  2.56it/s]Loading weights:  69%|██████▊   | 232/338 [00:36<00:45,  2.34it/s]Loading weights:  69%|██████▉   | 233/338 [00:38<01:06,  1.58it/s]Loading weights:  72%|███████▏  | 243/338 [00:38<00:21,  4.34it/s]Loading weights:  73%|███████▎  | 246/338 [00:40<00:28,  3.22it/s]Loading weights:  75%|███████▌  | 255/338 [00:41<00:20,  4.06it/s]Loading weights:  76%|███████▌  | 257/338 [00:43<00:28,  2.80it/s]Loading weights:  79%|███████▊  | 266/338 [00:44<00:15,  4.69it/s]Loading weights:  79%|███████▉  | 268/338 [00:45<00:18,  3.73it/s]Loading weights:  82%|████████▏ | 277/338 [00:46<00:10,  5.79it/s]Loading weights:  83%|████████▎ | 279/338 [00:46<00:10,  5.80it/s]Loading weights:  85%|████████▍ | 287/338 [00:46<00:05,  8.92it/s]Loading weights:  86%|████████▌ | 291/338 [00:47<00:05,  8.07it/s]Loading weights:  88%|████████▊ | 299/338 [00:47<00:03, 11.79it/s]Loading weights:  90%|████████▉ | 303/338 [00:48<00:03,  9.77it/s]Loading weights:  93%|█████████▎| 313/338 [00:48<00:01, 13.70it/s]Loading weights:  93%|█████████▎| 316/338 [00:49<00:01, 11.02it/s]Loading weights:  96%|█████████▋| 326/338 [00:49<00:00, 17.41it/s]Loading weights:  98%|█████████▊| 330/338 [00:49<00:00, 12.11it/s]Loading weights: 100%|██████████| 338/338 [00:49<00:00,  6.76it/s]
+[   1.0 min] LoRA modules: 112 (28 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=True
+[   1.0 min] slot self-test: 20/20 checks passed
+[   1.0 min] K-Split+ self-test: 12/12 checks passed
+[   1.1 min] 2025 baselines self-test: 7/7 checks passed
+[   1.1 min] K-Split+ ablations self-test: 7/7 checks passed
+[   1.2 min] revision self-test: 7/7 checks passed
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+         base   solo   gain
+task                       
+gec_en  0.327  0.451  0.124
+gec_de  0.342  0.470  0.128
+gec_es  0.362  0.485  0.123
+gec_it  0.273  0.504  0.231
+sum_en  0.345  0.428  0.083
+sum_de  0.291  0.356  0.064
+sum_es  0.312  0.377  0.065
+sum_it  0.302  0.342  0.040
+qa_en   0.798  0.867  0.069
+qa_de   0.453  0.545  0.092
+qa_es   0.550  0.663  0.113
+qa_it   0.520  0.634  0.114
+[   7.1 min] seed 1 K=2 random   : slots = qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it+sum_en+sum_de+sum_es+sum_it
+[   7.2 min] seed 1 K=2 clustered: slots = gec_en+gec_de+gec_es+gec_it+sum_en+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | sum_de
+[   7.2 min] online stream benchmark done
+[   7.3 min] black-hole analysis: 6 runs, 60 merge decisions (9s)
+             mean  max  size
+K kind                      
+2 clustered  11.0   11     6 
+              picked_largest  member_rule_largest
+K kind                                          
+2 clustered             1.0                0.926 
+            cos  member_cos
+K size                    
+2 1     0.0580      0.0580
+  2     0.2220      0.1750
+  3     0.0286      0.0196
+  4     0.1042      0.0597
+  5     0.1389      0.0723
+  6     0.1963      0.0963
+  7     0.0373      0.0178
+  8     0.0890      0.0386
+  9     0.1376      0.0566
+  10    0.1485      0.0590
+[   7.3 min] deep-dive section done
+[   7.3 min] revision experiments done
+[  16.8 min] s_at_o     seed 1 K=1 r=4 random   : mean 93.7 worst 78.4 gain 75.8 | largest slot 0.9999
+[  26.3 min] s_at_o     seed 1 K=1 r=4 clustered: mean 93.2 worst 76.9 gain 71.8 | largest slot 0.9999
+[  32.4 min] s_free     seed 1 K=1 r=4 random   : mean 94.2 worst 79.8 gain 78.3 | largest slot 1.0000
+[  38.6 min] s_free     seed 1 K=1 r=4 clustered: mean 93.5 worst 79.5 gain 72.9 | largest slot 1.0000
+[  49.4 min] s_at_o     seed 1 K=1 r=8 random   : mean 96.0 worst 84.5 gain 83.7 | largest slot 0.9999
+[  60.1 min] s_at_o     seed 1 K=1 r=8 clustered: mean 96.4 worst 85.1 gain 86.4 | largest slot 1.0000
+[  66.9 min] s_free     seed 1 K=1 r=8 random   : mean 95.9 worst 85.5 gain 83.1 | largest slot 1.0000
+[  74.0 min] s_free     seed 1 K=1 r=8 clustered: mean 96.1 worst 86.0 gain 84.5 | largest slot 1.0000
+[  74.0 min] controls done; failed: none

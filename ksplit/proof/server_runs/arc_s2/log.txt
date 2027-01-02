@@ -1,0 +1,111 @@
+python 3.10.21 | torch 2.6.0+cu124 | transformers 5.20.2 | peft 0.21.3 | internet ON | GPU NVIDIA RTX A6000 | model Qwen/Qwen2.5-1.5B-Instruct
+[   0.0 min] copied 49 files from WORK/sources_clean/kmerge-ksplit-i-c/kmerge_real; finished work is skipped
+[   0.0 min] RUN_MODE=CONTROLS | model=Qwen/Qwen2.5-1.5B-Instruct | device=cuda (NVIDIA RTX A6000) | dtype=torch.float16 | tasks=12
+[   0.0 min] task data loaded from cache (WORK/results/parts/arc_s2/kmerge_real/data/tasks_tr800-te150.json)
+[   0.0 min] gec_en : train/test=800/150 | e.g. For centuries this building had been the symbol of this city.  ->  For centuries, this building has been the symbol of this city.
+[   0.0 min] gec_de : train/test=800/150 | e.g. Diese rasche Bewegung, die irgendwie ploetzlich nach Gleichheit strebte, hat meiner Meinun  ->  Diese rasche Bewegung, die irgendwie plötzlich nach Gleichheit strebte
+[   0.0 min] gec_es : train/test=800/150 | e.g. Los patos son muy cómicos, y los caballos cerca el [PLACE] son hermosos.  ->  Los patos son muy cómicos y los caballos que están cerca del [PLACE] s
+[   0.0 min] gec_it : train/test=800/150 | e.g. Hai voglia di andare a cenare in un ristaurante tailandese?  ->  Hai voglia di andare a cenare in un ristorante tailandese?
+[   0.0 min] sum_en : train/test=800/150 | e.g. Anna: is anyone going to pick Mark from the airport? / Marcus: i could but when and where fr  ->  Marcus will pick Mark from the airport at 4pm. Anna will call Mark and
+[   0.0 min] sum_de : train/test=800/150 | e.g. Anna: Will jemand Mark vom Flughafen abholen? / Marcus: Ich könnte aber wann und woher? / Anna  ->  Marcus wird Mark um 16 Uhr vom Flughafen abholen. Anna wird Mark anruf
+[   0.0 min] sum_es : train/test=800/150 | e.g. Anna: ¿Alguien va a recoger a Mark del aeropuerto? / Marcus: ¿Podría pero cuándo y de dónde?  ->  Marcus recogerá a Mark del aeropuerto a las 4pm. Anna llamará a Mark y
+[   0.0 min] sum_it : train/test=800/150 | e.g. Anna: Qualcuno sceglie Mark dall'aeroporto? / Marcus: Potrei, ma quando e da dove? / Anna: Syd  ->  Marcus sceglierà Mark dall'aeroporto alle 16:00. Anna chiamerà Mark e 
+[   0.0 min] qa_en  : train/test=800/150 | e.g. The U.S. government has engaged in efforts to counter Islamism, or violent Islamism, since || Q: Who called for an agency to be created to be solel  ->  Christian Whiton
+[   0.0 min] qa_de  : train/test=800/150 | e.g. Die US-Regierung hat sich seit 2001 mit Bemühungen zur Bekämpfung des Islamismus oder des  || Q: Wer hat eine Agentur gefordert, die ausschließlich  ->  Christian Whiton
+[   0.0 min] qa_es  : train/test=800/150 | e.g. El gobierno de Estados Unidos ha estado empeñado en luchar contra el islamismo, o islamism || Q: ¿Quién pidió que se creara una agencia que se cent  ->  Christian Whiton
+[   0.0 min] qa_it  : train/test=800/150 | e.g. Il governo degli Stati Uniti si è impegnato a contrastare l'islamismo o l'islamismo violen || Q: Chi ha chiesto che un'agenzia sia creata per esser  ->  Christian Whiton
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 1597.75it/s]Loading weights:  95%|█████████▍| 320/338 [00:00<00:00, 1525.27it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1591.44it/s]
+[   0.1 min] LoRA modules: 112 (28 layers x ['q_proj', 'k_proj', 'v_proj', 'o_proj']) | rank 32 | AMP=True
+[   0.1 min] slot self-test: 20/20 checks passed
+[   0.2 min] K-Split+ self-test: 12/12 checks passed
+[   0.2 min] 2025 baselines self-test: 7/7 checks passed
+[   0.2 min] K-Split+ ablations self-test: 7/7 checks passed
+[   0.6 min] revision self-test: 7/7 checks passed
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+         base   solo   gain
+task                       
+gec_en  0.327  0.440  0.113
+gec_de  0.342  0.468  0.126
+gec_es  0.362  0.493  0.131
+gec_it  0.273  0.466  0.193
+sum_en  0.347  0.424  0.077
+sum_de  0.291  0.358  0.067
+sum_es  0.313  0.376  0.063
+sum_it  0.303  0.345  0.042
+qa_en   0.798  0.849  0.051
+qa_de   0.453  0.553  0.100
+qa_es   0.557  0.673  0.116
+qa_it   0.519  0.625  0.106
+[   4.7 min] seed 2 K=2 random   : slots = sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_en+gec_de+gec_es+gec_it
+[   4.7 min] seed 2 K=2 clustered: slots = gec_en+gec_de+gec_it+sum_en+sum_de+sum_es+sum_it+qa_en+qa_de+qa_es+qa_it | gec_es
+[   4.7 min] online stream benchmark done
+[   4.8 min] black-hole analysis: 6 runs, 60 merge decisions (7s)
+             mean  max  size
+K kind                      
+2 clustered  11.0   11     6 
+              picked_largest  member_rule_largest
+K kind                                          
+2 clustered             1.0                0.833 
+            cos  member_cos
+K size                    
+2 1     0.0588      0.0588
+  2     0.2248      0.1746
+  3     0.0296      0.0200
+  4     0.1025      0.0582
+  5     0.1659      0.0860
+  6     0.1848      0.0905
+  7     0.0417      0.0198
+  8     0.0871      0.0379
+  9     0.1213      0.0498
+  10    0.1757      0.0697
+[   4.8 min] deep-dive section done
+[   4.8 min] revision experiments done
+[  10.0 min] c_at_o seed 2 r=4 random after 1: mean 99.6 worst 99.6
+[  10.6 min] c_at_o seed 2 r=4 random after 2: mean 102.4 worst 100.2
+[  11.5 min] c_at_o seed 2 r=4 random after 3: mean 99.4 worst 95.4
+[  12.6 min] c_at_o seed 2 r=4 random after 4: mean 98.8 worst 95.5
+[  13.8 min] c_at_o seed 2 r=4 random after 5: mean 96.7 worst 88.5
+[  15.4 min] c_at_o seed 2 r=4 random after 6: mean 95.7 worst 88.5
+[  17.1 min] c_at_o seed 2 r=4 random after 7: mean 92.7 worst 74.5
+[  19.2 min] c_at_o seed 2 r=4 random after 8: mean 89.7 worst 72.3
+[  21.4 min] c_at_o seed 2 r=4 random after 9: mean 87.7 worst 66.0
+[  23.7 min] c_at_o seed 2 r=4 random after 10: mean 88.1 worst 65.2
+[  25.7 min] c_at_o seed 2 r=4 random after 11: mean 88.6 worst 65.2
+[  27.8 min] c_at_o seed 2 r=4 random after 12: mean 89.3 worst 65.2
+[  29.7 min] c_at_o seed 2 r=4 clustered after 1: mean 99.0 worst 99.0
+[  30.0 min] c_at_o seed 2 r=4 clustered after 2: mean 96.9 worst 95.6
+[  30.4 min] c_at_o seed 2 r=4 clustered after 3: mean 95.7 worst 94.7
+[  31.0 min] c_at_o seed 2 r=4 clustered after 4: mean 95.0 worst 92.9
+[  32.0 min] c_at_o seed 2 r=4 clustered after 5: mean 93.4 worst 86.1
+[  33.3 min] c_at_o seed 2 r=4 clustered after 6: mean 92.5 worst 85.7
+[  35.0 min] c_at_o seed 2 r=4 clustered after 7: mean 91.8 worst 85.9
+[  37.0 min] c_at_o seed 2 r=4 clustered after 8: mean 90.6 worst 82.6
+[  39.1 min] c_at_o seed 2 r=4 clustered after 9: mean 90.3 worst 83.1
+[  41.4 min] c_at_o seed 2 r=4 clustered after 10: mean 90.2 worst 83.4
+[  43.7 min] c_at_o seed 2 r=4 clustered after 11: mean 89.9 worst 83.4
+[  46.1 min] c_at_o seed 2 r=4 clustered after 12: mean 89.5 worst 83.6
+[  46.4 min] u_at_o seed 2 r=4 random after 1: mean 100.0 worst 100.0
+[  46.8 min] u_at_o seed 2 r=4 random after 2: mean 102.0 worst 99.4
+[  47.5 min] u_at_o seed 2 r=4 random after 3: mean 99.0 worst 96.1
+[  48.3 min] u_at_o seed 2 r=4 random after 4: mean 98.9 worst 93.2
+[  49.2 min] u_at_o seed 2 r=4 random after 5: mean 98.4 worst 93.1
+[  50.4 min] u_at_o seed 2 r=4 random after 6: mean 97.9 worst 95.6
+[  51.7 min] u_at_o seed 2 r=4 random after 7: mean 96.3 worst 85.2
+[  53.1 min] u_at_o seed 2 r=4 random after 8: mean 95.0 worst 83.6
+[  54.6 min] u_at_o seed 2 r=4 random after 9: mean 94.9 worst 87.3
+[  56.4 min] u_at_o seed 2 r=4 random after 10: mean 94.9 worst 87.6
+[  58.3 min] u_at_o seed 2 r=4 random after 11: mean 94.7 worst 85.4
+[  60.3 min] u_at_o seed 2 r=4 random after 12: mean 95.2 worst 82.8
+[  60.5 min] u_at_o seed 2 r=4 clustered after 1: mean 99.9 worst 99.9
+[  60.8 min] u_at_o seed 2 r=4 clustered after 2: mean 96.4 worst 94.2
+[  61.3 min] u_at_o seed 2 r=4 clustered after 3: mean 96.2 worst 94.8
+[  61.8 min] u_at_o seed 2 r=4 clustered after 4: mean 95.6 worst 90.3
+[  62.6 min] u_at_o seed 2 r=4 clustered after 5: mean 92.9 worst 85.0
+[  63.8 min] u_at_o seed 2 r=4 clustered after 6: mean 93.8 worst 84.5
+[  65.2 min] u_at_o seed 2 r=4 clustered after 7: mean 94.0 worst 83.2
+[  66.8 min] u_at_o seed 2 r=4 clustered after 8: mean 94.1 worst 84.0
+[  68.5 min] u_at_o seed 2 r=4 clustered after 9: mean 92.5 worst 80.2
+[  70.3 min] u_at_o seed 2 r=4 clustered after 10: mean 92.5 worst 80.6
+[  72.2 min] u_at_o seed 2 r=4 clustered after 11: mean 93.2 worst 81.1
+[  74.1 min] u_at_o seed 2 r=4 clustered after 12: mean 94.3 worst 80.7
+[  74.1 min] controls done; failed: none
